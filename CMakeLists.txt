@@ -28,9 +28,17 @@ set(PACKAGE_PATCH_VER "0" CACHE STRING "Major version number of the release pack
 set(CLANG_OUTPUT "${PROJECT_SOURCE_DIR}/clang-tidy-suggested-fixes.yml")
 set(INCLUDES_DIR "${PROJECT_SOURCE_DIR}/includes")
 set(INCLUDES_DEST "include/")
+set(MODULES_DEST "modules/")
 set(LIBS_DEST "lib/")
 set(BINS_DEST "bin/")
 set(CONFIGS_DEST "./")
+
+#@+ ========================== User configuration ===========================
+find_package(Information_Modeler REQUIRED PATHS "./modules")
+install(DIRECTORY ${Information_Modeler_DIR} DESTINATION ${MODULES_DEST})
+find_package(Device_Building_And_Registration REQUIRED PATHS "./modules")
+install(DIRECTORY ${Device_Building_And_Registration_DIR} DESTINATION ${MODULES_DEST})
+#@- ===================== END OF USER CONFIGURATION =========================
 
 if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
     set(CMAKE_INSTALL_PREFIX "./" CACHE PATH "Specifies where the cpacked binaries and related fills will be installed." FORCE)
