@@ -4,7 +4,7 @@
 #include "BuildingAndRegistrationInterface.hpp"
 #include <memory>
 
-namespace Technology_Adapter_Component {
+namespace Information_Access_Manager {
 class Technology_Adapter {
 public:
   bool setBuildingAndRegistrationInterface(
@@ -31,6 +31,6 @@ private:
       Information_Model_Static_Part::BuildingAndRegistrationInterface>
       model_interface_;
 };
-} // namespace Technology_Adapter_Component
+} // namespace Information_Access_Manager
 
 #endif //__TECHNOLOGY_ADAPTER_HPP

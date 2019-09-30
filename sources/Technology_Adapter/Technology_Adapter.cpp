@@ -2,7 +2,7 @@
 
 using namespace std;
 using namespace Information_Model;
-using namespace Technology_Adapter_Component;
+using namespace Information_Access_Manager;
 using namespace Information_Model_Static_Part;
 
 bool Technology_Adapter::setBuildingAndRegistrationInterface(

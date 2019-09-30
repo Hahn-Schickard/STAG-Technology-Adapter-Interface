@@ -1,3 +1,4 @@
 cmake_minimum_required(VERSION 3.6) 
 
 add_subdirectory(Technology_Adapter)
+add_subdirectory(Technology_Manager_Interface)
