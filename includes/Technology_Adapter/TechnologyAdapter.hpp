@@ -5,7 +5,7 @@
 #include <memory>
 
 namespace Information_Access_Manager {
-class Technology_Adapter {
+class TechnologyAdapter {
 public:
   bool setBuildingAndRegistrationInterface(
       std::shared_ptr<
