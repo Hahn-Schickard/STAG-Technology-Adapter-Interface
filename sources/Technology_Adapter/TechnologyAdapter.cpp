@@ -31,7 +31,7 @@ string TechnologyAdapter::addDeviceElement(const string NAME, const string DESC,
   if (isBuildingAndRegistrationInterface()) {
     return model_interface_->buildDeviceElement(NAME, DESC, type);
   } else {
-    return nullptr;
+    return string();
   }
 }
 
@@ -41,7 +41,7 @@ string TechnologyAdapter::addDeviceElement(const string GROUP_ID,
   if (isBuildingAndRegistrationInterface()) {
     return model_interface_->buildDeviceElement(GROUP_ID, NAME, DESC, type);
   } else {
-    return nullptr;
+    return string();
   }
 }
 
