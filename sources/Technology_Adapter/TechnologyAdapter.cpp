@@ -16,10 +16,13 @@ bool TechnologyAdapter::setBuildingAndRegistrationInterface(
   }
 }
 
-void TechnologyAdapter::buildNewDevice(const string UNIQUE_ID,
+bool TechnologyAdapter::buildNewDevice(const string UNIQUE_ID,
                                        const string NAME, const string DESC) {
   if (isBuildingAndRegistrationInterface()) {
     model_interface_->buildDeviceBase(UNIQUE_ID, NAME, DESC);
+    return true;
+  } else {
+    return false;
   }
 }
 
