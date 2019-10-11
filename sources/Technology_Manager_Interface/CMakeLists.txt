@@ -10,6 +10,10 @@ INCLUDE_DIRS_AND_FILES("${PUBLIC_INCLUDES_DIRS}" PUBLIC_INCLUDES)
 
 add_library(${THIS} INTERFACE)
 
+target_link_libraries(${THIS} INTERFACE
+                              Technology_Adapter
+)
+
 target_include_directories(${THIS} INTERFACE
                            $<BUILD_INTERFACE:${INCLUDES_DIR}Technology_Manager_Interface>
                            $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/Technology_Manager_Interface>
