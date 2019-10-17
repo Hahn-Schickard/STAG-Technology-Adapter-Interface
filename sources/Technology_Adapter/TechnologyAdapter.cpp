@@ -45,7 +45,7 @@ string TechnologyAdapter::addDeviceElement(const string GROUP_ID,
   }
 }
 
-unique_ptr<Device> TechnologyAdapter::getDeviceFromBuilder() {
+shared_ptr<Device> TechnologyAdapter::getDeviceFromBuilder() {
   if (isBuildingAndRegistrationInterface()) {
     return move(model_interface_->getDevice());
   } else {
@@ -53,7 +53,7 @@ unique_ptr<Device> TechnologyAdapter::getDeviceFromBuilder() {
   }
 }
 
-bool TechnologyAdapter::registerDeviceToModel(unique_ptr<Device> device) {
+bool TechnologyAdapter::registerDeviceToModel(shared_ptr<Device> device) {
   if (isBuildingAndRegistrationInterface()) {
     return model_interface_->registerDevice(move(device));
   } else {
