@@ -16,8 +16,8 @@ bool TechnologyAdapter::setBuildingAndRegistrationInterface(
   }
 }
 
-bool TechnologyAdapter::buildNewDevice(const string UNIQUE_ID,
-                                       const string NAME, const string DESC) {
+bool TechnologyAdapter::buildNewDevice(const string &UNIQUE_ID,
+                                       const string &NAME, const string &DESC) {
   if (isBuildingAndRegistrationInterface()) {
     model_interface_->buildDeviceBase(UNIQUE_ID, NAME, DESC);
     return true;
@@ -26,7 +26,8 @@ bool TechnologyAdapter::buildNewDevice(const string UNIQUE_ID,
   }
 }
 
-string TechnologyAdapter::addDeviceElement(const string NAME, const string DESC,
+string TechnologyAdapter::addDeviceElement(const string &NAME,
+                                           const string &DESC,
                                            ElementType type) {
   if (isBuildingAndRegistrationInterface()) {
     return model_interface_->buildDeviceElement(NAME, DESC, type);
@@ -35,8 +36,9 @@ string TechnologyAdapter::addDeviceElement(const string NAME, const string DESC,
   }
 }
 
-string TechnologyAdapter::addDeviceElement(const string GROUP_ID,
-                                           const string NAME, const string DESC,
+string TechnologyAdapter::addDeviceElement(const string &GROUP_ID,
+                                           const string &NAME,
+                                           const string &DESC,
                                            ElementType type) {
   if (isBuildingAndRegistrationInterface()) {
     return model_interface_->buildDeviceElement(GROUP_ID, NAME, DESC, type);
@@ -61,7 +63,7 @@ bool TechnologyAdapter::registerDeviceToModel(shared_ptr<Device> device) {
   }
 }
 
-bool TechnologyAdapter::deregisterDeviceFromModel(const string DEVICE_ID) {
+bool TechnologyAdapter::deregisterDeviceFromModel(const string &DEVICE_ID) {
   if (isBuildingAndRegistrationInterface()) {
     return model_interface_->deregisterDevice(DEVICE_ID);
   } else {
