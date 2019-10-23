@@ -10,6 +10,8 @@ INCLUDE_DIRS_AND_FILES("${PUBLIC_INCLUDES_DIRS}" PUBLIC_INCLUDES)
 add_executable(${THIS} ${Test_Suite} ${Test_Cases} ${PUBLIC_INCLUDES})
 
 target_link_libraries(${THIS} PUBLIC
+    Technology_Adapter
+    Technology_Manager_Interface
     gtest_main
     gmock_main
 )
