@@ -5,9 +5,15 @@ set(THIS Test_Runner)
 file(GLOB Test_Suite "${CMAKE_CURRENT_LIST_DIR}/*.cpp")
 file(GLOB Test_Cases "${CMAKE_CURRENT_LIST_DIR}/*.hpp")
 
+list(APPEND PUBLIC_INCLUDES_DIRS
+            ${INCLUDES_DIR}/Technology_Adapter
+            ${INCLUDES_DIR}/Technology_Manager_Interface
+)
+
+
 INCLUDE_DIRS_AND_FILES("${PUBLIC_INCLUDES_DIRS}" PUBLIC_INCLUDES)
 
-add_executable(${THIS} ${Test_Suite} ${Test_Cases} ${PUBLIC_INCLUDES})
+add_executable(${THIS} "${Test_Suite}" "${Test_Cases}" "${PUBLIC_INCLUDES}")
 
 target_link_libraries(${THIS} PUBLIC
     Technology_Adapter
