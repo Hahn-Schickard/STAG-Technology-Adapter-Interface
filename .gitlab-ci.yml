@@ -9,7 +9,6 @@ stages:
  - build 
  - test
  - analyze
- - document
  - package
  - deploy
  - trigger
@@ -71,8 +70,6 @@ run_unit_tests:
  script: 
   - cd build
   - ctest --verbose
- except: 
-  - /Release.*/
 
 test_for_memory_leaks: 
  stage: analyze
@@ -101,23 +98,22 @@ check_code_coverage:
   name: "Commit:${CI_COMMIT_SHORT_SHA}_Code_Coverage_Results"
   paths:
   - code_coverage_report/
- except: 
-   - /Release.*/
  allow_failure: true
  
 generate_documentation: 
- stage: document
+ stage: analyze
  variables: 
   GIT_STRATEGY: none 
  script: 
   - doxygen Doxyfile 
+  - cp -v docs/code_documentation/hs_logo.png docs/code_documentation/html
  artifacts: 
   name: "Commit:${CI_COMMIT_SHORT_SHA}_Code_Documentation"
   paths: 
   - docs/code_documentation/
   expire_in: 30 days
- only:
-   - /Release.*/
+ only: 
+  - /Release.*/
  allow_failure: true
  
 package_tgz: 
@@ -135,22 +131,20 @@ package_tgz:
  only: 
   - /Release.*/
  allow_failure: true
- 
- 
-deploy_coverage_report:
+  
+pages:
  stage: deploy
  dependencies:
     - check_code_coverage
+    - generate_documentation 
+    - package_tgz
  script:
-    - mv code_coverage_report/ public/
+    - ./.make_public.sh -n $CI_PROJECT_NAME -l $CI_PROJECT_URL
  artifacts:
    paths:
      - public
-   expire_in: 30 days
- only:
-   - master
- except: 
-   - /Release.*/
+ only: 
+  - /Release.*/
  allow_failure: true
 
 update_versioning: 
