@@ -5,6 +5,12 @@ using namespace Information_Model;
 using namespace Information_Access_Manager;
 using namespace Information_Model_Static_Part;
 
+AbstractionFactory::AbstractionFactory(
+    std::shared_ptr<
+        Information_Model_Static_Part::BuildingAndRegistrationInterface>
+        model_interface)
+    : model_interface_(model_interface) {}
+
 bool AbstractionFactory::buildNewDevice(const string &UNIQUE_ID,
                                         const string &NAME,
                                         const string &DESC) {

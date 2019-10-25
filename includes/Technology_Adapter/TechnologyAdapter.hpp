@@ -18,7 +18,9 @@ public:
     }
   }
 
-  TechnologyAdapter(std::string name) : adapter_name_(name) {}
+  TechnologyAdapter(std::string name) : adapter_name_(name) {
+    abstraction_factory_ = nullptr;
+  }
 
   virtual bool start() = 0;
   virtual bool stop() = 0;
