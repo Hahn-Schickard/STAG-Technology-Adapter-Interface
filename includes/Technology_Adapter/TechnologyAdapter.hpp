@@ -23,6 +23,7 @@ public:
   }
 
   virtual bool start() = 0;
+  virtual bool isRunning() = 0;
   virtual bool stop() = 0;
 
   AbstractionFactory *getAbstractionFactory() { return abstraction_factory_; }
