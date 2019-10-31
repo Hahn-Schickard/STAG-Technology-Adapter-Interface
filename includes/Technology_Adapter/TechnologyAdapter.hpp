@@ -15,6 +15,7 @@ public:
     if (!abstraction_factory_) {
       abstraction_factory_ =
           new AbstractionFactory(building_and_registration_interface);
+      BuildingAndRegistrationInterfaceWasSet();
     }
   }
 
