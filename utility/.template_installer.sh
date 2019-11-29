@@ -116,10 +116,62 @@ add_stub_sources(){
     echo ")" >> ${USER_PWD}/sources/Example/CMakeLists.txt
 }
 
+create_test_runner(){
+    touch ${USER_PWD}/tests/unit_tests/test_runner.cpp
+    echo "#include \"gtest/gtest.h\"" >> ${USER_PWD}/tests/unit_tests/test_runner.cpp
+    echo -en '\n' >> ${USER_PWD}/tests/unit_tests/test_runner.cpp
+    echo "int main(int argc, char **argv) {" >> ${USER_PWD}/tests/unit_tests/test_runner.cpp
+    echo "  testing::InitGoogleTest(&argc, argv);" >> ${USER_PWD}/tests/unit_tests/test_runner.cpp
+    echo "  return RUN_ALL_TESTS();" >> ${USER_PWD}/tests/unit_tests/test_runner.cpp
+    echo "}" >> ${USER_PWD}/tests/unit_tests/test_runner.cpp
+}
+
+create_test_cmake(){
+    add_stub_cmake_lists_file "${USER_PWD}/tests/unit_tests/" "message(WARNING \"Implement some tests and update ${CMAKE_CURRENT_LIST_DIR}/CMakeLists.txt file accordingly!\")" 
+echo "set(THIS Test_Runner)
+
+file(GLOB Test_Suite \"\${CMAKE_CURRENT_LIST_DIR}/*.cpp\")
+file(GLOB Test_Cases \"\${CMAKE_CURRENT_LIST_DIR}/*.hpp\")
+
+INCLUDE_DIRS_AND_FILES(\"\${PUBLIC_INCLUDES_DIRS}\" PUBLIC_INCLUDES)
+
+add_executable(\${THIS} \"\${Test_Suite}\" \"\${Test_Cases}\" \"\${PUBLIC_INCLUDES}\")
+
+message(WARNING \"Add links to your code for test runner!\")
+
+target_link_libraries(\${THIS} PUBLIC
+    gtest_main
+    gmock_main
+)
+
+add_test(
+    NAME \${THIS}
+    COMMAND \${THIS}
+)
+
+if(CLANG_TIDY_EXE)               
+    set_target_properties(\${THIS} PROPERTIES
+                                  CXX_CLANG_TIDY \"\${CMAKE_CXX_CLANG_TIDY}\"
+)
+endif()    
+
+PRINT_TARGET_PROPERTIES(\${THIS})
+
+if(WIN32)
+    add_custom_command(TARGET \${THIS} POST_BUILD 
+                        COMMAND \${CMAKE_COMMAND} -E copy_directory 
+                            \"\${CMAKE_BINARY_DIR}/bin/\"
+                            \$<TARGET_FILE_DIR:\${THIS}> 
+                        COMMENT \"Copying shared library files from \${CMAKE_BINARY_DIR}/bin directory to \${CMAKE_CURRENT_BINARY_DIR} directory.\"
+                            VERBATIM
+    )
+endif()"
+}
+
 add_stub_tests(){
     mkdir -p ${USER_PWD}/tests/unit_tests/ 
-    
-    add_stub_cmake_lists_file "${USER_PWD}/tests/unit_tests/" "message(WARNING \"Implement some tests and update ${CMAKE_CURRENT_LIST_DIR}/CMakeLists.txt file accordingly!\")" 
+    create_test_cmake
+    create_test_runner
 }
 
 add_stub_includes(){
