@@ -1,11 +1,11 @@
 [requires]
-gtest/1.8.1@bincrafters/stable 
-HaSLL/[~=0.1.47]@dg1024/testing
-Device_Building_And_Registration/0.1@dg1024/testing
+gtest/1.10.0
+Device_Building_And_Registration/0.1.0@hahn-schickard/stable
+HaSLL/0.2.2@hahn-schickard/stable
 
 [generators]
 cmake_paths
-cmake_find_package 
+cmake_find_package
 
 [imports]
 ., Find*.cmake -> ./

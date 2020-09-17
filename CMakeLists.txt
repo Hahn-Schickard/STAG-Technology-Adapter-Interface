@@ -4,7 +4,6 @@ cmake_minimum_required(VERSION 3.6)
 set(THIS Technology_Interface)
 #@- ===================== END OF USER CONFIGURATION =========================
 
-
 project(${THIS} CXX)
 
 enable_testing()
@@ -23,8 +22,6 @@ execute_conan_install()
 
 #@+ ======================== User PACKAGES configuration ===========================
 list(APPEND DEPENDENCIES_LIST 
-            GTest
-            GMock
             HaSLL
             Device_Building_And_Registration
             Threads

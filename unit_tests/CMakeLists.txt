@@ -5,6 +5,8 @@ set(THIS Unit_Tests_Runner)
 file(GLOB Technology_Adapter_Test_Suite "${CMAKE_CURRENT_LIST_DIR}/Technology_Adapter_Tests/*")
 file(GLOB Technology_Manager_Interface_Test_Suite "${CMAKE_CURRENT_LIST_DIR}/Technology_Managaer_Interface_Tests/*")
 
+find_package(GTest REQUIRED)
+
 add_executable(${THIS})
 target_sources(${THIS} PRIVATE 
                        "testRunner.cpp"

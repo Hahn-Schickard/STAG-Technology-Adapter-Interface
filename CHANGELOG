@@ -1,3 +1,21 @@
+## [0.1.0] - 2020.09.17
+### Removed
+ - unit tests
+ 
+### Changed
+ - CMakeLists.txt to use Cmake 3.x best practices 
+ - auto generated doc style
+ - utility scripts to use python
+ 
+### Added 
+ - Seperate _MOCK directory
+ - conan package configuration
+ - License
+ - Contributing
+ - conan dependency handling
+ - conan packaging
+ - conan package integration test
+
 ## [Initial Commit] - 2020.02.06 
 ### Added 
  - Moved the Device builder part from the Information Model Manager
