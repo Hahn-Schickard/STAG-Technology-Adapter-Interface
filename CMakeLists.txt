@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.6)
 
 #@+ ========================== User configuration ===========================
-set(THIS Technology_Interface)
+set(THIS Technology_Adapter_Interface)
 #@- ===================== END OF USER CONFIGURATION =========================
 
 project(${THIS} CXX)
