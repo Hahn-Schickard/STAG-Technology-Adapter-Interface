@@ -9,18 +9,18 @@ using namespace Technology_Adapter;
 using namespace Technology_Adapter::testing;
 using namespace Information_Access_Manager::testing;
 
-// TEST(TechnologyManagerInterfaceTest, canRegister) {
-//   TechnologyManagerInterfaceMock manager;
-//   EXPECT_CALL(manager, registerTechnologyAdapter(::testing::_));
+TEST(TechnologyManagerInterfaceTest, canRegister) {
+  TechnologyManagerInterfaceMock manager;
+  EXPECT_CALL(manager, registerTechnologyAdapter(::testing::_));
 
-//   manager.registerTechnologyAdapter(
-//       make_shared<TechnologyAdapterMock>("I am not adapted!"));
-// }
+  manager.registerTechnologyAdapter(
+      make_shared<TechnologyAdapterMock>("I am not adapted!"));
+}
 
-// TEST(TechnologyManagerInterfaceTest, canDeregister) {
-//   TechnologyManagerInterfaceMock manager;
-//   EXPECT_CALL(manager, deregisterTechnologyAdapter(::testing::_));
+TEST(TechnologyManagerInterfaceTest, canDeregister) {
+  TechnologyManagerInterfaceMock manager;
+  EXPECT_CALL(manager, deregisterTechnologyAdapter(::testing::_));
 
-//   manager.deregisterTechnologyAdapter(
-//       make_shared<TechnologyAdapterMock>("I may be adapted!"));
-// }
+  manager.deregisterTechnologyAdapter(
+      make_shared<TechnologyAdapterMock>("I may be adapted!"));
+}
