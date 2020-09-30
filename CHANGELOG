@@ -1,3 +1,11 @@
+## [0.1.2] - 2020.09.30
+### Changed
+ - Stoppable to a conan package
+ - Conan recipe to work as a header only package
+
+### Added
+ - Failing test case to TechnologyAdapterMock for setBuildingAndRegistrationInterface method
+
 ## [0.1.1] - 2020.09.28
 ### Changed
  - Device Building And Registration to v0.1.1
