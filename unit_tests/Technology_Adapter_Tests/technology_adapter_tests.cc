@@ -12,7 +12,17 @@ TEST(TechnologyAdapterTest, canSetBuildingAndRegistrationInterface) {
   TechnologyAdapterMock adapter("adopt me!");
   EXPECT_CALL(adapter, interfaceSet());
 
-  adapter.setBuildingAndRegistrationInterface(make_shared<MockBnR>());
+  EXPECT_TRUE(
+      adapter.setBuildingAndRegistrationInterface(make_shared<MockBnR>()));
+}
+
+TEST(TechnologyAdapterTest,
+     returnFalseForBadSetBuildingAndRegistrationInterface) {
+  TechnologyAdapterMock adapter("so lonly...");
+  EXPECT_TRUE(
+      adapter.setBuildingAndRegistrationInterface(make_shared<MockBnR>()));
+  EXPECT_FALSE(
+      adapter.setBuildingAndRegistrationInterface(shared_ptr<MockBnR>()));
 }
 
 TEST(TechnologyAdapterTest, canStart) {
