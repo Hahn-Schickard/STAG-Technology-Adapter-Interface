@@ -24,6 +24,7 @@ execute_conan_install()
 list(APPEND DEPENDENCIES_LIST 
             HaSLL
             Device_Building_And_Registration
+            Stoppable
             Threads
 )
 #@- ========================= END OF USER CONFIGURATION ============================

@@ -19,6 +19,7 @@ add_library(${THIS} INTERFACE)
 
 target_link_libraries(${THIS} INTERFACE 
                               Device_Building_And_Registration::Device_Building_And_Registration
+                              Stoppable::Stoppable
                               HaSLL::HaSLL
                               GTest::GTest
 )

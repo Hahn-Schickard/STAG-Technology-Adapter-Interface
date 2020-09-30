@@ -11,6 +11,7 @@ class PackageConan(ConanFile):
     build_requires = "gtest/1.10.0"
     requires = [
         "Device_Building_And_Registration/0.1.1@hahn-schickard/stable",
+        "Stoppable/0.1.0@hahn-schickard/stable",
         "HaSLL/0.2.2@hahn-schickard/stable"
     ]
     settings = "cppstd", "os", "compiler", "build_type", "arch"
@@ -56,11 +57,6 @@ class PackageConan(ConanFile):
             self.build_folder, "build"))
         return self._cmake
 
-    def build(self):
-        cmake = self._configure_cmake()
-        cmake.build()
-        cmake.test()
-
     def package(self):
         cmake = self._configure_cmake()
         cmake.install()
@@ -73,4 +69,6 @@ class PackageConan(ConanFile):
     def package_info(self):
         self.cpp_info.names["cmake_find_package"] = self.name
         self.cpp_info.names["cmake_find_package_multi"] = self.name
-        self.cpp_info.libs = tools.collect_libs(self)
+
+    def package_id(self):
+        self.info.header_only()
