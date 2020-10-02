@@ -9,9 +9,14 @@ namespace Technology_Adapter {
 namespace testing {
 class TechnologyAdapterMock : public TechnologyAdapter {
 public:
-  TechnologyAdapterMock(const std::string &name) : TechnologyAdapter(name) {}
+  TechnologyAdapterMock(const std::string &name) : TechnologyAdapter(name) {
+    ON_CALL(*this, start).WillByDefault([this]() {
+      TechnologyAdapter::start();
+    });
+  }
+  MOCK_METHOD0(start, void());
+  MOCK_METHOD0(stop, void());
   MOCK_METHOD0(interfaceSet, void());
-  MOCK_METHOD0(run, void());
 };
 } // namespace testing
 } // namespace Technology_Adapter

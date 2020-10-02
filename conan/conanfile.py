@@ -10,8 +10,7 @@ class PackageConan(ConanFile):
     topics = ("conan", "stag", "modelling")
     build_requires = "gtest/1.10.0"
     requires = [
-        "Device_Building_And_Registration/0.1.1@hahn-schickard/stable",
-        "Stoppable/0.1.0@hahn-schickard/stable",
+        "Device_Building_And_Registration/0.1.2@hahn-schickard/stable",
         "HaSLL/0.2.2@hahn-schickard/stable"
     ]
     settings = "cppstd", "os", "compiler", "build_type", "arch"

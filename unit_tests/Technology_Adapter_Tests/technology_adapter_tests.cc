@@ -26,8 +26,26 @@ TEST(TechnologyAdapterTest,
 }
 
 TEST(TechnologyAdapterTest, canStart) {
-  TechnologyAdapterMock adapter("start me!");
-  EXPECT_CALL(adapter, run());
+  TechnologyAdapterMock adapter("adopt me!");
+  adapter.setBuildingAndRegistrationInterface(make_shared<MockBnR>());
 
-  adapter.start();
+  EXPECT_CALL(adapter, start());
+
+  EXPECT_NO_THROW(adapter.start());
+}
+
+TEST(TechnologyAdapterTest, throwsRuntimeErrorOnBadStart) {
+  TechnologyAdapterMock adapter("adopt me!");
+
+  EXPECT_CALL(adapter, start());
+
+  EXPECT_THROW(adapter.start(), runtime_error);
+}
+
+TEST(TechnologyAdapterTest, canStop) {
+  TechnologyAdapterMock adapter("adopt me!");
+
+  EXPECT_CALL(adapter, stop());
+
+  EXPECT_NO_THROW(adapter.stop());
 }

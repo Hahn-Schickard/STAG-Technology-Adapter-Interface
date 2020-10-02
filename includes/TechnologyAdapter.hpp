@@ -1,11 +1,11 @@
-#ifndef __TECHNOLOGY_ADAPTER_HPP
-#define __TECHNOLOGY_ADAPTER_HPP
+#ifndef __TECHNOLOGY_ADAPTER_INTERFACE_HPP
+#define __TECHNOLOGY_ADAPTER_INTERFACE_HPP
 
 #include "BuildingAndRegistrationInterface.hpp"
 #include "LoggerRepository.hpp"
-#include "Stoppable.hpp"
 
 #include <memory>
+#include <stdexcept>
 
 namespace Technology_Adapter {
 /**
@@ -19,10 +19,17 @@ namespace Technology_Adapter {
  * process can receive a stop command at any point during the objects lifetime.
  *
  */
-class TechnologyAdapter : public Stoppable {
+class TechnologyAdapter {
+  std::string adapter_name_;
+  std::shared_ptr<Information_Access_Manager::BuildingAndRegistrationInterface>
+      building_and_registration_interface_;
+
+protected:
+  std::shared_ptr<HaSLL::Logger> adapter_logger_;
+
 public:
   TechnologyAdapter(const std::string &name)
-      : Stoppable(), adapter_name_(name),
+      : adapter_name_(name),
         building_and_registration_interface_(
             std::shared_ptr<Information_Access_Manager::
                                 BuildingAndRegistrationInterface>()),
@@ -86,15 +93,34 @@ public:
     return building_and_registration_interface_;
   }
 
-  void start() {
+  /**
+   * @brief Non-blocking start method, throws std::runtime_error if building and
+   * registration interface was not set before this method was called
+   *
+   * Implementations must use Decorator pattern for this method.
+   * Implementations should start a thread in the override of this method.
+   *
+   */
+  virtual void start() {
+    if (!building_and_registration_interface_) {
+      std::string error_msg =
+          "Building and registration interface is not set for " + adapter_name_;
+      throw std::runtime_error(std::move(error_msg));
+    }
     adapter_logger_->log(HaSLL::SeverityLevel::INFO, "Started!");
-    Stoppable::start();
   }
 
-  void stop() {
+  /**
+   * @brief Blocking stop method. Blocks until the thread is finished working.
+   *
+   * Implementations must use Decorator pattern for this method.
+   * Implementations should call a join on the thread in the override of this
+   * method.
+   *
+   */
+  virtual void stop() {
     adapter_logger_->log(HaSLL::SeverityLevel::INFO,
                          "Received a stop command!");
-    Stoppable::stop();
   }
 
   /**
@@ -103,14 +129,6 @@ public:
    *
    */
   virtual void interfaceSet() = 0;
-
-private:
-  std::string adapter_name_;
-  std::shared_ptr<Information_Access_Manager::BuildingAndRegistrationInterface>
-      building_and_registration_interface_;
-
-protected:
-  std::shared_ptr<HaSLL::Logger> adapter_logger_;
 };
 } // namespace Technology_Adapter
-#endif //__TECHNOLOGY_ADAPTER_HPP
+#endif //__TECHNOLOGY_ADAPTER_INTERFACE_HPP
