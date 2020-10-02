@@ -1,7 +1,5 @@
 #include "TechnologyManagerInterface.hpp"
 
-#include <iostream>
-
 using namespace std;
 using namespace Technology_Adapter;
 using namespace Information_Access_Manager;
