@@ -1,0 +1,39 @@
+#ifndef __TECHNOLOGY_ADAPTER_MODEL_REGISTRY_INTERFACE_HPP
+#define __TECHNOLOGY_ADAPTER_MODEL_REGISTRY_INTERFACE_HPP
+
+#include "Device.hpp"
+
+#include <memory>
+
+namespace Technology_Adapter {
+class ModelRegistryInterface {
+public:
+  virtual ~ModelRegistryInterface() = default;
+
+  /**
+   * @brief This method takes ownership of a given Device instance and registers
+   * it within the Information Model. This method MUST be called like this:
+   * @code{.cpp}
+   * auto device = BuildingAndRegistrationInterface->getDevice();
+   * BuildingAndRegistrationInterface->registerDevice(move(device));
+   * @endcode
+   *
+   * @param device
+   * @return true - registration succeeded
+   * @return false - registration failled
+   */
+  virtual bool
+  registerDevice(std::shared_ptr<Information_Model::Device> device) = 0;
+
+  /**
+   * @brief This method deletes a given Device, identified by its ID.
+   *
+   * @param device_id
+   * @return true - deletion succeeded
+   * @return false - deletion failled
+   */
+  virtual bool deregisterDevice(const std::string &device_id) = 0;
+};
+} // namespace Technology_Adapter
+
+#endif //__TECHNOLOGY_ADAPTER_MODEL_REGISTRY_INTERFACE_HPP
