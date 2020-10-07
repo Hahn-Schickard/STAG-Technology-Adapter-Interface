@@ -23,7 +23,7 @@ execute_conan_install()
 #@+ ======================== User PACKAGES configuration ===========================
 list(APPEND DEPENDENCIES_LIST 
             HaSLL
-            Device_Building_And_Registration
+            Information_Model
             Threads
 )
 #@- ========================= END OF USER CONFIGURATION ============================
