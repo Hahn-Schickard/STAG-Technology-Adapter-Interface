@@ -18,7 +18,7 @@ INCLUDE_DIRS_AND_FILES("${THIS_MOCK_INCLUDES_DIRS}" THIS_MOCK_INCLUDES)
 add_library(${THIS} INTERFACE)
 
 target_link_libraries(${THIS} INTERFACE 
-                              Device_Building_And_Registration::Device_Building_And_Registration
+                              Information_Model::Information_Model
                               HaSLL::HaSLL
                               GTest::GTest
 )

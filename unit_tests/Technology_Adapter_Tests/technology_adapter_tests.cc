@@ -1,4 +1,5 @@
-#include "BuildingAndRegistrationInterface_MOCK.hpp"
+#include "DeviceBuilderInterface_MOCK.hpp"
+#include "ModelRegistryInterface_MOCK.hpp"
 #include "TechnologyAdapter_MOCK.hpp"
 
 #include <gtest/gtest.h>
@@ -6,28 +7,19 @@
 
 using namespace std;
 using namespace Technology_Adapter::testing;
-using namespace Information_Access_Manager::testing;
 
 TEST(TechnologyAdapterTest, canSetBuildingAndRegistrationInterface) {
   TechnologyAdapterMock adapter("adopt me!");
   EXPECT_CALL(adapter, interfaceSet());
 
-  EXPECT_TRUE(
-      adapter.setBuildingAndRegistrationInterface(make_shared<MockBnR>()));
-}
-
-TEST(TechnologyAdapterTest,
-     returnFalseForBadSetBuildingAndRegistrationInterface) {
-  TechnologyAdapterMock adapter("so lonly...");
-  EXPECT_TRUE(
-      adapter.setBuildingAndRegistrationInterface(make_shared<MockBnR>()));
-  EXPECT_FALSE(
-      adapter.setBuildingAndRegistrationInterface(shared_ptr<MockBnR>()));
+  adapter.setInterfaces(make_shared<DeviceBuilderMock>(),
+                        make_shared<ModelRegistryMock>());
 }
 
 TEST(TechnologyAdapterTest, canStart) {
   TechnologyAdapterMock adapter("adopt me!");
-  adapter.setBuildingAndRegistrationInterface(make_shared<MockBnR>());
+  adapter.setInterfaces(make_shared<DeviceBuilderMock>(),
+                        make_shared<ModelRegistryMock>());
 
   EXPECT_CALL(adapter, start());
 

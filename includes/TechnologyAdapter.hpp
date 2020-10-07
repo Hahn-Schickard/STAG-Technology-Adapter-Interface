@@ -1,16 +1,24 @@
 #ifndef __TECHNOLOGY_ADAPTER_INTERFACE_HPP
 #define __TECHNOLOGY_ADAPTER_INTERFACE_HPP
 
-#include "BuildingAndRegistrationInterface.hpp"
+#include "DeviceBuilderInterface.hpp"
 #include "LoggerRepository.hpp"
+#include "ModelRegistryInterface.hpp"
+#include "TechnologyAdapter.hpp"
 
 #include <memory>
 #include <stdexcept>
 
 namespace Technology_Adapter {
+
+using DeviceBuilderPtr = std::shared_ptr<DeviceBuilderInterface>;
+using ModelRegistryPtr = std::shared_ptr<ModelRegistryInterface>;
+using LoggerPtr = std::shared_ptr<HaSLL::Logger>;
+
 /**
  * @brief TechnologyAdapter is used by Technolgoy Manager to start various data
- * producing technologies as their own seperate threads.
+ * producing technologies as their own seperate threads. TechnologyAdapter
+ * instances come with in built logging mechanism to unify data logging
  *
  * This thread can stop itself by calling TechnologyAdapter::stop(), or receive
  * a call to this method from the Technolgoy Manager.
@@ -21,18 +29,14 @@ namespace Technology_Adapter {
  */
 class TechnologyAdapter {
   std::string adapter_name_;
-  std::shared_ptr<Information_Access_Manager::BuildingAndRegistrationInterface>
-      building_and_registration_interface_;
-
-protected:
-  std::shared_ptr<HaSLL::Logger> adapter_logger_;
+  DeviceBuilderPtr builder_interface_;
+  ModelRegistryPtr registry_interface_;
+  LoggerPtr adapter_logger_;
 
 public:
   TechnologyAdapter(const std::string &name)
-      : adapter_name_(name),
-        building_and_registration_interface_(
-            std::shared_ptr<Information_Access_Manager::
-                                BuildingAndRegistrationInterface>()),
+      : adapter_name_(name), builder_interface_(DeviceBuilderPtr()),
+        registry_interface_(ModelRegistryPtr()),
         adapter_logger_(HaSLL::LoggerRepository::getInstance().registerLoger(
             adapter_name_)) {
     adapter_logger_->log(HaSLL::SeverityLevel::TRACE,
@@ -44,54 +48,40 @@ public:
 
   const std::string getAdapterName() const { return adapter_name_; }
 
-  /**
-   * @brief Sets the Building And Registration Interface
-   *
-   * This method is called by the Technology Manager after a succesfully
-   * Technology Adapter registration and in turn calls
-   * TechnologyAdapter::interfaceSet() to signify, that a valid Building and
-   * Registration Interface was set.
-   *
-   * @param building_and_registration_interface
-   * @return true
-   * @return false
-   */
-  bool setBuildingAndRegistrationInterface(
-      std::shared_ptr<
-          Information_Access_Manager::BuildingAndRegistrationInterface>
-          building_and_registration_interface) {
-    adapter_logger_->log(
-        HaSLL::SeverityLevel::TRACE,
-        "TechnologyAdapter::setBuildingAndRegistrationInterface()");
-    if (!building_and_registration_interface_) {
-      building_and_registration_interface_ =
-          move(building_and_registration_interface);
-      adapter_logger_->log(HaSLL::SeverityLevel::INFO,
-                           "Building and Registration interface was set!");
-      interfaceSet();
-      return true;
-    } else {
-      adapter_logger_->log(
-          HaSLL::SeverityLevel::WARNNING,
-          "Building and Registration interface was already set previously!");
-    }
-    return false;
+  LoggerPtr getLogger() { return adapter_logger_; }
+
+  void setInterfaces(DeviceBuilderPtr builder, ModelRegistryPtr registry) {
+    adapter_logger_->log(HaSLL::SeverityLevel::TRACE,
+                         "TechnologyAdapter::setInterfaces()");
+    builder_interface_ = builder;
+    registry_interface_ = registry;
+    interfaceSet();
   }
 
   /**
-   * @brief Returns a smart pointer to the Building and Registration Interface.
+   * @brief Returns a shared_ptr to device builder interface which is used to
+   * construct new Device instances. If the interface was not set returns an
+   * empty ptr
    *
-   * Said pointer will contain valid data only after the implementation of this
-   * class receives TechnologyAdapter::interfaceSet() method call, otherwise the
-   * returned pointer will be empty
-   *
-   * @return
-   * std::shared_ptr<Information_Access_Manager::BuildingAndRegistrationInterface>
+   * @return DeviceBuilderPtr
    */
-  std::shared_ptr<Information_Access_Manager::BuildingAndRegistrationInterface>
-  getBuildingAndRegistrationInterface() {
-    return building_and_registration_interface_;
-  }
+  DeviceBuilderPtr getDeviceBuilder() { return builder_interface_; }
+
+  /**
+   * @brief Returns a shared_ptr to model registry interface which is used to
+   * register/deregister Device instances. If the interface was not set returns
+   * an empty ptr
+   *
+   * @return ModelRegistryPtr
+   */
+  ModelRegistryPtr getModelRegistry() { return registry_interface_; }
+
+  /**
+   * @brief This method is called once a valid Building and Registration
+   * Interface was set.
+   *
+   */
+  virtual void interfaceSet() = 0;
 
   /**
    * @brief Non-blocking start method, throws std::runtime_error if building and
@@ -102,9 +92,14 @@ public:
    *
    */
   virtual void start() {
-    if (!building_and_registration_interface_) {
+    if (!builder_interface_) {
       std::string error_msg =
-          "Building and registration interface is not set for " + adapter_name_;
+          "Device builder interface is not set for " + adapter_name_;
+      throw std::runtime_error(std::move(error_msg));
+    }
+    if (!registry_interface_) {
+      std::string error_msg =
+          "Model registry interface is not set for " + adapter_name_;
       throw std::runtime_error(std::move(error_msg));
     }
     adapter_logger_->log(HaSLL::SeverityLevel::INFO, "Started!");
@@ -122,13 +117,6 @@ public:
     adapter_logger_->log(HaSLL::SeverityLevel::INFO,
                          "Received a stop command!");
   }
-
-  /**
-   * @brief This method is called once a valid Building and Registration
-   * Interface was set.
-   *
-   */
-  virtual void interfaceSet() = 0;
 };
 } // namespace Technology_Adapter
 #endif //__TECHNOLOGY_ADAPTER_INTERFACE_HPP
