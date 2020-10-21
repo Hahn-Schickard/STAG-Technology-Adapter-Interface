@@ -11,7 +11,8 @@
 
 namespace Technology_Adapter {
 
-using DeviceBuilderPtr = std::shared_ptr<DeviceBuilderInterface>;
+using DeviceBuilderPtr =
+    std::shared_ptr<Information_Model::DeviceBuilderInterface>;
 using ModelRegistryPtr = std::shared_ptr<ModelRegistryInterface>;
 using LoggerPtr = std::shared_ptr<HaSLL::Logger>;
 
@@ -118,5 +119,7 @@ public:
                          "Received a stop command!");
   }
 };
+
+using TechnologyAdapterPtr = std::shared_ptr<TechnologyAdapter>;
 } // namespace Technology_Adapter
 #endif //__TECHNOLOGY_ADAPTER_INTERFACE_HPP

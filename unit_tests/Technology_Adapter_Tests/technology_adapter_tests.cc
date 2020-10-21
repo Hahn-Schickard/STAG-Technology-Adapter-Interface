@@ -6,19 +6,20 @@
 #include <memory>
 
 using namespace std;
+using namespace Information_Model::testing;
 using namespace Technology_Adapter::testing;
 
 TEST(TechnologyAdapterTest, canSetBuildingAndRegistrationInterface) {
   TechnologyAdapterMock adapter("adopt me!");
   EXPECT_CALL(adapter, interfaceSet());
 
-  adapter.setInterfaces(make_shared<DeviceBuilderMock>(),
+  adapter.setInterfaces(make_shared<DeviceBuilderInterfaceMock>(),
                         make_shared<ModelRegistryMock>());
 }
 
 TEST(TechnologyAdapterTest, canStart) {
   TechnologyAdapterMock adapter("adopt me!");
-  adapter.setInterfaces(make_shared<DeviceBuilderMock>(),
+  adapter.setInterfaces(make_shared<DeviceBuilderInterfaceMock>(),
                         make_shared<ModelRegistryMock>());
 
   EXPECT_CALL(adapter, start());
