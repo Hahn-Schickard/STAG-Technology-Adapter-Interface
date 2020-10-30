@@ -2,17 +2,13 @@
 
 using namespace std;
 using namespace Technology_Adapter;
-using namespace Information_Access_Manager;
-
 class TechnologyManager : public TechnologyManagerInterface {
 public:
-  bool registerTechnologyAdapter(
-      shared_ptr<Technology_Adapter::TechnologyAdapter> adapter) override {
+  bool registerTechnologyAdapter(TechnologyAdapterPtr adapter) override {
     return true;
   }
 
-  bool deregisterTechnologyAdapter(
-      shared_ptr<Technology_Adapter::TechnologyAdapter> adapter) override {
+  bool deregisterTechnologyAdapter(TechnologyAdapterPtr adapter) override {
     return true;
   }
 };
