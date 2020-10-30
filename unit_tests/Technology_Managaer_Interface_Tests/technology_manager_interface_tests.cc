@@ -7,7 +7,6 @@
 using namespace std;
 using namespace Technology_Adapter;
 using namespace Technology_Adapter::testing;
-using namespace Information_Access_Manager::testing;
 
 TEST(TechnologyManagerInterfaceTest, canRegister) {
   TechnologyManagerInterfaceMock manager;

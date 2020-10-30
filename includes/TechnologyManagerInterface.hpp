@@ -4,15 +4,13 @@
 #include "TechnologyAdapter.hpp"
 #include <memory>
 
-namespace Information_Access_Manager {
+namespace Technology_Adapter {
 class TechnologyManagerInterface {
 public:
-  virtual bool registerTechnologyAdapter(
-      std::shared_ptr<Technology_Adapter::TechnologyAdapter> adapter) = 0;
-  virtual bool deregisterTechnologyAdapter(
-      std::shared_ptr<Technology_Adapter::TechnologyAdapter> adapter) = 0;
+  virtual bool registerTechnologyAdapter(TechnologyAdapterPtr adapter) = 0;
+  virtual bool deregisterTechnologyAdapter(TechnologyAdapterPtr adapter) = 0;
   virtual ~TechnologyManagerInterface() = default;
 };
-} // namespace Information_Access_Manager
+} // namespace Technology_Adapter
 
 #endif //__TECHNOLOGY_MANAGER_INTERFACE_HPP
