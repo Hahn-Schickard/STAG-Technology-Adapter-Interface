@@ -1,7 +1,7 @@
 #ifndef __TECHNOLOGY_ADAPTER_MODEL_REGISTRY_INTERFACE_HPP
 #define __TECHNOLOGY_ADAPTER_MODEL_REGISTRY_INTERFACE_HPP
 
-#include "Device.hpp"
+#include "Information_Model/Device.hpp"
 
 #include <memory>
 

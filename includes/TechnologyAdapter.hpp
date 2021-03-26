@@ -1,7 +1,7 @@
 #ifndef __TECHNOLOGY_ADAPTER_INTERFACE_HPP
 #define __TECHNOLOGY_ADAPTER_INTERFACE_HPP
 
-#include "DeviceBuilderInterface.hpp"
+#include "Information_Model/DeviceBuilderInterface.hpp"
 #include "LoggerRepository.hpp"
 #include "ModelRegistryInterface.hpp"
 #include "TechnologyAdapter.hpp"

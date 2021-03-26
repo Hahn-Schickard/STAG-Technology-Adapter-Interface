@@ -10,7 +10,7 @@ class PackageConan(ConanFile):
     topics = ("conan", "stag", "modelling")
     build_requires = "gtest/1.10.0"
     requires = [
-        "Information_Model/0.1.4@hahn-schickard/stable",
+        "Information_Model/0.1.5@hahn-schickard/stable",
         "HaSLL/0.2.2@hahn-schickard/stable"
     ]
     settings = "cppstd", "os", "compiler", "build_type", "arch"

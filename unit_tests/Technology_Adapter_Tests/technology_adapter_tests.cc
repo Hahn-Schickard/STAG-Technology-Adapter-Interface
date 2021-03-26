@@ -1,4 +1,4 @@
-#include "DeviceBuilderInterface_MOCK.hpp"
+#include "Information_Model/mocks/DeviceBuilderInterface_MOCK.hpp"
 #include "ModelRegistryInterface_MOCK.hpp"
 #include "TechnologyAdapter_MOCK.hpp"
 
