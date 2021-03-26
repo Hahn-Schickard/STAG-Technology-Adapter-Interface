@@ -1,7 +1,7 @@
 #ifndef __TECHNOLOGY_ADAPTER_MOCK_HPP
 #define __TECHNOLOGY_ADAPTER_MOCK_HPP
 
-#include "TechnologyAdapter.hpp"
+#include "../TechnologyAdapter.hpp"
 
 #include <gmock/gmock.h>
 

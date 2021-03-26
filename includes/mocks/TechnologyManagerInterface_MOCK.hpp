@@ -1,7 +1,7 @@
 #ifndef __TECHNOLOGY_MANAGER_INTERFACE_MOCK_HPP
 #define __TECHNOLOGY_MANAGER_INTERFACE_MOCK_HPP
 
-#include "TechnologyManagerInterface.hpp"
+#include "../TechnologyManagerInterface.hpp"
 
 #include <gmock/gmock.h>
 

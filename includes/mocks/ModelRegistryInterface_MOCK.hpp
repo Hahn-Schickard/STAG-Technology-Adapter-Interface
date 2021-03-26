@@ -1,7 +1,7 @@
 #ifndef __TECHNOLOGY_ADAPTER_MODEL_REGISTRY_MOCK_HPP
 #define __TECHNOLOGY_ADAPTER_MODEL_REGISTRY_MOCK_HPP
 
-#include "ModelRegistryInterface.hpp"
+#include "../ModelRegistryInterface.hpp"
 
 #include <gmock/gmock.h>
 
