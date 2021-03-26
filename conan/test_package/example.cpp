@@ -1,7 +1,8 @@
-#include "TechnologyManagerInterface.hpp"
+#include "Technology_Adapter_Interface/TechnologyManagerInterface.hpp"
 
 using namespace std;
 using namespace Technology_Adapter;
+
 class TechnologyManager : public TechnologyManagerInterface {
 public:
   bool registerTechnologyAdapter(TechnologyAdapterPtr adapter) override {
