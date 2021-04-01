@@ -1,4 +1,4 @@
-## [0.1.5] - Unreleased
+## [0.1.5] - 2021.04.01
 ### Changed
  - include paths to resolve potential header inclusion confilcts
  - Information_Model to 0.1.5
