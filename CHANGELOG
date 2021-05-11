@@ -1,6 +1,17 @@
+## [0.1.6] - 2021.05.11
+### Fixed
+ - spelling mistakes
+
+### Changed 
+ - TechnologyAdapterMock to use GTest 1.10.0 notation
+
+### Added 
+ - ModelRegistryMock support for registerDevice() callback
+ - ModelRegistryMock support for deregisterDevice() callback 
+
 ## [0.1.5] - 2021.04.01
 ### Changed
- - include paths to resolve potential header inclusion confilcts
+ - include paths to resolve potential header inclusion conflicts
  - Information_Model to 0.1.5
 
 ### Added
@@ -61,7 +72,7 @@
  - utility scripts to use python
  
 ### Added 
- - Seperate _MOCK directory
+ - Separate _MOCK directory
  - conan package configuration
  - License
  - Contributing
@@ -73,7 +84,7 @@
 ### Added 
  - Moved the Device builder part from the Information Model Manager
  - Changelog
- - Authos
+ - Authors
  - License placeholder
  - Readme
  - conan package support
