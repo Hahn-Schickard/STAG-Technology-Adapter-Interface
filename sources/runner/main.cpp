@@ -8,12 +8,12 @@ using namespace Technology_Adapter;
 class TechnologyManager : public TechnologyManagerInterface {
 public:
   bool registerTechnologyAdapter(TechnologyAdapterPtr adapter) override {
-    cout << "Regised a new adapter!" << endl;
+    cout << "Registered a new adapter!" << endl;
     return true;
   }
 
   bool deregisterTechnologyAdapter(TechnologyAdapterPtr adapter) override {
-    cout << "Removed a giveen adapter!" << endl;
+    cout << "Removed a given adapter!" << endl;
     return true;
   }
 };

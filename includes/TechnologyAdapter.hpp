@@ -17,12 +17,12 @@ using ModelRegistryPtr = std::shared_ptr<ModelRegistryInterface>;
 using LoggerPtr = std::shared_ptr<HaSLL::Logger>;
 
 /**
- * @brief TechnologyAdapter is used by Technolgoy Manager to start various data
- * producing technologies as their own seperate threads. TechnologyAdapter
+ * @brief TechnologyAdapter is used by Technology Manager to start various data
+ * producing technologies as their own separate threads. TechnologyAdapter
  * instances come with in built logging mechanism to unify data logging
  *
  * This thread can stop itself by calling TechnologyAdapter::stop(), or receive
- * a call to this method from the Technolgoy Manager.
+ * a call to this method from the Technology Manager.
  *
  * Implementations of this class should be implemented with a mindset that the
  * process can receive a stop command at any point during the objects lifetime.
