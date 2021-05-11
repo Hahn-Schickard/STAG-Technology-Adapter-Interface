@@ -14,9 +14,9 @@ public:
       TechnologyAdapter::start();
     });
   }
-  MOCK_METHOD0(start, void());
-  MOCK_METHOD0(stop, void());
-  MOCK_METHOD0(interfaceSet, void());
+  MOCK_METHOD(void, start, (), (override));
+  MOCK_METHOD(void, stop, (), (override));
+  MOCK_METHOD(void, interfaceSet, (), (override));
 };
 } // namespace testing
 } // namespace Technology_Adapter
