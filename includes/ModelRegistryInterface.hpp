@@ -22,8 +22,11 @@ public:
    * @return true - registration succeeded
    * @return false - registration failled
    */
-  virtual bool registerDevice(
-      std::shared_ptr<Information_Model::Device> /* device */) = 0;
+  virtual bool
+  registerDevice(std::shared_ptr<Information_Model::Device> /* device */) {
+    throw std::runtime_error(
+        "Called base implementation of ModelRegistryInterface::registerDevice");
+  }
 
   /**
    * @brief This method deletes a given Device, identified by its ID.
@@ -32,7 +35,10 @@ public:
    * @return true - deletion succeeded
    * @return false - deletion failled
    */
-  virtual bool deregisterDevice(const std::string & /* device_id */) = 0;
+  virtual bool deregisterDevice(const std::string & /* device_id */) {
+    throw std::runtime_error("Called base implementation of "
+                             "ModelRegistryInterface::deregisterDevice");
+  }
 };
 } // namespace Technology_Adapter
 

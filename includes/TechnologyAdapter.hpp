@@ -82,7 +82,10 @@ public:
    * Interface was set.
    *
    */
-  virtual void interfaceSet() = 0;
+  virtual void interfaceSet() {
+    throw std::runtime_error(
+        "Called base implementation of TechnologyAdapter::interfaceSet");
+  }
 
   /**
    * @brief Non-blocking start method, throws std::runtime_error if building and
