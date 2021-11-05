@@ -1,3 +1,11 @@
+## [0.1.7] - 2021.11.05
+### Changed
+ - Information_Model to 0.1.6
+ - unused method parameters to comment blocks
+ - ModelRegistryInterface pure virtual methods into virtual methods with base implementation that throws a runtime_error exception
+ - TechnologyManagerInterface pure virtual methods into virtual methods with base implementation that throws a runtime_error exception
+ - TechnologyAdapter pure virtual methods into virtual method with base implementation that throws a runtime_error exception
+
 ## [0.1.6] - 2021.05.11
 ### Fixed
  - spelling mistakes
