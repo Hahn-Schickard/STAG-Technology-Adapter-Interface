@@ -43,9 +43,9 @@ public:
     }
   }
 
-  MOCK_METHOD(bool, registerDevice, (Information_Model::DevicePtr device),
+  MOCK_METHOD(bool, registerDevice, (Information_Model::DevicePtr /* device */),
               (override));
-  MOCK_METHOD(bool, deregisterDevice, (const std::string &device_id),
+  MOCK_METHOD(bool, deregisterDevice, (const std::string & /* device_id */),
               (override));
 };
 } // namespace testing
