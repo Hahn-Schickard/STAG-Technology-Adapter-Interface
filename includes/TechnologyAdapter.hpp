@@ -38,7 +38,7 @@ public:
   TechnologyAdapter(const std::string& name)
       : adapter_name_(name), builder_interface_(DeviceBuilderPtr()),
         registry_interface_(ModelRegistryPtr()),
-        adapter_logger_(HaSLI::LoggerManager::registerLogger(adapter_name_))) {
+        adapter_logger_(HaSLI::LoggerManager::registerLogger(adapter_name_)) {
     adapter_logger_->log(HaSLI::SeverityLevel::TRACE,
         "TechnologyAdapter::TechnologyAdapter({})", adapter_name_);
   }
