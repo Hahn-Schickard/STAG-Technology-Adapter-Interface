@@ -14,13 +14,13 @@ TEST(TechnologyAdapterTest, canSetBuildingAndRegistrationInterface) {
   EXPECT_CALL(adapter, interfaceSet());
 
   adapter.setInterfaces(make_shared<DeviceBuilderInterfaceMock>(),
-                        make_shared<ModelRegistryMock>());
+      make_shared<ModelRegistryMock>());
 }
 
 TEST(TechnologyAdapterTest, canStart) {
   TechnologyAdapterMock adapter("adopt me!");
   adapter.setInterfaces(make_shared<DeviceBuilderInterfaceMock>(),
-                        make_shared<ModelRegistryMock>());
+      make_shared<ModelRegistryMock>());
 
   EXPECT_CALL(adapter, start());
 

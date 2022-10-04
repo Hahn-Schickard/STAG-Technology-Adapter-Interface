@@ -9,7 +9,7 @@ namespace Technology_Adapter {
 namespace testing {
 class TechnologyAdapterMock : public TechnologyAdapter {
 public:
-  TechnologyAdapterMock(const std::string &name) : TechnologyAdapter(name) {
+  TechnologyAdapterMock(const std::string& name) : TechnologyAdapter(name) {
     ON_CALL(*this, start).WillByDefault([this]() {
       TechnologyAdapter::start();
     });

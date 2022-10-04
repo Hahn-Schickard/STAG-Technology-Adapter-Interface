@@ -15,7 +15,6 @@ namespace Technology_Adapter {
 using DeviceBuilderPtr =
     std::shared_ptr<Information_Model::DeviceBuilderInterface>;
 using ModelRegistryPtr = std::shared_ptr<ModelRegistryInterface>;
-using LoggerPtr = std::shared_ptr<HaSLL::Logger>;
 
 /**
  * @brief TechnologyAdapter is used by Technology Manager to start various data
@@ -36,7 +35,7 @@ class TechnologyAdapter {
   HaSLI::LoggerPtr adapter_logger_;
 
 public:
-  TechnologyAdapter(const std::string &name)
+  TechnologyAdapter(const std::string& name)
       : adapter_name_(name), builder_interface_(DeviceBuilderPtr()),
         registry_interface_(ModelRegistryPtr()),
         adapter_logger_(HaSLI::LoggerManager::registerLogger(adapter_name_))) {

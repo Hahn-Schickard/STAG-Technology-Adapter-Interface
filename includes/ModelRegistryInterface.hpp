@@ -20,10 +20,10 @@ public:
    *
    * @param device
    * @return true - registration succeeded
-   * @return false - registration failled
+   * @return false - registration failed
    */
-  virtual bool
-  registerDevice(std::shared_ptr<Information_Model::Device> /* device */) {
+  virtual bool registerDevice(
+      std::shared_ptr<Information_Model::Device> /* device */) {
     throw std::runtime_error(
         "Called base implementation of ModelRegistryInterface::registerDevice");
   }
@@ -33,9 +33,9 @@ public:
    *
    * @param device_id
    * @return true - deletion succeeded
-   * @return false - deletion failled
+   * @return false - deletion failed
    */
-  virtual bool deregisterDevice(const std::string & /* device_id */) {
+  virtual bool deregisterDevice(const std::string& /* device_id */) {
     throw std::runtime_error("Called base implementation of "
                              "ModelRegistryInterface::deregisterDevice");
   }

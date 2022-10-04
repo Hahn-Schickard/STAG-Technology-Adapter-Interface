@@ -11,7 +11,7 @@ namespace testing {
 
 using RegistrationHandler = std::function<bool(Information_Model::DevicePtr)>;
 using RegistrationHandlerPtr = std::shared_ptr<RegistrationHandler>;
-using DeregistrationHandler = std::function<bool(const std::string &)>;
+using DeregistrationHandler = std::function<bool(const std::string&)>;
 using DeregistrationHandlerPtr = std::shared_ptr<DeregistrationHandler>;
 
 class ModelRegistryMock : public ModelRegistryInterface {
@@ -20,14 +20,14 @@ class ModelRegistryMock : public ModelRegistryInterface {
 
 public:
   ModelRegistryMock()
-      : ModelRegistryMock(RegistrationHandlerPtr(),
-                          DeregistrationHandlerPtr()) {}
+      : ModelRegistryMock(
+            RegistrationHandlerPtr(), DeregistrationHandlerPtr()) {}
   ModelRegistryMock(RegistrationHandlerPtr registrator)
       : ModelRegistryMock(registrator, DeregistrationHandlerPtr()) {}
   ModelRegistryMock(DeregistrationHandlerPtr deregistrator)
       : ModelRegistryMock(RegistrationHandlerPtr(), deregistrator) {}
   ModelRegistryMock(RegistrationHandlerPtr registrator,
-                    DeregistrationHandlerPtr deregistrator)
+      DeregistrationHandlerPtr deregistrator)
       : registrator_(registrator), deregistrator_(deregistrator) {
     if (registrator_) {
       ON_CALL(*this, registerDevice)
@@ -37,16 +37,16 @@ public:
     }
     if (deregistrator_) {
       ON_CALL(*this, deregisterDevice)
-          .WillByDefault([this](const std::string &device_id) -> bool {
+          .WillByDefault([this](const std::string& device_id) -> bool {
             return deregistrator_->operator()(device_id);
           });
     }
   }
 
   MOCK_METHOD(bool, registerDevice, (Information_Model::DevicePtr /* device */),
-              (override));
-  MOCK_METHOD(bool, deregisterDevice, (const std::string & /* device_id */),
-              (override));
+      (override));
+  MOCK_METHOD(
+      bool, deregisterDevice, (const std::string& /* device_id */), (override));
 };
 } // namespace testing
 } // namespace Technology_Adapter

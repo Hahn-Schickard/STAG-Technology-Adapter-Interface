@@ -2,6 +2,7 @@
 #define __TECHNOLOGY_MANAGER_INTERFACE_HPP
 
 #include "TechnologyAdapter.hpp"
+
 #include <memory>
 
 namespace Technology_Adapter {
