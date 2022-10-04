@@ -1,3 +1,4 @@
+# Changelog
 ## [0.1.8] - 2022.02.02
 ### Changed
  - Information_Model dependency version to 0.2.0
@@ -14,12 +15,12 @@
 ### Fixed
  - spelling mistakes
 
-### Changed 
+### Changed
  - `TechnologyAdapterMock` to use GTest 1.10.0 notation
 
-### Added 
+### Added
  - `ModelRegistryMock` support for `registerDevice()` callback
- - `ModelRegistryMock` support for `deregisterDevice()` callback 
+ - `ModelRegistryMock` support for `deregisterDevice()` callback
 
 ## [0.1.5] - 2021.04.01
 ### Changed
@@ -27,7 +28,7 @@
  - Information_Model to 0.1.5
 
 ### Added
- - Example runner 
+ - Example runner
  - Valgrind memory leak check
 
 ## [0.1.4] - 2020.11.16
@@ -39,18 +40,18 @@
  - Information Model 0.1.4 dependency
  - Documentation to new classes
 
-### Changed 
+### Changed
  - `TechnologyAdapter` to use integrated interfaces instead of the external Device_Building_And_Registration
  - technology_adapter_tests.cc to use `DeviceBuilderMock` and `ModelRegistryMock` instances
 
 ### Removed
  - Device_Building_And_Registration dependency
- - `Information_Access_Manager` namespace 
- 
+ - `Information_Access_Manager` namespace
+
 ## [0.1.3] - 2020.10.02
-### Added 
+### Added
  - Test cases for start and stop methods
- - start and stop method documentation 
+ - start and stop method documentation
 
 ### Changed
  - Device_Building_And_Registration to 0.1.2
@@ -77,13 +78,13 @@
 ## [0.1.0] - 2020.09.17
 ### Removed
  - unit tests
- 
+
 ### Changed
- - CMakeLists.txt to use Cmake 3.x best practices 
+ - CMakeLists.txt to use Cmake 3.x best practices
  - auto generated doc style
  - utility scripts to use python
- 
-### Added 
+
+### Added
  - Separate _MOCK directory
  - conan package configuration
  - License
@@ -92,8 +93,8 @@
  - conan packaging
  - conan package integration test
 
-## [Initial Commit] - 2020.02.06 
-### Added 
+## [Initial Commit] - 2020.02.06
+### Added
  - Moved the `Device` builder part from the Information Model Manager
  - Changelog
  - Authors
@@ -108,6 +109,6 @@
  - `DeviceBuilder`
  - Cmake target name to Device_Builder
 
-### Removed 
+### Removed
  - Old test cases
  - `DeviceElementGroup::findSubelement` method
