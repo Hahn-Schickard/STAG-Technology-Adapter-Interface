@@ -1,8 +1,9 @@
 #ifndef __TECHNOLOGY_ADAPTER_INTERFACE_HPP
 #define __TECHNOLOGY_ADAPTER_INTERFACE_HPP
 
+#include "HaSLL/LoggerManager.hpp"
 #include "Information_Model/DeviceBuilderInterface.hpp"
-#include "LoggerRepository.hpp"
+
 #include "ModelRegistryInterface.hpp"
 #include "TechnologyAdapter.hpp"
 
@@ -32,28 +33,26 @@ class TechnologyAdapter {
   std::string adapter_name_;
   DeviceBuilderPtr builder_interface_;
   ModelRegistryPtr registry_interface_;
-  LoggerPtr adapter_logger_;
+  HaSLI::LoggerPtr adapter_logger_;
 
 public:
   TechnologyAdapter(const std::string &name)
       : adapter_name_(name), builder_interface_(DeviceBuilderPtr()),
         registry_interface_(ModelRegistryPtr()),
-        adapter_logger_(HaSLL::LoggerRepository::getInstance().registerLoger(
-            adapter_name_)) {
-    adapter_logger_->log(HaSLL::SeverityLevel::TRACE,
-                         "TechnologyAdapter::TechnologyAdapter({})",
-                         adapter_name_);
+        adapter_logger_(HaSLI::LoggerManager::registerLogger(adapter_name_))) {
+    adapter_logger_->log(HaSLI::SeverityLevel::TRACE,
+        "TechnologyAdapter::TechnologyAdapter({})", adapter_name_);
   }
 
   virtual ~TechnologyAdapter() = default;
 
   const std::string getAdapterName() const { return adapter_name_; }
 
-  LoggerPtr getLogger() { return adapter_logger_; }
+  HaSLI::LoggerPtr getLogger() { return adapter_logger_; }
 
   void setInterfaces(DeviceBuilderPtr builder, ModelRegistryPtr registry) {
-    adapter_logger_->log(HaSLL::SeverityLevel::TRACE,
-                         "TechnologyAdapter::setInterfaces()");
+    adapter_logger_->log(
+        HaSLI::SeverityLevel::TRACE, "TechnologyAdapter::setInterfaces()");
     builder_interface_ = builder;
     registry_interface_ = registry;
     interfaceSet();
@@ -106,7 +105,7 @@ public:
           "Model registry interface is not set for " + adapter_name_;
       throw std::runtime_error(std::move(error_msg));
     }
-    adapter_logger_->log(HaSLL::SeverityLevel::INFO, "Started!");
+    adapter_logger_->log(HaSLI::SeverityLevel::INFO, "Started!");
   }
 
   /**
@@ -118,8 +117,8 @@ public:
    *
    */
   virtual void stop() {
-    adapter_logger_->log(HaSLL::SeverityLevel::INFO,
-                         "Received a stop command!");
+    adapter_logger_->log(
+        HaSLI::SeverityLevel::INFO, "Received a stop command!");
   }
 };
 

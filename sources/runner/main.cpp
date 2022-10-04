@@ -1,8 +1,12 @@
 #include "TechnologyManagerInterface.hpp"
 
+#include "HaSLL/LoggerManager.hpp"
+#include "HaSLL/SPD_LoggerRepository.hpp"
+
 #include <iostream>
 
 using namespace std;
+using namespace HaSLL;
 using namespace Technology_Adapter;
 
 class TechnologyManager : public TechnologyManagerInterface {
@@ -19,6 +23,9 @@ public:
 };
 
 int main() {
+  auto repo = make_shared<SPD_LoggerRepository>();
+  LoggerManager::initialise(repo);
+
   auto fake = TechnologyManager();
   fake.registerTechnologyAdapter(shared_ptr<TechnologyAdapter>());
   exit(EXIT_SUCCESS);
