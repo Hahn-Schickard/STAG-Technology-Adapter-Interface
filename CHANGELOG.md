@@ -1,4 +1,9 @@
 # Changelog
+## [0.1.9] - 2022.10.04
+### Changed
+ - HaSLL dependency version to 0.3.1
+ - Information_Model dependency version to 0.2.1
+
 ## [0.1.8] - 2022.02.02
 ### Changed
  - Information_Model dependency version to 0.2.0
