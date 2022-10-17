@@ -4,4 +4,4 @@
 ## Possible solution
 <!--- Not obligatory, quick brainstorm for possible implementation/solution use @user to mention a specific user-->
 
-~Task ~New ~"Normal Priority"
+~"Type::Task" ~"Prio::Normal"
