@@ -1,4 +1,11 @@
 # Changelog
+## [0.1.10] - 2022.11.17
+### Changed
+ - conan packaging recipe
+ - gtest dependency to fuzzy v1.11
+ - Information_Model dependency to fuzzy v0.2
+ - HaSLL dependency to fuzzy v0.3
+
 ## [0.1.9] - 2022.10.04
 ### Changed
  - HaSLL dependency version to 0.3.1
