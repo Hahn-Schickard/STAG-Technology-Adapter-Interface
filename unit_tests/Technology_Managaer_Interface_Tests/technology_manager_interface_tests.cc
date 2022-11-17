@@ -8,6 +8,7 @@ using namespace std;
 using namespace Technology_Adapter;
 using namespace Technology_Adapter::testing;
 
+// NOLINTNEXTLINE
 TEST(TechnologyManagerInterfaceTest, canRegister) {
   TechnologyManagerInterfaceMock manager;
   EXPECT_CALL(manager, registerTechnologyAdapter(::testing::_));
@@ -16,6 +17,7 @@ TEST(TechnologyManagerInterfaceTest, canRegister) {
       make_shared<TechnologyAdapterMock>("I am not adapted!"));
 }
 
+// NOLINTNEXTLINE
 TEST(TechnologyManagerInterfaceTest, canDeregister) {
   TechnologyManagerInterfaceMock manager;
   EXPECT_CALL(manager, deregisterTechnologyAdapter(::testing::_));

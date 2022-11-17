@@ -9,6 +9,7 @@ using namespace std;
 using namespace Information_Model::testing;
 using namespace Technology_Adapter::testing;
 
+// NOLINTNEXTLINE
 TEST(TechnologyAdapterTest, canSetBuildingAndRegistrationInterface) {
   TechnologyAdapterMock adapter("adopt me!");
   EXPECT_CALL(adapter, interfaceSet());
@@ -17,6 +18,7 @@ TEST(TechnologyAdapterTest, canSetBuildingAndRegistrationInterface) {
       make_shared<ModelRegistryMock>());
 }
 
+// NOLINTNEXTLINE
 TEST(TechnologyAdapterTest, canStart) {
   TechnologyAdapterMock adapter("adopt me!");
   adapter.setInterfaces(make_shared<DeviceBuilderInterfaceMock>(),
@@ -27,6 +29,7 @@ TEST(TechnologyAdapterTest, canStart) {
   EXPECT_NO_THROW(adapter.start());
 }
 
+// NOLINTNEXTLINE
 TEST(TechnologyAdapterTest, throwsRuntimeErrorOnBadStart) {
   TechnologyAdapterMock adapter("adopt me!");
 
@@ -35,6 +38,7 @@ TEST(TechnologyAdapterTest, throwsRuntimeErrorOnBadStart) {
   EXPECT_THROW(adapter.start(), runtime_error);
 }
 
+// NOLINTNEXTLINE
 TEST(TechnologyAdapterTest, canStop) {
   TechnologyAdapterMock adapter("adopt me!");
 
