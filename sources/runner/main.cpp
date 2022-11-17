@@ -24,10 +24,20 @@ public:
 };
 
 int main() {
-  auto repo = make_shared<SPD_LoggerRepository>();
-  LoggerManager::initialise(repo);
+  try {
+    auto repo = make_shared<SPD_LoggerRepository>();
+    LoggerManager::initialise(repo);
 
-  auto fake = TechnologyManager();
-  fake.registerTechnologyAdapter(shared_ptr<TechnologyAdapter>());
-  exit(EXIT_SUCCESS);
+    auto mock = TechnologyManager();
+    mock.registerTechnologyAdapter(shared_ptr<TechnologyAdapter>());
+
+    cout << "Mock test successful." << endl;
+    exit(EXIT_SUCCESS);
+  } catch (const exception& ex) {
+    cerr << "An unhandled exception occurred while running mock test. "
+            "Exception: "
+         << ex.what() << endl;
+    cerr << "Mock test failed." << endl;
+    exit(EXIT_FAILURE);
+  }
 }
