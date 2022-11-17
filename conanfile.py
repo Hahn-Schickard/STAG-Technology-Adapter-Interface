@@ -2,16 +2,15 @@ from conans import ConanFile, CMake, tools
 from conans.tools import load
 import re
 import os
-import shutil
 
 
 class PackageConan(ConanFile):
     license = "Apache 2.0"
-    topics = ('lwm2m', 'server', 'coap')
-    build_requires = "gtest/1.10.0"
+    topics = ('stag', 'technology-adapter-interface')
+    build_requires = "gtest/[~1.11]"
     requires = [
-        "Information_Model/0.2.1@hahn-schickard/stable",
-        "HaSLL/0.3.1@hahn-schickard/stable"
+        "Information_Model/[~0.2]@hahn-schickard/stable",
+        "HaSLL/[~0.3]@hahn-schickard/stable"
     ]
     settings = "os", "compiler", "build_type", "arch"
     options = {"shared": [True, False],
@@ -52,6 +51,7 @@ class PackageConan(ConanFile):
         self._cmake = CMake(self)
         self._cmake.verbose = True
         self._cmake.definitions['STATIC_CODE_ANALYSIS'] = False
+        self._cmake.definitions['RUN_TESTS'] = False
         self._cmake.definitions['USE_CONAN'] = True
         self._cmake.configure()
         return self._cmake
@@ -71,3 +71,6 @@ class PackageConan(ConanFile):
         self.cpp_info.libs = tools.collect_libs(self)
         self.output.info('Collected libs: \n{}'.format(
             '\n'.join(self.cpp_info.libs)))
+
+    def package_id(self):
+        self.info.header_only()
