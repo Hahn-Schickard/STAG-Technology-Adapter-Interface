@@ -1,6 +1,6 @@
 {
     "project_template": "cpp",
-    "project_template_version": "0.1.14",
+    "project_template_version": "0.1.15",
     "project_name_long": "Technology Adapter Interface",
     "project_name_short": "Technology_Adapter_Interface",
     "project_description": "This interface provides all of functionality access from Information Access Manager and required interfaces for various Technology Adapter implementations",
