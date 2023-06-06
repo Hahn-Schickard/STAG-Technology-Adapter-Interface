@@ -11,32 +11,28 @@ namespace testing {
 
 using RegistrationHandler =
     std::function<bool(Information_Model::NonemptyDevicePtr)>;
-using RegistrationHandlerPtr = std::shared_ptr<RegistrationHandler>;
 using DeregistrationHandler = std::function<bool(size_t)>;
-using DeregistrationHandlerPtr = std::shared_ptr<DeregistrationHandler>;
 
 struct ModelRegistryMock : public ModelRegistryInterface {
-  ModelRegistryMock()
-      : ModelRegistryMock(
-            RegistrationHandlerPtr(), DeregistrationHandlerPtr()) {}
-  ModelRegistryMock(RegistrationHandlerPtr registrator)
-      : ModelRegistryMock(registrator, DeregistrationHandlerPtr()) {}
-  ModelRegistryMock(DeregistrationHandlerPtr deregistrator)
-      : ModelRegistryMock(RegistrationHandlerPtr(), deregistrator) {}
-  ModelRegistryMock(RegistrationHandlerPtr registrator,
-      DeregistrationHandlerPtr deregistrator)
+  ModelRegistryMock() = default;
+  ModelRegistryMock(RegistrationHandler registrator)
+      : ModelRegistryMock(registrator, DeregistrationHandler()) {}
+  ModelRegistryMock(DeregistrationHandler deregistrator)
+      : ModelRegistryMock(RegistrationHandler(), deregistrator) {}
+  ModelRegistryMock(
+      RegistrationHandler registrator, DeregistrationHandler deregistrator)
       : registrator_(registrator), deregistrator_(deregistrator) {
     if (registrator_) {
       ON_CALL(*this, registerDevice)
           .WillByDefault(
               [this](Information_Model::NonemptyDevicePtr device) -> bool {
-                return registrator_->operator()(device);
+                return registrator_(device);
               });
     }
     if (deregistrator_) {
       ON_CALL(*this, deregisterDevice)
-          .WillByDefault([this](size_t device_id) -> bool {
-            return deregistrator_->operator()(device_id);
+          .WillByDefault([this](size_t device_id_hash) -> bool {
+            return deregistrator_(device_id_hash);
           });
     }
   }
@@ -47,8 +43,8 @@ struct ModelRegistryMock : public ModelRegistryInterface {
       bool, deregisterDevice, (size_t /* device_id_hash */), (override));
 
 private:
-  RegistrationHandlerPtr registrator_;
-  DeregistrationHandlerPtr deregistrator_;
+  RegistrationHandler registrator_;
+  DeregistrationHandler deregistrator_;
 };
 } // namespace testing
 } // namespace Technology_Adapter
