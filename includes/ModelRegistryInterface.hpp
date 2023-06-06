@@ -11,25 +11,24 @@ public:
   virtual ~ModelRegistryInterface() = default;
 
   /**
-   * @brief This method takes ownership of a given Device instance and registers
-   * it within the Information Model. This method MUST be called like this:
-   * @code{.cpp}
-   * auto device = BuildingAndRegistrationInterface->getDevice();
-   * BuildingAndRegistrationInterface->registerDevice(move(device));
-   * @endcode
+   * @brief Registers a given device to Information Model Registry
+   *
+   * Device instance MUST be built and acquired via the
+   * Information_Model::DeviceBuilderInterface
    *
    * @param device
    * @return true - registration succeeded
    * @return false - registration failed
    */
   virtual bool registerDevice(
-      std::shared_ptr<Information_Model::Device> /* device */) {
+      Information_Model::NonemptyDevicePtr /* device */) {
     throw std::runtime_error(
         "Called base implementation of ModelRegistryInterface::registerDevice");
   }
 
   /**
-   * @brief This method deletes a given Device, identified by its ID.
+   * @brief This method deletes a given Device from the Information Model
+   * Registry
    *
    * @param device_id
    * @return true - deletion succeeded

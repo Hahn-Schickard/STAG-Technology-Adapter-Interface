@@ -9,7 +9,8 @@
 namespace Technology_Adapter {
 namespace testing {
 
-using RegistrationHandler = std::function<bool(Information_Model::DevicePtr)>;
+using RegistrationHandler =
+    std::function<bool(Information_Model::NonemptyDevicePtr)>;
 using RegistrationHandlerPtr = std::shared_ptr<RegistrationHandler>;
 using DeregistrationHandler = std::function<bool(const std::string&)>;
 using DeregistrationHandlerPtr = std::shared_ptr<DeregistrationHandler>;
@@ -31,9 +32,10 @@ public:
       : registrator_(registrator), deregistrator_(deregistrator) {
     if (registrator_) {
       ON_CALL(*this, registerDevice)
-          .WillByDefault([this](Information_Model::DevicePtr device) -> bool {
-            return registrator_->operator()(device);
-          });
+          .WillByDefault(
+              [this](Information_Model::NonemptyDevicePtr device) -> bool {
+                return registrator_->operator()(device);
+              });
     }
     if (deregistrator_) {
       ON_CALL(*this, deregisterDevice)
@@ -43,8 +45,8 @@ public:
     }
   }
 
-  MOCK_METHOD(bool, registerDevice, (Information_Model::DevicePtr /* device */),
-      (override));
+  MOCK_METHOD(bool, registerDevice,
+      (Information_Model::NonemptyDevicePtr /* device */), (override));
   MOCK_METHOD(
       bool, deregisterDevice, (const std::string& /* device_id */), (override));
 };
