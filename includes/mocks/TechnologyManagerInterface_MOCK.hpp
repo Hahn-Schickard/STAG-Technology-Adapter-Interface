@@ -7,8 +7,7 @@
 
 namespace Technology_Adapter {
 namespace testing {
-class TechnologyManagerInterfaceMock : public TechnologyManagerInterface {
-public:
+struct TechnologyManagerInterfaceMock : public TechnologyManagerInterface {
   MOCK_METHOD(bool, registerTechnologyAdapter,
       (TechnologyAdapterPtr /* adapter */), (override));
 

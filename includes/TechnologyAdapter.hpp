@@ -28,24 +28,15 @@ using ModelRegistryPtr = std::shared_ptr<ModelRegistryInterface>;
  * process can receive a stop command at any point during the objects lifetime.
  *
  */
-class TechnologyAdapter {
-  std::string adapter_name_;
-  DeviceBuilderPtr builder_interface_;
-  ModelRegistryPtr registry_interface_;
-  HaSLI::LoggerPtr adapter_logger_;
-
-public:
+struct TechnologyAdapter {
   TechnologyAdapter(const std::string& name)
-      : adapter_name_(name), builder_interface_(DeviceBuilderPtr()),
-        registry_interface_(ModelRegistryPtr()),
+      : adapter_name_(name),
         adapter_logger_(HaSLI::LoggerManager::registerLogger(adapter_name_)) {
     adapter_logger_->log(HaSLI::SeverityLevel::TRACE,
         "TechnologyAdapter::TechnologyAdapter({})", adapter_name_);
   }
 
   virtual ~TechnologyAdapter() = default;
-
-  const std::string getAdapterName() const { return adapter_name_; }
 
   HaSLI::LoggerPtr getLogger() { return adapter_logger_; }
 
@@ -119,6 +110,13 @@ public:
     adapter_logger_->log(
         HaSLI::SeverityLevel::INFO, "Received a stop command!");
   }
+
+  const std::string adapter_name_;
+
+private:
+  HaSLI::LoggerPtr adapter_logger_;
+  DeviceBuilderPtr builder_interface_;
+  ModelRegistryPtr registry_interface_;
 };
 
 using TechnologyAdapterPtr = std::shared_ptr<TechnologyAdapter>;

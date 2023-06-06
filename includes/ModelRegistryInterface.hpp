@@ -6,8 +6,7 @@
 #include <memory>
 
 namespace Technology_Adapter {
-class ModelRegistryInterface {
-public:
+struct ModelRegistryInterface {
   virtual ~ModelRegistryInterface() = default;
 
   /**
