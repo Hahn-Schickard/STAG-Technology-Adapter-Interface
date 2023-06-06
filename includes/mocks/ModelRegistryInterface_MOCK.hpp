@@ -12,7 +12,7 @@ namespace testing {
 using RegistrationHandler =
     std::function<bool(Information_Model::NonemptyDevicePtr)>;
 using RegistrationHandlerPtr = std::shared_ptr<RegistrationHandler>;
-using DeregistrationHandler = std::function<bool(const std::string&)>;
+using DeregistrationHandler = std::function<bool(size_t)>;
 using DeregistrationHandlerPtr = std::shared_ptr<DeregistrationHandler>;
 
 struct ModelRegistryMock : public ModelRegistryInterface {
@@ -35,7 +35,7 @@ struct ModelRegistryMock : public ModelRegistryInterface {
     }
     if (deregistrator_) {
       ON_CALL(*this, deregisterDevice)
-          .WillByDefault([this](const std::string& device_id) -> bool {
+          .WillByDefault([this](size_t device_id) -> bool {
             return deregistrator_->operator()(device_id);
           });
     }
@@ -44,7 +44,7 @@ struct ModelRegistryMock : public ModelRegistryInterface {
   MOCK_METHOD(bool, registerDevice,
       (Information_Model::NonemptyDevicePtr /* device */), (override));
   MOCK_METHOD(
-      bool, deregisterDevice, (const std::string& /* device_id */), (override));
+      bool, deregisterDevice, (size_t /* device_id_hash */), (override));
 
 private:
   RegistrationHandlerPtr registrator_;

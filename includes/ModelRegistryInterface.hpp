@@ -29,15 +29,17 @@ struct ModelRegistryInterface {
    * @brief This method deletes a given Device from the Information Model
    * Registry
    *
-   * @param device_id
+   * @param device_id_hash
    * @return true - deletion succeeded
    * @return false - deletion failed
    */
-  virtual bool deregisterDevice(const std::string& /* device_id */) {
+  virtual bool deregisterDevice(size_t /* device_id_hash */) {
     throw std::runtime_error("Called base implementation of "
                              "ModelRegistryInterface::deregisterDevice");
   }
 };
+
+using ModelRegistryInterfacePtr = std::shared_ptr<ModelRegistryInterface>;
 } // namespace Technology_Adapter
 
 #endif //__TECHNOLOGY_ADAPTER_MODEL_REGISTRY_INTERFACE_HPP
