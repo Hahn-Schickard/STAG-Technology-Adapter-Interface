@@ -68,13 +68,25 @@ struct TechnologyAdapter {
 
   /**
    * @brief This method is called once a valid Building and Registration
-   * Interface was set.
+   * Interface was set
    *
+   * It is used to inform the implementers of this class,
+   * instead of implementers having to rely on getDeviceBuilder() and
+   * getModelRegistry() method calls to return valid interface implementations
+   *
+   * If this capability is not required, you MAY leave this method with it's
+   * default implementation
+   *
+   * @attention
+   * This method is ONLY called once a Technology Adapter implementation is
+   * registered by Information Model Manager. Adapter registration WILL happen
+   * ONLY after Technology Adapter implementation constructor call is finished,
+   * but before it is started. There is no guarantee that DeviceBuilderPtr and
+   * ModelRegistryPtr will have valid values before an Adapter implementation is
+   * started, even is it is constructed. Only after this method is called it is
+   * guaranteed.
    */
-  virtual void interfaceSet() {
-    throw std::runtime_error(
-        "Called base implementation of TechnologyAdapter::interfaceSet");
-  }
+  virtual void interfaceSet() {}
 
   /**
    * @brief Non-blocking start method, throws std::runtime_error if building and
