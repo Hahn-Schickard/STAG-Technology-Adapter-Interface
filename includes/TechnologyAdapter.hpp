@@ -90,10 +90,10 @@ public:
    * This method is ONLY called once a Technology Adapter implementation is
    * registered by Information Model Manager. Adapter registration WILL happen
    * ONLY after Technology Adapter implementation constructor call is finished,
-   * but before it is started. There is no guarantee that after Technology
-   * Adapter implementation is constructed, but before it is started,
-   * DeviceBuilderPtr and ModelRegistryPtr will have valid values. Only after
-   * this method is called, is this guaranteed
+   * but before it is started. There is no guarantee that DeviceBuilderPtr and
+   * ModelRegistryPtr will have valid values before an Adapter implementation is
+   * started, even is it is constructed. Only after this method is called it is
+   * guaranteed.
    */
   virtual void interfaceSet() {}
 
