@@ -89,12 +89,20 @@ struct TechnologyAdapter {
   virtual void interfaceSet() {}
 
   /**
-   * @brief Non-blocking start method, throws std::runtime_error if building and
-   * registration interface was not set before this method was called
+   * @brief Non-blocking start method, starts Technology Adapter implementation
+   * operation in a separate thread or an async task
    *
-   * Implementations must use Decorator pattern for this method.
-   * Implementations should start a thread in the override of this method.
+   * @attention
+   * Implementations MUST use Decorator pattern for this method
    *
+   * @note
+   * Implementations MUST start a thread or an async task in the
+   * override of this method
+   *
+   * @throws std::runtime_error - if building interface was not
+   * set before this method was called
+   * @throws std::runtime_error - if registry interface was not
+   * set before this method was called
    */
   virtual void start() {
     if (!builder_interface_) {
@@ -111,12 +119,17 @@ struct TechnologyAdapter {
   }
 
   /**
-   * @brief Blocking stop method. Blocks until the thread is finished working.
+   * @brief Blocking stop method. Informs the internal thread or async task to
+   * stop accepting any new work and finish up any existing task
    *
-   * Implementations must use Decorator pattern for this method.
-   * Implementations should call a join on the thread in the override of this
-   * method.
+   * Blocks until the internal thread is finished working
    *
+   * @attention
+   * Implementations MUST use Decorator pattern for this method
+   *
+   * @note
+   * Implementations SHOULD call a join on the thread or wait for the result of
+   * the async task in the override of this method
    */
   virtual void stop() {
     adapter_logger_->log(
