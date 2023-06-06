@@ -15,11 +15,7 @@ using RegistrationHandlerPtr = std::shared_ptr<RegistrationHandler>;
 using DeregistrationHandler = std::function<bool(const std::string&)>;
 using DeregistrationHandlerPtr = std::shared_ptr<DeregistrationHandler>;
 
-class ModelRegistryMock : public ModelRegistryInterface {
-  RegistrationHandlerPtr registrator_;
-  DeregistrationHandlerPtr deregistrator_;
-
-public:
+struct ModelRegistryMock : public ModelRegistryInterface {
   ModelRegistryMock()
       : ModelRegistryMock(
             RegistrationHandlerPtr(), DeregistrationHandlerPtr()) {}
@@ -49,6 +45,10 @@ public:
       (Information_Model::NonemptyDevicePtr /* device */), (override));
   MOCK_METHOD(
       bool, deregisterDevice, (const std::string& /* device_id */), (override));
+
+private:
+  RegistrationHandlerPtr registrator_;
+  DeregistrationHandlerPtr deregistrator_;
 };
 } // namespace testing
 } // namespace Technology_Adapter

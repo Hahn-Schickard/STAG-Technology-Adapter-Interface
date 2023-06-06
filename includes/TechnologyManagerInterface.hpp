@@ -6,8 +6,9 @@
 #include <memory>
 
 namespace Technology_Adapter {
-class TechnologyManagerInterface {
-public:
+struct TechnologyManagerInterface {
+  virtual ~TechnologyManagerInterface() = default;
+
   virtual bool registerTechnologyAdapter(TechnologyAdapterPtr /* adapter */) {
     throw std::runtime_error(
         "Called base implementation of "
@@ -18,7 +19,6 @@ public:
         "Called base implementation of "
         "TechnologyManagerInterface::deregisterTechnologyAdapter");
   }
-  virtual ~TechnologyManagerInterface() = default;
 };
 } // namespace Technology_Adapter
 
