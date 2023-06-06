@@ -22,8 +22,7 @@ public:
    * @return true - registration succeeded
    * @return false - registration failed
    */
-  virtual bool registerDevice(
-      std::shared_ptr<Information_Model::Device> /* device */) {
+  virtual bool registerDevice(Information_Model::DevicePtr /* device */) {
     throw std::runtime_error(
         "Called base implementation of ModelRegistryInterface::registerDevice");
   }
