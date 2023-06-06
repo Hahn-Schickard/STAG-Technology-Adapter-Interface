@@ -27,7 +27,8 @@ public:
   }
 
   /**
-   * @brief This method deletes a given Device, identified by its ID.
+   * @brief This method deletes a given Device from the Information Model
+   * Registry
    *
    * @param device_id
    * @return true - deletion succeeded
