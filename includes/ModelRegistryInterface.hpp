@@ -11,12 +11,10 @@ public:
   virtual ~ModelRegistryInterface() = default;
 
   /**
-   * @brief This method takes ownership of a given Device instance and registers
-   * it within the Information Model. This method MUST be called like this:
-   * @code{.cpp}
-   * auto device = BuildingAndRegistrationInterface->getDevice();
-   * BuildingAndRegistrationInterface->registerDevice(move(device));
-   * @endcode
+   * @brief Registers a given device to Information Model Registry
+   *
+   * Device instance MUST be built and acquired via the
+   * Information_Model::DeviceBuilderInterface
    *
    * @param device
    * @return true - registration succeeded
