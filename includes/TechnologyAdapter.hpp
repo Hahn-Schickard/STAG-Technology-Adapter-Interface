@@ -79,7 +79,11 @@ struct TechnologyAdapter {
         "TechnologyAdapter::TechnologyAdapter({})", adapter_name_);
   }
 
-  virtual ~TechnologyAdapter() = default;
+  virtual ~TechnologyAdapter() {
+    if (registry_interface_) {
+      registry_interface_->deregisterAll();
+    }
+  }
 
   HaSLI::LoggerPtr getLogger() { return adapter_logger_; }
 
