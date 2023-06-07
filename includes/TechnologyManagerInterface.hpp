@@ -14,6 +14,7 @@ struct TechnologyManagerInterface {
         "Called base implementation of "
         "TechnologyManagerInterface::registerTechnologyAdapter");
   }
+
   virtual bool deregisterTechnologyAdapter(TechnologyAdapterPtr /* adapter */) {
     throw std::runtime_error(
         "Called base implementation of "
