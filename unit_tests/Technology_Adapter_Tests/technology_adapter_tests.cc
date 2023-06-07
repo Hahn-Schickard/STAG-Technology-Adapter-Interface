@@ -1,6 +1,6 @@
 #include "Information_Model/mocks/DeviceBuilderInterface_MOCK.hpp"
 #include "Information_Model/mocks/DeviceMockBuilder.hpp"
-#include "ModelRegistryInterface_MOCK.hpp"
+#include "ModelRepositoryInterface_MOCK.hpp"
 #include "TechnologyAdapter_MOCK.hpp"
 
 #include <gtest/gtest.h>
@@ -17,14 +17,14 @@ TEST(TechnologyAdapterTest, canSetBuildingAndRegistrationInterface) {
   EXPECT_CALL(adapter, interfaceSet());
 
   adapter.setInterfaces(make_shared<DeviceBuilderInterfaceMock>(),
-      make_shared<ModelRegistryMock>());
+      make_shared<ModelRepositoryMock>());
 }
 
 // NOLINTNEXTLINE
 TEST(TechnologyAdapterTest, canStart) {
   TechnologyAdapterMock adapter("adopt me!");
   adapter.setInterfaces(make_shared<DeviceBuilderInterfaceMock>(),
-      make_shared<ModelRegistryMock>());
+      make_shared<ModelRepositoryMock>());
 
   EXPECT_CALL(adapter, start());
 
@@ -35,10 +35,10 @@ TEST(TechnologyAdapterTest, canStart) {
 TEST(TechnologyAdapterTest, canRegisterDevice) {
   TechnologyAdapterMock adapter("adopt me!");
   auto builder = make_shared<DeviceMockBuilder>();
-  auto registry = make_shared<ModelRegistryMock>();
+  auto registry = make_shared<ModelRepositoryMock>();
   adapter.setInterfaces(builder, registry);
 
-  EXPECT_CALL(*(registry.get()), registerDevice(::testing::_));
+  EXPECT_CALL(*(registry.get()), add(::testing::_));
 
   auto model_builder = adapter.getDeviceBuilder();
   model_builder->buildDeviceBase("12345", "Mock Device", "Just a mock");
@@ -54,10 +54,10 @@ TEST(TechnologyAdapterTest, canRegisterDevice) {
 TEST(TechnologyAdapterTest, canDeregisterDevice) {
   TechnologyAdapterMock adapter("adopt me!");
   auto builder = make_shared<DeviceBuilderInterfaceMock>();
-  auto registry = make_shared<ModelRegistryMock>();
+  auto registry = make_shared<ModelRepositoryMock>();
   adapter.setInterfaces(builder, registry);
 
-  EXPECT_CALL(*(registry.get()), deregisterDevice(::testing::_));
+  EXPECT_CALL(*(registry.get()), remove(::testing::_));
 
   auto model_registry = adapter.getModelRegistry();
 
