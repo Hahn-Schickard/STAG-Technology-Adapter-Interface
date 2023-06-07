@@ -84,20 +84,22 @@ struct TechnologyAdapter {
    * but before it is started. There is no guarantee that DeviceBuilderPtr and
    * ModelRegistryPtr will have valid values before an Adapter implementation is
    * started, even is it is constructed. Only after this method is called it is
-   * guaranteed.
+   * guaranteed
    */
   virtual void interfaceSet() {}
 
   /**
    * @brief Non-blocking start method, starts Technology Adapter implementation
-   * operation in a separate thread or an async task
+   * communication operations
    *
    * @attention
-   * Implementations MUST use Decorator pattern for this method
+   * Implementations MUST use Decorator pattern for this method, if custom
+   * start/stop functionality is required
    *
    * @note
-   * Implementations MUST start a thread or an async task in the
-   * override of this method
+   * Implementations MUST start their communication operations in a thread or an
+   * async task in the override of this method if active communication
+   * operations are used
    *
    * @throws std::runtime_error - if building interface was not
    * set before this method was called
@@ -119,17 +121,18 @@ struct TechnologyAdapter {
   }
 
   /**
-   * @brief Blocking stop method. Informs the internal thread or async task to
-   * stop accepting any new work and finish up any existing task
-   *
-   * Blocks until the internal thread is finished working
+   * @brief Blocking stop method, stops Technology Adapter implementation
+   * communication operations. Blocks until communication operations are
+   * finished
    *
    * @attention
-   * Implementations MUST use Decorator pattern for this method
+   * Implementations MUST use Decorator pattern for this method, if custom
+   * start/stop functionality is required
    *
    * @note
-   * Implementations SHOULD call a join on the thread or wait for the result of
-   * the async task in the override of this method
+   * Implementations SHOULD join the thread or wait for the result of the async
+   * task in the override of this method if active communication operations are
+   * used
    */
   virtual void stop() {
     adapter_logger_->log(
