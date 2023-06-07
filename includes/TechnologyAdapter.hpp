@@ -34,6 +34,15 @@ struct TechnologyAdapter {
 
   HaSLI::LoggerPtr getLogger() { return adapter_logger_; }
 
+  /**
+   * @brief Sets the DeviceBuilderPtr and ModelRegistryPtr interfaces
+   *
+   * Used in Information Model Manager project by Technology Manager
+   * implementation
+   *
+   * @param builder
+   * @param registry
+   */
   void setInterfaces(DeviceBuilderPtr builder, ModelRegistryPtr registry) {
     adapter_logger_->log(
         HaSLI::SeverityLevel::TRACE, "TechnologyAdapter::setInterfaces()");
