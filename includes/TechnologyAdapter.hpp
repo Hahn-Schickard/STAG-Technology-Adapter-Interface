@@ -50,8 +50,9 @@ struct TechnologyAdapter {
 
   /**
    * @brief Returns a shared_ptr to device builder interface which is used to
-   * construct new Device instances. If the interface was not set returns an
-   * empty ptr
+   * construct new Device instances
+   *
+   * If the interface was not set returns an empty ptr
    *
    * @return DeviceBuilderPtr
    */
@@ -59,8 +60,9 @@ struct TechnologyAdapter {
 
   /**
    * @brief Returns a shared_ptr to model registry interface which is used to
-   * register/deregister Device instances. If the interface was not set returns
-   * an empty ptr
+   * register/deregister Device instances
+   *
+   * If the interface was not set returns an empty ptr
    *
    * @return ModelRegistryPtr
    */
