@@ -6,6 +6,12 @@
 #include <memory>
 
 namespace Technology_Adapter {
+/**
+ * @brief ModelRegistryInterface provides access to Information Model Repository
+ *
+ * Implemented in Information Model Manager and used by Technology Adapter
+ * implementations to (de)register Device abstraction instances
+ */
 struct ModelRegistryInterface {
   virtual ~ModelRegistryInterface() = default;
 
