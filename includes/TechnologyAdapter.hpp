@@ -138,7 +138,7 @@ struct TechnologyAdapter {
    * @note
    * Implementations SHOULD join the thread or wait for the result of the async
    * task in the override of this method if active communication operations are
-   * used
+   * used. @see start() for more information
    */
   virtual void stop() {
     adapter_logger_->log(
