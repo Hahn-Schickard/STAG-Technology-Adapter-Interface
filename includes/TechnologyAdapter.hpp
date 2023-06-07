@@ -104,7 +104,8 @@ struct TechnologyAdapter {
    * @note
    * Implementations MUST start their communication operations in a thread or an
    * async task in the override of this method if active communication
-   * operations are used
+   * operations, such as listening to sockets, active polling or other time
+   * intensive operations are used
    *
    * @throws std::runtime_error - if building interface was not
    * set before this method was called
