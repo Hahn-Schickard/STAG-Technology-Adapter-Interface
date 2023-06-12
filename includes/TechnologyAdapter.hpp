@@ -85,7 +85,8 @@ struct TechnologyAdapter {
 
   HaSLI::LoggerPtr getLogger() { return logger_; }
 
-  void setInterfaces(DeviceBuilderPtr builder, ModelRegistryPtr registry) {
+  void setInterfaces(
+      DeviceBuilderInterfacePtr builder, ModelRepositoryInterfacePtr registry) {
     logger_->trace("Technology Adapter {} setInterfaces() method called", name);
     builder_interface_ = builder;
     registry_interface_ = std::make_shared<ModelRegistry>(registry);
@@ -164,7 +165,7 @@ struct TechnologyAdapter {
 
   const std::string name; // NOLINT(readability-identifier-naming)
 
-private: 
+private:
   HaSLI::LoggerPtr logger_;
   DeviceBuilderInterfacePtr builder_interface_;
   ModelRegistryPtr registry_interface_;
