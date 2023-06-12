@@ -12,8 +12,6 @@
 
 namespace Technology_Adapter {
 
-using DeviceBuilderPtr =
-    std::shared_ptr<Information_Model::DeviceBuilderInterface>;
 using ModelRegistryPtr = std::shared_ptr<ModelRegistryInterface>;
 
 /**
@@ -39,7 +37,8 @@ struct TechnologyAdapter {
 
   HaSLI::LoggerPtr getLogger() { return logger_; }
 
-  void setInterfaces(DeviceBuilderPtr builder, ModelRegistryPtr registry) {
+  void setInterfaces(
+      DeviceBuilderInterfacePtr builder, ModelRegistryPtr registry) {
     logger_->trace("Technology Adapter {} setInterfaces() method called", name);
     builder_interface_ = builder;
     registry_interface_ = registry;
@@ -51,9 +50,9 @@ struct TechnologyAdapter {
    * construct new Device instances. If the interface was not set returns an
    * empty ptr
    *
-   * @return DeviceBuilderPtr
+   * @return DeviceBuilderInterfacePtr
    */
-  DeviceBuilderPtr getDeviceBuilder() { return builder_interface_; }
+  DeviceBuilderInterfacePtr getDeviceBuilder() { return builder_interface_; }
 
   /**
    * @brief Returns a shared_ptr to model registry interface which is used to
@@ -79,10 +78,10 @@ struct TechnologyAdapter {
    * This method is ONLY called once a Technology Adapter implementation is
    * registered by Information Model Manager. Adapter registration WILL happen
    * ONLY after Technology Adapter implementation constructor call is finished,
-   * but before it is started. There is no guarantee that DeviceBuilderPtr and
-   * ModelRegistryPtr will have valid values before an Adapter implementation is
-   * started, even is it is constructed. Only after this method is called it is
-   * guaranteed.
+   * but before it is started. There is no guarantee that
+   * DeviceBuilderInterfacePtr and ModelRegistryPtr will have valid values
+   * before an Adapter implementation is started, even is it is constructed.
+   * Only after this method is called it is guaranteed.
    */
   virtual void interfaceSet() {}
 
@@ -120,7 +119,7 @@ struct TechnologyAdapter {
 
 private:
   HaSLI::LoggerPtr logger_;
-  DeviceBuilderPtr builder_interface_;
+  DeviceBuilderInterfacePtr builder_interface_;
   ModelRegistryPtr registry_interface_;
 };
 
