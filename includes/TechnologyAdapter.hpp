@@ -29,20 +29,18 @@ using ModelRegistryPtr = std::shared_ptr<ModelRegistryInterface>;
  *
  */
 struct TechnologyAdapter {
-  TechnologyAdapter(const std::string& name)
-      : adapter_name_(name),
-        adapter_logger_(HaSLI::LoggerManager::registerLogger(adapter_name_)) {
-    adapter_logger_->log(HaSLI::SeverityLevel::TRACE,
-        "TechnologyAdapter::TechnologyAdapter({})", adapter_name_);
+  TechnologyAdapter(const std::string& adapter_name)
+      : name(adapter_name),
+        logger_(HaSLI::LoggerManager::registerLogger(name)) {
+    logger_->trace("TechnologyAdapter::TechnologyAdapter({})", name);
   }
 
   virtual ~TechnologyAdapter() = default;
 
-  HaSLI::LoggerPtr getLogger() { return adapter_logger_; }
+  HaSLI::LoggerPtr getLogger() { return logger_; }
 
   void setInterfaces(DeviceBuilderPtr builder, ModelRegistryPtr registry) {
-    adapter_logger_->log(
-        HaSLI::SeverityLevel::TRACE, "TechnologyAdapter::setInterfaces()");
+    logger_->trace("Technology Adapter {} setInterfaces() method called", name);
     builder_interface_ = builder;
     registry_interface_ = registry;
     interfaceSet();
@@ -98,16 +96,14 @@ struct TechnologyAdapter {
    */
   virtual void start() {
     if (!builder_interface_) {
-      std::string error_msg =
-          "Device builder interface is not set for " + adapter_name_;
+      std::string error_msg = "Device builder interface is not set for " + name;
       throw std::runtime_error(std::move(error_msg));
     }
     if (!registry_interface_) {
-      std::string error_msg =
-          "Model registry interface is not set for " + adapter_name_;
+      std::string error_msg = "Model registry interface is not set for " + name;
       throw std::runtime_error(std::move(error_msg));
     }
-    adapter_logger_->log(HaSLI::SeverityLevel::INFO, "Started!");
+    logger_->info("{} Technology Adapter started", name);
   }
 
   /**
@@ -118,15 +114,12 @@ struct TechnologyAdapter {
    * method.
    *
    */
-  virtual void stop() {
-    adapter_logger_->log(
-        HaSLI::SeverityLevel::INFO, "Received a stop command!");
-  }
+  virtual void stop() { logger_->info("{} Technology Adapter stopped", name); }
 
-  const std::string adapter_name_;
+  const std::string name; // NOLINT(readability-identifier-naming)
 
 private:
-  HaSLI::LoggerPtr adapter_logger_;
+  HaSLI::LoggerPtr logger_;
   DeviceBuilderPtr builder_interface_;
   ModelRegistryPtr registry_interface_;
 };
