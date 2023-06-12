@@ -125,8 +125,10 @@ struct TechnologyAdapter {
 
   const std::string adapter_name_;
 
-private:
+protected:
   HaSLI::LoggerPtr adapter_logger_;
+
+private:
   DeviceBuilderPtr builder_interface_;
   ModelRegistryPtr registry_interface_;
 };
