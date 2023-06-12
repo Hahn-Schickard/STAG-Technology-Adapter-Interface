@@ -5,7 +5,6 @@
 #include "Information_Model/DeviceBuilderInterface.hpp"
 
 #include "ModelRegistryInterface.hpp"
-#include "TechnologyAdapter.hpp"
 
 #include <memory>
 #include <stdexcept>
@@ -17,25 +16,27 @@ using DeviceBuilderPtr =
 using ModelRegistryPtr = std::shared_ptr<ModelRegistryInterface>;
 
 /**
- * @brief TechnologyAdapter is used by Technology Manager to start various data
- * producing technologies as their own separate threads. TechnologyAdapter
- * instances come with in built logging mechanism to unify data logging
+ * @brief TechnologyAdapterInterface is used by Technology Manager to start
+ * various data producing technologies as their own separate threads.
+ * TechnologyAdapterInterface instances come with in built logging mechanism to
+ * unify data logging
  *
- * This thread can stop itself by calling TechnologyAdapter::stop(), or receive
- * a call to this method from the Technology Manager.
+ * This thread can stop itself by calling TechnologyAdapterInterface::stop(), or
+ * receive a call to this method from the Technology Manager.
  *
  * Implementations of this class should be implemented with a mindset that the
  * process can receive a stop command at any point during the objects lifetime.
  *
  */
-struct TechnologyAdapter {
-  TechnologyAdapter(const std::string& adapter_name)
+struct TechnologyAdapterInterface {
+  TechnologyAdapterInterface(const std::string& adapter_name)
       : name(adapter_name),
         logger_(HaSLI::LoggerManager::registerLogger(name)) {
-    logger_->trace("TechnologyAdapter::TechnologyAdapter({})", name);
+    logger_->trace(
+        "TechnologyAdapterInterface::TechnologyAdapterInterface({})", name);
   }
 
-  virtual ~TechnologyAdapter() = default;
+  virtual ~TechnologyAdapterInterface() = default;
 
   HaSLI::LoggerPtr getLogger() { return logger_; }
 
@@ -124,6 +125,8 @@ private:
   ModelRegistryPtr registry_interface_;
 };
 
-using TechnologyAdapterPtr = std::shared_ptr<TechnologyAdapter>;
+using TAI = TechnologyAdapterInterface;
+using TechnologyAdapterInterfacePtr = std::shared_ptr<TAI>;
+using TAI_Ptr = TechnologyAdapterInterfacePtr;
 } // namespace Technology_Adapter
 #endif //__TECHNOLOGY_ADAPTER_INTERFACE_HPP

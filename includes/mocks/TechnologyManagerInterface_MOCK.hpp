@@ -8,11 +8,11 @@
 namespace Technology_Adapter {
 namespace testing {
 struct TechnologyManagerInterfaceMock : public TechnologyManagerInterface {
-  MOCK_METHOD(bool, registerTechnologyAdapter,
-      (TechnologyAdapterPtr /* adapter */), (override));
+  MOCK_METHOD(
+      bool, registerTechnologyAdapter, (TAI_Ptr /* adapter */), (override));
 
-  MOCK_METHOD(bool, deregisterTechnologyAdapter,
-      (TechnologyAdapterPtr /* adapter */), (override));
+  MOCK_METHOD(
+      bool, deregisterTechnologyAdapter, (TAI_Ptr /* adapter */), (override));
 };
 } // namespace testing
 } // namespace Technology_Adapter

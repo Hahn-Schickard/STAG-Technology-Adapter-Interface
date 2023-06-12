@@ -11,13 +11,12 @@ using namespace Technology_Adapter;
 
 class TechnologyManager : public TechnologyManagerInterface {
 public:
-  bool registerTechnologyAdapter(TechnologyAdapterPtr /* adapter */) override {
+  bool registerTechnologyAdapter(TAI_Ptr /* adapter */) override {
     cout << "Registered a new adapter!" << endl;
     return true;
   }
 
-  bool deregisterTechnologyAdapter(
-      TechnologyAdapterPtr /* adapter */) override {
+  bool deregisterTechnologyAdapter(TAI_Ptr /* adapter */) override {
     cout << "Removed a given adapter!" << endl;
     return true;
   }
@@ -29,7 +28,7 @@ int main() {
     LoggerManager::initialise(repo);
 
     auto mock = TechnologyManager();
-    mock.registerTechnologyAdapter(shared_ptr<TechnologyAdapter>());
+    mock.registerTechnologyAdapter(shared_ptr<TechnologyAdapterInterface>());
 
     cout << "Mock test successful." << endl;
     exit(EXIT_SUCCESS);
