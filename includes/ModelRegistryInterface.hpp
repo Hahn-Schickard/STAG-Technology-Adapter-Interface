@@ -38,6 +38,8 @@ struct ModelRegistryInterface {
                              "ModelRegistryInterface::deregisterDevice");
   }
 };
+
+using ModelRegistryInterfacePtr = std::shared_ptr<ModelRegistryInterface>;
 } // namespace Technology_Adapter
 
 #endif //__TECHNOLOGY_ADAPTER_MODEL_REGISTRY_INTERFACE_HPP

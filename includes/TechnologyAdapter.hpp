@@ -11,9 +11,6 @@
 #include <stdexcept>
 
 namespace Technology_Adapter {
-
-using ModelRegistryPtr = std::shared_ptr<ModelRegistryInterface>;
-
 /**
  * @brief TechnologyAdapter is used by Technology Manager to start various data
  * producing technologies as their own separate threads. TechnologyAdapter
@@ -37,8 +34,8 @@ struct TechnologyAdapter {
 
   HaSLI::LoggerPtr getLogger() { return logger_; }
 
-  void setInterfaces(
-      DeviceBuilderInterfacePtr builder, ModelRegistryPtr registry) {
+  void setInterfaces(Information_Model::DeviceBuilderInterfacePtr builder,
+      ModelRegistryInterfacePtr registry) {
     logger_->trace("Technology Adapter {} setInterfaces() method called", name);
     builder_interface_ = builder;
     registry_interface_ = registry;
@@ -52,16 +49,18 @@ struct TechnologyAdapter {
    *
    * @return DeviceBuilderInterfacePtr
    */
-  DeviceBuilderInterfacePtr getDeviceBuilder() { return builder_interface_; }
+  Information_Model::DeviceBuilderInterfacePtr getDeviceBuilder() {
+    return builder_interface_;
+  }
 
   /**
    * @brief Returns a shared_ptr to model registry interface which is used to
    * register/deregister Device instances. If the interface was not set returns
    * an empty ptr
    *
-   * @return ModelRegistryPtr
+   * @return ModelRegistryInterfacePtr
    */
-  ModelRegistryPtr getModelRegistry() { return registry_interface_; }
+  ModelRegistryInterfacePtr getModelRegistry() { return registry_interface_; }
 
   /**
    * @brief This method is called once a valid Building and Registration
@@ -79,9 +78,9 @@ struct TechnologyAdapter {
    * registered by Information Model Manager. Adapter registration WILL happen
    * ONLY after Technology Adapter implementation constructor call is finished,
    * but before it is started. There is no guarantee that
-   * DeviceBuilderInterfacePtr and ModelRegistryPtr will have valid values
-   * before an Adapter implementation is started, even is it is constructed.
-   * Only after this method is called it is guaranteed.
+   * DeviceBuilderInterfacePtr and ModelRegistryInterfacePtr will have valid
+   * values before an Adapter implementation is started, even is it is
+   * constructed. Only after this method is called it is guaranteed.
    */
   virtual void interfaceSet() {}
 
@@ -119,8 +118,8 @@ struct TechnologyAdapter {
 
 private:
   HaSLI::LoggerPtr logger_;
-  DeviceBuilderInterfacePtr builder_interface_;
-  ModelRegistryPtr registry_interface_;
+  Information_Model::DeviceBuilderInterfacePtr builder_interface_;
+  ModelRegistryInterfacePtr registry_interface_;
 };
 
 using TechnologyAdapterPtr = std::shared_ptr<TechnologyAdapter>;
