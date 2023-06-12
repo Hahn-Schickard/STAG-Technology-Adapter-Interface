@@ -17,14 +17,12 @@ using namespace Technology_Adapter::testing;
 // NOLINTNEXTLINE(readability-identifier-naming)
 struct Example_TechnologyManager : public TechnologyManagerInterface {
   bool registerTechnologyAdapter(TechnologyAdapterPtr adapter) override {
-    cout << "Registered " << adapter->adapter_name_ << " Technology Adapter"
-         << endl;
+    cout << "Registered " << adapter->name << " Technology Adapter" << endl;
     return true;
   }
 
   bool deregisterTechnologyAdapter(TechnologyAdapterPtr adapter) override {
-    cout << "Removed " << adapter->adapter_name_ << " Technology Adapter"
-         << endl;
+    cout << "Removed " << adapter->name << " Technology Adapter" << endl;
     return true;
   }
 };
@@ -43,7 +41,7 @@ struct Example_TechnologyAdapter : public TechnologyAdapter {
   }
 
   void start() final {
-    adapter_logger_->trace("This is how you decorate the start call");
+    logger_->trace("This is how you decorate the start call");
     TechnologyAdapter::start();
   }
 };
