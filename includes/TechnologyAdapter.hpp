@@ -102,10 +102,8 @@ struct TechnologyAdapter {
    * start/stop functionality is required
    *
    * @note
-   * Implementations MUST start their communication operations in a thread or an
-   * async task in the override of this method if active communication
-   * operations, such as listening to sockets, active polling or other time
-   * intensive operations are used
+   * Implementations MUST guarantee that the calling thread WILL NOT be
+   * blocked from executing other operations after the call to this method.
    *
    * @throws std::runtime_error - if building interface was not
    * set before this method was called
@@ -136,9 +134,9 @@ struct TechnologyAdapter {
    * start/stop functionality is required
    *
    * @note
-   * Implementations SHOULD join the thread or wait for the result of the async
-   * task in the override of this method if active communication operations are
-   * used. @see start() for more information
+   * In the override of this method, implementations SHOULD join any threads
+   * started in @see start() or wait for the result of any async tasks started
+   * there
    */
   virtual void stop() {
     adapter_logger_->log(
