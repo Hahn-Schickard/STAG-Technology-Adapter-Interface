@@ -16,15 +16,15 @@ TEST(TechnologyAdapterTest, canSetBuildingAndRegistrationInterface) {
   TechnologyAdapterMock adapter("adopt me!");
   EXPECT_CALL(adapter, interfaceSet());
 
-  adapter.setInterfaces(make_shared<DeviceBuilderInterfaceMock>(),
-      make_shared<ModelRegistryMock>());
+  adapter.setInterfaces(
+      make_shared<DeviceBuilderMock>(), make_shared<ModelRegistryMock>());
 }
 
 // NOLINTNEXTLINE
 TEST(TechnologyAdapterTest, canStart) {
   TechnologyAdapterMock adapter("adopt me!");
-  adapter.setInterfaces(make_shared<DeviceBuilderInterfaceMock>(),
-      make_shared<ModelRegistryMock>());
+  adapter.setInterfaces(
+      make_shared<DeviceBuilderMock>(), make_shared<ModelRegistryMock>());
 
   EXPECT_CALL(adapter, start());
 
@@ -53,7 +53,7 @@ TEST(TechnologyAdapterTest, canRegisterDevice) {
 // NOLINTNEXTLINE
 TEST(TechnologyAdapterTest, canDeregisterDevice) {
   TechnologyAdapterMock adapter("adopt me!");
-  auto builder = make_shared<DeviceBuilderInterfaceMock>();
+  auto builder = make_shared<DeviceBuilderMock>();
   auto registry = make_shared<ModelRegistryMock>();
   adapter.setInterfaces(builder, registry);
 
