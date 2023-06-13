@@ -1,24 +1,48 @@
 #include "TechnologyManagerInterface.hpp"
+#include "mocks/ModelRegistryInterface_MOCK.hpp"
 
 #include "HaSLL/LoggerManager.hpp"
 #include "HaSLL/SPD_LoggerRepository.hpp"
+#include "Information_Model/mocks/DeviceBuilderInterface_MOCK.hpp"
 
+#include <chrono>
 #include <iostream>
 
 using namespace std;
 using namespace HaSLL;
+using namespace Information_Model::testing;
 using namespace Technology_Adapter;
+using namespace Technology_Adapter::testing;
 
-class TechnologyManager : public TechnologyManagerInterface {
-public:
-  bool registerTechnologyAdapter(TAI_Ptr /* adapter */) override {
-    cout << "Registered a new adapter!" << endl;
+// NOLINTNEXTLINE(readability-identifier-naming)
+struct Example_TechnologyManager : public TechnologyManagerInterface {
+  bool registerTechnologyAdapter(TechnologyAdapterPtr adapter) override {
+    cout << "Registered " << adapter->name << " Technology Adapter" << endl;
     return true;
   }
 
-  bool deregisterTechnologyAdapter(TAI_Ptr /* adapter */) override {
-    cout << "Removed a given adapter!" << endl;
+  bool deregisterTechnologyAdapter(TechnologyAdapterPtr adapter) override {
+    cout << "Removed " << adapter->name << " Technology Adapter" << endl;
     return true;
+  }
+};
+
+// NOLINTNEXTLINE(readability-identifier-naming)
+struct Example_TechnologyAdapter : public TechnologyAdapter {
+  Example_TechnologyAdapter(const string& name) : TechnologyAdapter(name) {}
+
+  void interfaceSet() final {
+    // simulate that interfaces where set
+    setInterfaces(make_shared<DeviceBuilderInterfaceMock>(),
+        make_shared<ModelRegistryMock>());
+    cout << "Interfaces will only be set after constructor, but before start "
+            "call"
+         << endl;
+  }
+
+  void start() final {
+    logger_->trace("This is how you decorate the start call");
+    TechnologyAdapter::start();
   }
 };
 
@@ -27,9 +51,22 @@ int main() {
     auto repo = make_shared<SPD_LoggerRepository>();
     LoggerManager::initialise(repo);
 
-    auto mock = TechnologyManager();
-    mock.registerTechnologyAdapter(shared_ptr<TechnologyAdapterInterface>());
+    auto fake_technology_manager = Example_TechnologyManager();
+    {
+      auto example_technology_adapter =
+          make_shared<Example_TechnologyAdapter>("Example");
+      fake_technology_manager.registerTechnologyAdapter(
+          example_technology_adapter);
 
+      example_technology_adapter->interfaceSet();
+      example_technology_adapter->start();
+
+      this_thread::sleep_for(10ms);
+
+      example_technology_adapter->stop();
+      fake_technology_manager.deregisterTechnologyAdapter(
+          example_technology_adapter);
+    }
     cout << "Mock test successful." << endl;
     exit(EXIT_SUCCESS);
   } catch (const exception& ex) {
