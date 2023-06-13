@@ -2,7 +2,7 @@
 #include "HaSLL/SPD_LoggerRepository.hpp"
 #include "Information_Model/mocks/DeviceBuilderInterface_MOCK.hpp"
 #include "Technology_Adapter_Interface/TechnologyManagerInterface.hpp"
-#include "Technology_Adapter_Interface/mocks/ModelRegistryInterface_MOCK.hpp"
+#include "Technology_Adapter_Interface/mocks/ModelRepositoryInterface_MOCK.hpp"
 
 #include <chrono>
 #include <exception>
@@ -32,7 +32,7 @@ struct Example_TechnologyAdapter : public TechnologyAdapter {
 
   void interfaceSet() final {
     setInterfaces(make_shared<DeviceBuilderInterfaceMock>(),
-        make_shared<ModelRegistryMock>());
+        make_shared<ModelRepositoryMock>());
   }
 };
 

@@ -1,5 +1,5 @@
 #include "TechnologyManagerInterface.hpp"
-#include "mocks/ModelRegistryInterface_MOCK.hpp"
+#include "mocks/ModelRepositoryInterface_MOCK.hpp"
 
 #include "HaSLL/LoggerManager.hpp"
 #include "HaSLL/SPD_LoggerRepository.hpp"
@@ -34,7 +34,7 @@ struct Example_TechnologyAdapter : public TechnologyAdapter {
   void interfaceSet() final {
     // simulate that interfaces where set
     setInterfaces(make_shared<DeviceBuilderInterfaceMock>(),
-        make_shared<ModelRegistryMock>());
+        make_shared<ModelRepositoryMock>());
     cout << "Interfaces will only be set after constructor, but before start "
             "call"
          << endl;
