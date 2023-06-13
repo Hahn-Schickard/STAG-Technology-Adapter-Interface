@@ -118,8 +118,10 @@ struct TechnologyAdapter {
 
   const std::string name; // NOLINT(readability-identifier-naming)
 
-private:
+protected:
   HaSLI::LoggerPtr logger_;
+
+private:
   DeviceBuilderPtr builder_interface_;
   ModelRegistryPtr registry_interface_;
 };
