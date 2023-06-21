@@ -4,8 +4,16 @@
 #include "Information_Model/Device.hpp"
 
 #include <memory>
+#include <stdexcept>
 
 namespace Technology_Adapter {
+/**
+ * @brief ModelRepositoryInterface provides access to Information Model
+ * Repository
+ *
+ * Implemented in Information Model Manager and used by Technology Adapter
+ * implementations to add/remove Device abstraction instances
+ */
 struct ModelRepositoryInterface {
   virtual ~ModelRepositoryInterface() = default;
 

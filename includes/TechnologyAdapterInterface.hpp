@@ -56,17 +56,11 @@ using DeviceBuilderInterfacePtr =
 using ModelRegistryPtr = std::shared_ptr<DeviceRegistry>;
 
 /**
- * @brief TechnologyAdapterInterface is used by Technology Manager to start
- * various data producing technologies as their own separate threads.
- * TechnologyAdapterInterface instances come with in built logging mechanism to
- * unify data logging
+ * @brief TechnologyAdapter is a sensor/actor communication abstraction
  *
- * This thread can stop itself by calling TechnologyAdapterInterface::stop(), or
- * receive a call to this method from the Technology Manager.
- *
- * Implementations of this class should be implemented with a mindset that the
- * process can receive a stop command at any point during the objects lifetime.
- *
+ * This interface provides access to the Information Model Builder and
+ * Information Model Registry from Information Model Manager Project as well as
+ * a common logging mechanism
  */
 struct TechnologyAdapterInterface {
   TechnologyAdapterInterface(const std::string& adapter_name)
