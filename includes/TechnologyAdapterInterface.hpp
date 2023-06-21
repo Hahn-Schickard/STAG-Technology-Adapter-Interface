@@ -5,7 +5,6 @@
 #include "Information_Model/DeviceBuilderInterface.hpp"
 
 #include "ModelRepositoryInterface.hpp"
-#include "TechnologyAdapter.hpp"
 
 #include <memory>
 #include <stdexcept>
@@ -21,63 +20,63 @@ namespace Technology_Adapter {
  *
  */
 struct DeviceRegistry {
-  ModelRegistry(ModelRepositoryInterfacePtr registry) : registry_(registry) {}
+  DeviceRegistry(ModelRepositoryInterfacePtr repository)
+      : repository_(repository) {}
 
   bool registerDevice(Information_Model::NonemptyDevicePtr device) {
     auto device_id = device->getElementId();
-    auto device_id_hash = std::hash<std::string>{}(device_id);
-    if (registered_devices_.insert(device_id_hash).second) {
-      return registry_->add(device);
-    } else {
-      return false;
+    auto added = registered_devices_.insert(device_id).second;
+    if (added) {
+      return repository_->add(device);
     }
+    return added;
   }
 
   bool deregisterDevice(const std::string& device_id) {
-    auto device_id_hash = std::hash<std::string>{}(device_id);
-    if (registry_->remove(device_id_hash)) {
-      return registered_devices_.erase(device_id_hash) > 0 ? true : false;
-    } else {
-      return false;
-    }
+    auto removed = repository_->remove(device_id);
+    removed =
+        removed && (registered_devices_.erase(device_id) > 0 ? true : false);
+    return removed;
   }
 
   void deregisterAll() {
-    for (auto device_id_hash : registered_devices_) {
-      registry_->remove(device_id_hash);
+    for (auto device_id : registered_devices_) {
+      repository_->remove(device_id);
     }
     registered_devices_.clear();
   }
 
 private:
   ModelRepositoryInterfacePtr repository_;
-  std::unordered_set<size_t> registered_devices_;
+  std::unordered_set<std::string> registered_devices_;
 };
 
 using DeviceBuilderInterfacePtr =
     std::shared_ptr<Information_Model::DeviceBuilderInterface>;
-using ModelRegistryPtr = std::shared_ptr<ModelRegistry>;
+using ModelRegistryPtr = std::shared_ptr<DeviceRegistry>;
 
 /**
- * @brief TechnologyAdapter is used by Technology Manager to start various data
- * producing technologies as their own separate threads. TechnologyAdapter
- * instances come with in built logging mechanism to unify data logging
+ * @brief TechnologyAdapterInterface is used by Technology Manager to start
+ * various data producing technologies as their own separate threads.
+ * TechnologyAdapterInterface instances come with in built logging mechanism to
+ * unify data logging
  *
- * This thread can stop itself by calling TechnologyAdapter::stop(), or receive
- * a call to this method from the Technology Manager.
+ * This thread can stop itself by calling TechnologyAdapterInterface::stop(), or
+ * receive a call to this method from the Technology Manager.
  *
  * Implementations of this class should be implemented with a mindset that the
  * process can receive a stop command at any point during the objects lifetime.
  *
  */
-struct TechnologyAdapter {
-  TechnologyAdapter(const std::string& adapter_name)
+struct TechnologyAdapterInterface {
+  TechnologyAdapterInterface(const std::string& adapter_name)
       : name(adapter_name),
         logger_(HaSLI::LoggerManager::registerLogger(name)) {
-    logger_->trace("TechnologyAdapter::TechnologyAdapter({})", name);
+    logger_->trace(
+        "TechnologyAdapterInterface::TechnologyAdapterInterface({})", name);
   }
 
-  virtual ~TechnologyAdapter() {
+  virtual ~TechnologyAdapterInterface() {
     if (registry_interface_) {
       registry_interface_->deregisterAll();
     }
@@ -85,11 +84,11 @@ struct TechnologyAdapter {
 
   HaSLI::LoggerPtr getLogger() { return logger_; }
 
-  void setInterfaces(
-      DeviceBuilderInterfacePtr builder, ModelRepositoryInterfacePtr registry) {
+  void setInterfaces(DeviceBuilderInterfacePtr builder,
+      ModelRepositoryInterfacePtr repository) {
     logger_->trace("Technology Adapter {} setInterfaces() method called", name);
     builder_interface_ = builder;
-    registry_interface_ = std::make_shared<ModelRegistry>(registry);
+    registry_interface_ = std::make_shared<DeviceRegistry>(repository);
     interfaceSet();
   }
 
@@ -169,11 +168,13 @@ protected:
   HaSLI::LoggerPtr logger_;
 
 private:
-  DeviceBuilderInterfacePtr  builder_interface_;
+  DeviceBuilderInterfacePtr builder_interface_;
   ModelRegistryPtr registry_interface_;
   std::unordered_set<size_t> registered_devices_;
 };
 
-using TechnologyAdapterPtr = std::shared_ptr<TechnologyAdapter>;
+using TAI = TechnologyAdapterInterface;
+using TechnologyAdapterInterfacePtr = std::shared_ptr<TAI>;
+using TAI_Ptr = TechnologyAdapterInterfacePtr;
 } // namespace Technology_Adapter
 #endif //__TECHNOLOGY_ADAPTER_INTERFACE_HPP

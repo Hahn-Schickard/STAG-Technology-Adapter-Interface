@@ -16,20 +16,21 @@ using namespace Technology_Adapter::testing;
 
 // NOLINTNEXTLINE(readability-identifier-naming)
 struct Example_TechnologyManager : public TechnologyManagerInterface {
-  bool registerTechnologyAdapter(TechnologyAdapterPtr adapter) override {
+  bool registerTechnologyAdapter(TAI_Ptr adapter) override {
     cout << "Registered " << adapter->name << " Technology Adapter" << endl;
     return true;
   }
 
-  bool deregisterTechnologyAdapter(TechnologyAdapterPtr adapter) override {
+  bool deregisterTechnologyAdapter(TAI_Ptr adapter) override {
     cout << "Removed " << adapter->name << " Technology Adapter" << endl;
     return true;
   }
 };
 
 // NOLINTNEXTLINE(readability-identifier-naming)
-struct Example_TechnologyAdapter : public TechnologyAdapter {
-  Example_TechnologyAdapter(const string& name) : TechnologyAdapter(name) {}
+struct Example_TechnologyAdapter : public TechnologyAdapterInterface {
+  Example_TechnologyAdapter(const string& name)
+      : TechnologyAdapterInterface(name) {}
 
   void interfaceSet() final {
     // simulate that interfaces where set
@@ -42,7 +43,7 @@ struct Example_TechnologyAdapter : public TechnologyAdapter {
 
   void start() final {
     logger_->trace("This is how you decorate the start call");
-    TechnologyAdapter::start();
+    TechnologyAdapterInterface::start();
   }
 };
 

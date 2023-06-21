@@ -12,8 +12,8 @@ using namespace Information_Model::testing;
 using namespace Technology_Adapter::testing;
 
 // NOLINTNEXTLINE
-TEST(TechnologyAdapterTest, canSetBuildingAndRegistrationInterface) {
-  TechnologyAdapterMock adapter("adopt me!");
+TEST(TechnologyAdapterInterfaceTest, canSetBuildingAndRegistrationInterface) {
+  TAI_Mock adapter("adopt me!");
   EXPECT_CALL(adapter, interfaceSet());
 
   adapter.setInterfaces(make_shared<DeviceBuilderInterfaceMock>(),
@@ -21,8 +21,8 @@ TEST(TechnologyAdapterTest, canSetBuildingAndRegistrationInterface) {
 }
 
 // NOLINTNEXTLINE
-TEST(TechnologyAdapterTest, canStart) {
-  TechnologyAdapterMock adapter("adopt me!");
+TEST(TechnologyAdapterInterfaceTest, canStart) {
+  TAI_Mock adapter("adopt me!");
   adapter.setInterfaces(make_shared<DeviceBuilderInterfaceMock>(),
       make_shared<ModelRepositoryMock>());
 
@@ -32,8 +32,8 @@ TEST(TechnologyAdapterTest, canStart) {
 }
 
 // NOLINTNEXTLINE
-TEST(TechnologyAdapterTest, canRegisterDevice) {
-  TechnologyAdapterMock adapter("adopt me!");
+TEST(TechnologyAdapterInterfaceTest, canRegisterDevice) {
+  TAI_Mock adapter("adopt me!");
   auto builder = make_shared<DeviceMockBuilder>();
   auto registry = make_shared<ModelRepositoryMock>();
   adapter.setInterfaces(builder, registry);
@@ -51,8 +51,8 @@ TEST(TechnologyAdapterTest, canRegisterDevice) {
 }
 
 // NOLINTNEXTLINE
-TEST(TechnologyAdapterTest, canDeregisterDevice) {
-  TechnologyAdapterMock adapter("adopt me!");
+TEST(TechnologyAdapterInterfaceTest, canDeregisterDevice) {
+  TAI_Mock adapter("adopt me!");
   auto builder = make_shared<DeviceBuilderInterfaceMock>();
   auto registry = make_shared<ModelRepositoryMock>();
   adapter.setInterfaces(builder, registry);
@@ -65,8 +65,8 @@ TEST(TechnologyAdapterTest, canDeregisterDevice) {
 }
 
 // NOLINTNEXTLINE
-TEST(TechnologyAdapterTest, throwsRuntimeErrorOnBadStart) {
-  TechnologyAdapterMock adapter("adopt me!");
+TEST(TechnologyAdapterInterfaceTest, throwsRuntimeErrorOnBadStart) {
+  TAI_Mock adapter("adopt me!");
 
   EXPECT_CALL(adapter, start());
 
@@ -74,8 +74,8 @@ TEST(TechnologyAdapterTest, throwsRuntimeErrorOnBadStart) {
 }
 
 // NOLINTNEXTLINE
-TEST(TechnologyAdapterTest, canStop) {
-  TechnologyAdapterMock adapter("adopt me!");
+TEST(TechnologyAdapterInterfaceTest, canStop) {
+  TAI_Mock adapter("adopt me!");
 
   EXPECT_CALL(adapter, stop());
 

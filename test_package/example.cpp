@@ -17,18 +17,18 @@ using namespace Technology_Adapter::testing;
 
 class TechnologyManager : public TechnologyManagerInterface {
 public:
-  bool registerTechnologyAdapter(TechnologyAdapterPtr /* adapter */) override {
+  bool registerTechnologyAdapter(TAI_Ptr /* adapter */) override {
     return true;
   }
 
-  bool deregisterTechnologyAdapter(
-      TechnologyAdapterPtr /* adapter */) override {
+  bool deregisterTechnologyAdapter(TAI_Ptr /* adapter */) override {
     return true;
   }
 };
 
-struct Example_TechnologyAdapter : public TechnologyAdapter {
-  Example_TechnologyAdapter(const string& name) : TechnologyAdapter(name) {}
+struct Example_TechnologyAdapter : public TechnologyAdapterInterface {
+  Example_TechnologyAdapter(const string& name)
+      : TechnologyAdapterInterface(name) {}
 
   void interfaceSet() final {
     setInterfaces(make_shared<DeviceBuilderInterfaceMock>(),
