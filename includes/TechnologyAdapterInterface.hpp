@@ -20,7 +20,7 @@ namespace Technology_Adapter {
  *
  */
 struct DeviceRegistry {
-  DeviceRegistry(ModelRepositoryInterfacePtr repository)
+  DeviceRegistry(NonemptyModelRepositoryInterfacePtr repository)
       : repository_(repository) {}
 
   bool registerDevice(Information_Model::NonemptyDevicePtr device) {
@@ -47,12 +47,10 @@ struct DeviceRegistry {
   }
 
 private:
-  ModelRepositoryInterfacePtr repository_;
+  NonemptyModelRepositoryInterfacePtr repository_;
   std::unordered_set<std::string> registered_devices_;
 };
 
-using DeviceBuilderInterfacePtr =
-    std::shared_ptr<Information_Model::DeviceBuilderInterface>;
 using DeviceRegistryPtr = std::shared_ptr<DeviceRegistry>;
 
 /**
@@ -63,6 +61,11 @@ using DeviceRegistryPtr = std::shared_ptr<DeviceRegistry>;
  * a common logging mechanism
  */
 struct TechnologyAdapterInterface {
+  using NonemptyDeviceBuilderInterfacePtr = NonemptyPointer::NonemptyPtr<
+      Information_Model::DeviceBuilderInterfacePtr>;
+  using NonemptyDeviceRegistryPtr =
+      NonemptyPointer::NonemptyPtr<DeviceRegistryPtr>;
+
   TechnologyAdapterInterface(const std::string& adapter_name)
       : name(adapter_name),
         logger_(HaSLI::LoggerManager::registerLogger(name)) {
@@ -78,10 +81,10 @@ struct TechnologyAdapterInterface {
 
   HaSLI::LoggerPtr getLogger() { return logger_; }
 
-  void setInterfaces(DeviceBuilderInterfacePtr builder,
-      ModelRepositoryInterfacePtr repository) {
+  void setInterfaces(NonemptyDeviceBuilderInterfacePtr builder,
+      NonemptyModelRepositoryInterfacePtr repository) {
     logger_->trace("Technology Adapter {} setInterfaces() method called", name);
-    builder_interface_ = builder;
+    builder_interface_ = builder.base();
     registry_ = std::make_shared<DeviceRegistry>(repository);
     interfaceSet();
   }
@@ -93,7 +96,9 @@ struct TechnologyAdapterInterface {
    *
    * @return DeviceBuilderInterfacePtr
    */
-  DeviceBuilderInterfacePtr getDeviceBuilder() { return builder_interface_; }
+  NonemptyDeviceBuilderInterfacePtr getDeviceBuilder() {
+    return NonemptyDeviceBuilderInterfacePtr(builder_interface_);
+  }
 
   /**
    * @brief Returns a shared_ptr to model registry interface which is used to
@@ -102,7 +107,9 @@ struct TechnologyAdapterInterface {
    *
    * @return ModelRegistryInterfacePtr
    */
-  DeviceRegistryPtr getModelRegistry() { return registry_; }
+  NonemptyDeviceRegistryPtr getDeviceRegistry() {
+    return NonemptyDeviceRegistryPtr(registry_);
+  }
 
   /**
    * @brief This method is called once a valid Building and Registration
@@ -162,7 +169,7 @@ protected:
   HaSLI::LoggerPtr logger_;
 
 private:
-  DeviceBuilderInterfacePtr builder_interface_;
+  Information_Model::DeviceBuilderInterfacePtr builder_interface_;
   DeviceRegistryPtr registry_;
 };
 

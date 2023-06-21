@@ -16,15 +16,15 @@ TEST(TechnologyAdapterInterfaceTest, canSetBuildingAndRegistrationInterface) {
   TAI_Mock adapter("adopt me!");
   EXPECT_CALL(adapter, interfaceSet());
 
-  adapter.setInterfaces(make_shared<DeviceBuilderInterfaceMock>(),
-      make_shared<ModelRepositoryMock>());
+  adapter.setInterfaces(NonemptyPointer::make_shared<DeviceBuilderMock>(),
+      NonemptyPointer::make_shared<ModelRepositoryMock>());
 }
 
 // NOLINTNEXTLINE
 TEST(TechnologyAdapterInterfaceTest, canStart) {
   TAI_Mock adapter("adopt me!");
-  adapter.setInterfaces(make_shared<DeviceBuilderInterfaceMock>(),
-      make_shared<ModelRepositoryMock>());
+  adapter.setInterfaces(NonemptyPointer::make_shared<DeviceBuilderMock>(),
+      NonemptyPointer::make_shared<ModelRepositoryMock>());
 
   EXPECT_CALL(adapter, start());
 
@@ -34,8 +34,8 @@ TEST(TechnologyAdapterInterfaceTest, canStart) {
 // NOLINTNEXTLINE
 TEST(TechnologyAdapterInterfaceTest, canRegisterDevice) {
   TAI_Mock adapter("adopt me!");
-  auto builder = make_shared<DeviceMockBuilder>();
-  auto registry = make_shared<ModelRepositoryMock>();
+  auto builder = NonemptyPointer::make_shared<DeviceMockBuilder>();
+  auto registry = NonemptyPointer::make_shared<ModelRepositoryMock>();
   adapter.setInterfaces(builder, registry);
 
   EXPECT_CALL(*(registry.get()), add(::testing::_));
@@ -46,20 +46,20 @@ TEST(TechnologyAdapterInterfaceTest, canRegisterDevice) {
       "Just a mocked read functionality", DataType::BOOLEAN, nullptr);
   DevicePtr device = model_builder->getResult();
 
-  auto model_registry = adapter.getModelRegistry();
+  auto model_registry = adapter.getDeviceRegistry();
   EXPECT_NO_THROW(model_registry->registerDevice(NonemptyDevicePtr(device)));
 }
 
 // NOLINTNEXTLINE
 TEST(TechnologyAdapterInterfaceTest, canDeregisterDevice) {
   TAI_Mock adapter("adopt me!");
-  auto builder = make_shared<DeviceBuilderInterfaceMock>();
-  auto registry = make_shared<ModelRepositoryMock>();
+  auto builder = NonemptyPointer::make_shared<DeviceBuilderMock>();
+  auto registry = NonemptyPointer::make_shared<ModelRepositoryMock>();
   adapter.setInterfaces(builder, registry);
 
   EXPECT_CALL(*(registry.get()), remove(::testing::_));
 
-  auto model_registry = adapter.getModelRegistry();
+  auto model_registry = adapter.getDeviceRegistry();
 
   EXPECT_NO_THROW(model_registry->deregisterDevice("Imaginary_Device_ID"));
 }
