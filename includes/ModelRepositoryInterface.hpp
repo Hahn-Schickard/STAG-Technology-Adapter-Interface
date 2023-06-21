@@ -6,11 +6,11 @@
 #include <memory>
 
 namespace Technology_Adapter {
-struct ModelRegistryInterface {
-  virtual ~ModelRegistryInterface() = default;
+struct ModelRepositoryInterface {
+  virtual ~ModelRepositoryInterface() = default;
 
   /**
-   * @brief Registers a given device to Information Model Registry
+   * @brief Adds a given Device to Information Model Repository
    *
    * Device instance MUST be built and acquired via the
    * Information_Model::DeviceBuilderInterface
@@ -19,25 +19,26 @@ struct ModelRegistryInterface {
    * @return true - registration succeeded
    * @return false - registration failed
    */
-  virtual bool registerDevice(
-      Information_Model::NonemptyDevicePtr /* device */) {
-    throw std::runtime_error(
-        "Called base implementation of ModelRegistryInterface::registerDevice");
+  virtual bool add(Information_Model::NonemptyDevicePtr /* device */) {
+    throw std::runtime_error("Called base implementation of "
+                             "ModelRepositoryInterface::add");
   }
 
   /**
-   * @brief This method deletes a given Device from the Information Model
-   * Registry
+   * @brief Removes a Device, identified by the given device ID, from the
+   * Information Model Repository
    *
    * @param device_id
    * @return true - deletion succeeded
    * @return false - deletion failed
    */
-  virtual bool deregisterDevice(const std::string& /* device_id */) {
+  virtual bool remove(const std::string& /* device_id */) {
     throw std::runtime_error("Called base implementation of "
-                             "ModelRegistryInterface::deregisterDevice");
+                             "ModelRepositoryInterface::remove");
   }
 };
+
+using ModelRepositoryInterfacePtr = std::shared_ptr<ModelRepositoryInterface>;
 } // namespace Technology_Adapter
 
 #endif //__TECHNOLOGY_ADAPTER_MODEL_REGISTRY_INTERFACE_HPP
