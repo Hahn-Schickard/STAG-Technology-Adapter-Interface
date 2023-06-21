@@ -25,14 +25,14 @@ struct ModelRepositoryInterface {
   }
 
   /**
-   * @brief Removes a Device, identified by the given device hash ID (calculated
-   * using the Device ID), from the Information Model Repository
+   * @brief Removes a Device, identified by the given device ID, from the
+   * Information Model Repository
    *
-   * @param device_id_hash
+   * @param device_id
    * @return true - deletion succeeded
    * @return false - deletion failed
    */
-  virtual bool remove(size_t /* device_id_hash */) {
+  virtual bool remove(const std::string& /* device_id */) {
     throw std::runtime_error("Called base implementation of "
                              "ModelRepositoryInterface::remove");
   }

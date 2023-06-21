@@ -11,7 +11,7 @@ namespace testing {
 
 using RegistrationHandler =
     std::function<bool(Information_Model::NonemptyDevicePtr)>;
-using DeregistrationHandler = std::function<bool(size_t)>;
+using DeregistrationHandler = std::function<bool(const std::string&)>;
 
 struct ModelRepositoryMock : public ModelRepositoryInterface {
   ModelRepositoryMock() = default;
@@ -31,15 +31,15 @@ struct ModelRepositoryMock : public ModelRepositoryInterface {
     }
     if (deregistrator_) {
       ON_CALL(*this, remove)
-          .WillByDefault([this](size_t device_id_hash) -> bool {
-            return deregistrator_(device_id_hash);
+          .WillByDefault([this](const std::string device_id) -> bool {
+            return deregistrator_(device_id);
           });
     }
   }
 
   MOCK_METHOD(bool, add, (Information_Model::NonemptyDevicePtr /* device */),
       (override));
-  MOCK_METHOD(bool, remove, (size_t /* device_id_hash */), (override));
+  MOCK_METHOD(bool, remove, (const std::string& /* device_id */), (override));
 
 private:
   RegistrationHandler registrator_;
