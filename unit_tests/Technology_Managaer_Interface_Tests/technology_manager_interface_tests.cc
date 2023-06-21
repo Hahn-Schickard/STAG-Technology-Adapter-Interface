@@ -13,8 +13,7 @@ TEST(TechnologyManagerInterfaceTest, canRegister) {
   TechnologyManagerInterfaceMock manager;
   EXPECT_CALL(manager, registerTechnologyAdapter(::testing::_));
 
-  manager.registerTechnologyAdapter(
-      make_shared<TechnologyAdapterMock>("I am not adapted!"));
+  manager.registerTechnologyAdapter(make_shared<TAI_Mock>("I am not adapted!"));
 }
 
 // NOLINTNEXTLINE
@@ -23,5 +22,5 @@ TEST(TechnologyManagerInterfaceTest, canDeregister) {
   EXPECT_CALL(manager, deregisterTechnologyAdapter(::testing::_));
 
   manager.deregisterTechnologyAdapter(
-      make_shared<TechnologyAdapterMock>("I may be adapted!"));
+      make_shared<TAI_Mock>("I may be adapted!"));
 }
