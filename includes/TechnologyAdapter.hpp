@@ -98,7 +98,7 @@ struct TechnologyAdapter {
    * communication operations
    *
    * @attention
-   * Implementations MUST use Decorator pattern for this method, if custom
+   * Implementations MUST call this method in their overrides, if custom
    * start/stop functionality is required
    *
    * @note
@@ -130,7 +130,7 @@ struct TechnologyAdapter {
    * finished
    *
    * @attention
-   * Implementations MUST use Decorator pattern for this method, if custom
+   * Implementations MUST call this method in their overrides, if custom
    * start/stop functionality is required
    *
    * @note
