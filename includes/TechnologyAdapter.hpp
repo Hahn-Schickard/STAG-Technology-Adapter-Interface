@@ -20,7 +20,7 @@ namespace Technology_Adapter {
  * Repository
  *
  */
-struct ModelRegistry {
+struct DeviceRegistry {
   ModelRegistry(ModelRepositoryInterfacePtr registry) : registry_(registry) {}
 
   bool registerDevice(Information_Model::NonemptyDevicePtr device) {
@@ -50,7 +50,7 @@ struct ModelRegistry {
   }
 
 private:
-  ModelRepositoryInterfacePtr registry_;
+  ModelRepositoryInterfacePtr repository_;
   std::unordered_set<size_t> registered_devices_;
 };
 
