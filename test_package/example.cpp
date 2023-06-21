@@ -1,13 +1,12 @@
-#include "HaSLL/LoggerManager.hpp"
-#include "HaSLL/SPD_LoggerRepository.hpp"
-#include "Information_Model/mocks/DeviceBuilderInterface_MOCK.hpp"
 #include "Technology_Adapter_Interface/TechnologyManagerInterface.hpp"
 #include "Technology_Adapter_Interface/mocks/ModelRepositoryInterface_MOCK.hpp"
 
+#include "HaSLL/LoggerManager.hpp"
+#include "HaSLL/SPD_LoggerRepository.hpp"
+#include "Information_Model/mocks/DeviceBuilderInterface_MOCK.hpp"
+
 #include <chrono>
-#include <exception>
 #include <iostream>
-#include <string>
 
 using namespace std;
 using namespace HaSLL;
@@ -33,20 +32,20 @@ struct Example_TechnologyAdapter : public TechnologyAdapterInterface {
   Example_TechnologyAdapter(const string& name)
       : TechnologyAdapterInterface(name) {
     // simulate that interfaces where set
-    setInterfaces(make_shared<DeviceBuilderInterfaceMock>(),
-        make_shared<ModelRepositoryMock>());
+    setInterfaces(std::make_shared<DeviceBuilderInterfaceMock>(),
+        std::make_shared<ModelRepositoryMock>());
   }
 };
 
 int main() {
   try {
-    auto repo = make_shared<SPD_LoggerRepository>();
+    auto repo = std::make_shared<SPD_LoggerRepository>();
     LoggerManager::initialise(repo);
 
     auto fake_technology_manager = Example_TechnologyManager();
     {
       auto example_technology_adapter =
-          make_shared<Example_TechnologyAdapter>("Example");
+          std::make_shared<Example_TechnologyAdapter>("Example");
       fake_technology_manager.registerTechnologyAdapter(
           example_technology_adapter);
 
