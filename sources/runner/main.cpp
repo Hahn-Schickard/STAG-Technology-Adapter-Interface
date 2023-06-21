@@ -30,12 +30,13 @@ struct Example_TechnologyManager : public TechnologyManagerInterface {
 // NOLINTNEXTLINE(readability-identifier-naming)
 struct Example_TechnologyAdapter : public TechnologyAdapterInterface {
   Example_TechnologyAdapter(const string& name)
-      : TechnologyAdapterInterface(name) {}
-
-  void interfaceSet() final {
+      : TechnologyAdapterInterface(name) {
     // simulate that interfaces where set
     setInterfaces(make_shared<DeviceBuilderInterfaceMock>(),
         make_shared<ModelRepositoryMock>());
+  }
+
+  void interfaceSet() final {
     cout << "Interfaces will only be set after constructor, but before start "
             "call"
          << endl;
@@ -59,7 +60,6 @@ int main() {
       fake_technology_manager.registerTechnologyAdapter(
           example_technology_adapter);
 
-      example_technology_adapter->interfaceSet();
       example_technology_adapter->start();
 
       this_thread::sleep_for(10ms);
