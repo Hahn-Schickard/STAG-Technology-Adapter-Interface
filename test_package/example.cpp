@@ -15,22 +15,24 @@ using namespace Information_Model::testing;
 using namespace Technology_Adapter;
 using namespace Technology_Adapter::testing;
 
-class TechnologyManager : public TechnologyManagerInterface {
-public:
-  bool registerTechnologyAdapter(TAI_Ptr /* adapter */) override {
+// NOLINTNEXTLINE(readability-identifier-naming)
+struct Example_TechnologyManager : public TechnologyManagerInterface {
+  bool registerTechnologyAdapter(TAI_Ptr adapter) override {
+    cout << "Registered " << adapter->name << " Technology Adapter" << endl;
     return true;
   }
 
-  bool deregisterTechnologyAdapter(TAI_Ptr /* adapter */) override {
+  bool deregisterTechnologyAdapter(TAI_Ptr adapter) override {
+    cout << "Removed " << adapter->name << " Technology Adapter" << endl;
     return true;
   }
 };
 
+// NOLINTNEXTLINE(readability-identifier-naming)
 struct Example_TechnologyAdapter : public TechnologyAdapterInterface {
   Example_TechnologyAdapter(const string& name)
-      : TechnologyAdapterInterface(name) {}
-
-  void interfaceSet() final {
+      : TechnologyAdapterInterface(name) {
+    // simulate that interfaces where set
     setInterfaces(make_shared<DeviceBuilderInterfaceMock>(),
         make_shared<ModelRepositoryMock>());
   }
@@ -48,11 +50,11 @@ int main() {
       fake_technology_manager.registerTechnologyAdapter(
           example_technology_adapter);
 
-      example_technology_adapter->interfaceSet();
       example_technology_adapter->start();
-      this_thread::sleep_for(1ms);
-      example_technology_adapter->stop();
 
+      this_thread::sleep_for(10ms);
+
+      example_technology_adapter->stop();
       fake_technology_manager.deregisterTechnologyAdapter(
           example_technology_adapter);
     }
