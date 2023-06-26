@@ -7,8 +7,8 @@
 
 namespace Technology_Adapter {
 namespace testing {
-struct TechnologyAdapterInterfaceMock : public TechnologyAdapterInterface {
-  TechnologyAdapterInterfaceMock(const std::string& name)
+struct TechnologyAdapterMock : public TechnologyAdapterInterface {
+  TechnologyAdapterMock(const std::string& name)
       : TechnologyAdapterInterface(name) {
     ON_CALL(*this, start).WillByDefault([this]() {
       TechnologyAdapterInterface::start();
@@ -20,7 +20,7 @@ struct TechnologyAdapterInterfaceMock : public TechnologyAdapterInterface {
   MOCK_METHOD(void, interfaceSet, (), (override));
 };
 
-using TAI_Mock = TechnologyAdapterInterfaceMock;
+using TAI_Mock = TechnologyAdapterMock;
 using TAI_MockPtr = std::shared_ptr<TAI_Mock>;
 } // namespace testing
 } // namespace Technology_Adapter
