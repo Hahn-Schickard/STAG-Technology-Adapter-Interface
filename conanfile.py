@@ -9,7 +9,7 @@ class PackageConan(ConanFile):
     topics = ('stag', 'technology-adapter-interface')
     build_requires = "gtest/[~1.11]"
     requires = [
-        "Information_Model/[~0.2]@hahn-schickard/stable",
+        "Information_Model/[~0.3]@hahn-schickard/stable",
         "HaSLL/[~0.3]@hahn-schickard/stable"
     ]
     settings = "os", "compiler", "build_type", "arch"

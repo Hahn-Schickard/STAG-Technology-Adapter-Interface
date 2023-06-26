@@ -20,7 +20,7 @@ namespace Technology_Adapter {
  *
  */
 struct DeviceRegistry {
-  DeviceRegistry(ModelRepositoryInterfacePtr repository)
+  DeviceRegistry(NonemptyModelRepositoryInterfacePtr repository)
       : repository_(repository) {}
 
   bool registerDevice(Information_Model::NonemptyDevicePtr device) {
@@ -47,13 +47,11 @@ struct DeviceRegistry {
   }
 
 private:
-  ModelRepositoryInterfacePtr repository_;
+  NonemptyModelRepositoryInterfacePtr repository_;
   std::unordered_set<std::string> registered_devices_;
 };
 
-using DeviceBuilderInterfacePtr =
-    std::shared_ptr<Information_Model::DeviceBuilderInterface>;
-using ModelRegistryPtr = std::shared_ptr<DeviceRegistry>;
+using DeviceRegistryPtr = std::shared_ptr<DeviceRegistry>;
 
 /**
  * @brief TechnologyAdapter is a sensor/actor communication abstraction
@@ -63,6 +61,11 @@ using ModelRegistryPtr = std::shared_ptr<DeviceRegistry>;
  * a common logging mechanism
  */
 struct TechnologyAdapterInterface {
+  using NonemptyDeviceBuilderInterfacePtr = NonemptyPointer::NonemptyPtr<
+      Information_Model::DeviceBuilderInterfacePtr>;
+  using NonemptyDeviceRegistryPtr =
+      NonemptyPointer::NonemptyPtr<DeviceRegistryPtr>;
+
   TechnologyAdapterInterface(const std::string& adapter_name)
       : name(adapter_name),
         logger_(HaSLI::LoggerManager::registerLogger(name)) {
@@ -71,18 +74,18 @@ struct TechnologyAdapterInterface {
   }
 
   virtual ~TechnologyAdapterInterface() {
-    if (registry_interface_) {
-      registry_interface_->deregisterAll();
+    if (registry_) {
+      registry_->deregisterAll();
     }
   }
 
   HaSLI::LoggerPtr getLogger() { return logger_; }
 
-  void setInterfaces(DeviceBuilderInterfacePtr builder,
-      ModelRepositoryInterfacePtr repository) {
+  void setInterfaces(NonemptyDeviceBuilderInterfacePtr builder,
+      NonemptyModelRepositoryInterfacePtr repository) {
     logger_->trace("Technology Adapter {} setInterfaces() method called", name);
-    builder_interface_ = builder;
-    registry_interface_ = std::make_shared<DeviceRegistry>(repository);
+    builder_interface_ = builder.base();
+    registry_ = std::make_shared<DeviceRegistry>(repository);
     interfaceSet();
   }
 
@@ -93,16 +96,20 @@ struct TechnologyAdapterInterface {
    *
    * @return DeviceBuilderInterfacePtr
    */
-  DeviceBuilderInterfacePtr getDeviceBuilder() { return builder_interface_; }
+  NonemptyDeviceBuilderInterfacePtr getDeviceBuilder() {
+    return NonemptyDeviceBuilderInterfacePtr(builder_interface_);
+  }
 
   /**
    * @brief Returns a shared_ptr to model registry interface which is used to
    * register/deregister Device instances. If the interface was not set returns
    * an empty ptr
    *
-   * @return ModelRegistryPtr
+   * @return ModelRegistryInterfacePtr
    */
-  ModelRegistryPtr getModelRegistry() { return registry_interface_; }
+  NonemptyDeviceRegistryPtr getDeviceRegistry() {
+    return NonemptyDeviceRegistryPtr(registry_);
+  }
 
   /**
    * @brief This method is called once a valid Building and Registration
@@ -119,10 +126,10 @@ struct TechnologyAdapterInterface {
    * This method is ONLY called once a Technology Adapter implementation is
    * registered by Information Model Manager. Adapter registration WILL happen
    * ONLY after Technology Adapter implementation constructor call is finished,
-   * but before it is started. There is no guarantee that DeviceBuilderPtr and
-   * ModelRegistryPtr will have valid values before an Adapter implementation is
-   * started, even is it is constructed. Only after this method is called it is
-   * guaranteed.
+   * but before it is started. There is no guarantee that
+   * DeviceBuilderInterfacePtr and ModelRegistryInterfacePtr will have valid
+   * values before an Adapter implementation is started, even is it is
+   * constructed. Only after this method is called it is guaranteed.
    */
   virtual void interfaceSet() {}
 
@@ -139,7 +146,7 @@ struct TechnologyAdapterInterface {
       std::string error_msg = "Device builder interface is not set for " + name;
       throw std::runtime_error(std::move(error_msg));
     }
-    if (!registry_interface_) {
+    if (!registry_) {
       std::string error_msg = "Model registry interface is not set for " + name;
       throw std::runtime_error(std::move(error_msg));
     }
@@ -162,9 +169,8 @@ protected:
   HaSLI::LoggerPtr logger_;
 
 private:
-  DeviceBuilderInterfacePtr builder_interface_;
-  ModelRegistryPtr registry_interface_;
-  std::unordered_set<size_t> registered_devices_;
+  Information_Model::DeviceBuilderInterfacePtr builder_interface_;
+  DeviceRegistryPtr registry_;
 };
 
 using TAI = TechnologyAdapterInterface;
