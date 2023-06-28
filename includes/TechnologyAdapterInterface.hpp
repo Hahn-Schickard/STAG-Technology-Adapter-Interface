@@ -23,7 +23,7 @@ struct DeviceRegistry {
   DeviceRegistry(NonemptyModelRepositoryInterfacePtr repository)
       : repository_(repository) {}
 
-  bool registerDevice(Information_Model::NonemptyDevicePtr device) {
+  bool registrate(Information_Model::NonemptyDevicePtr device) {
     auto device_id = device->getElementId();
     auto added = registered_devices_.insert(device_id).second;
     if (added) {
@@ -32,14 +32,14 @@ struct DeviceRegistry {
     return added;
   }
 
-  bool deregisterDevice(const std::string& device_id) {
+  bool deregistrate(const std::string& device_id) {
     auto removed = repository_->remove(device_id);
     removed =
         removed && (registered_devices_.erase(device_id) > 0 ? true : false);
     return removed;
   }
 
-  void deregisterAll() {
+  void deregistrateAll() {
     for (auto device_id : registered_devices_) {
       repository_->remove(device_id);
     }
@@ -74,7 +74,7 @@ struct TechnologyAdapterInterface {
 
   virtual ~TechnologyAdapterInterface() {
     if (registry_) {
-      registry_->deregisterAll();
+      registry_->deregistrateAll();
     }
   }
 

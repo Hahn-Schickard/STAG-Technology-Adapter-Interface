@@ -47,7 +47,7 @@ TEST(TechnologyAdapterInterfaceTest, canRegisterDevice) {
   DevicePtr device = model_builder->getResult();
 
   auto model_registry = adapter.getDeviceRegistry();
-  EXPECT_NO_THROW(model_registry->registerDevice(NonemptyDevicePtr(device)));
+  EXPECT_NO_THROW(model_registry->registrate(NonemptyDevicePtr(device)));
 }
 
 // NOLINTNEXTLINE
@@ -61,7 +61,7 @@ TEST(TechnologyAdapterInterfaceTest, canDeregisterDevice) {
 
   auto model_registry = adapter.getDeviceRegistry();
 
-  EXPECT_NO_THROW(model_registry->deregisterDevice("Imaginary_Device_ID"));
+  EXPECT_NO_THROW(model_registry->deregistrate("Imaginary_Device_ID"));
 }
 
 // NOLINTNEXTLINE
