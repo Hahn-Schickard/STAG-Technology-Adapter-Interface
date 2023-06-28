@@ -43,7 +43,7 @@ struct Example_TechnologyAdapter : public TechnologyAdapterInterface {
   }
 
   void start() final {
-    logger_->trace("This is how you decorate the start call");
+    logger->trace("This is how you decorate the start call");
     TechnologyAdapterInterface::start();
   }
 };

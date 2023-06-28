@@ -67,9 +67,8 @@ struct TechnologyAdapterInterface {
       NonemptyPointer::NonemptyPtr<DeviceRegistryPtr>;
 
   TechnologyAdapterInterface(const std::string& adapter_name)
-      : name(adapter_name),
-        logger_(HaSLI::LoggerManager::registerLogger(name)) {
-    logger_->trace(
+      : name(adapter_name), logger(HaSLI::LoggerManager::registerLogger(name)) {
+    logger->trace(
         "TechnologyAdapterInterface::TechnologyAdapterInterface({})", name);
   }
 
@@ -79,11 +78,9 @@ struct TechnologyAdapterInterface {
     }
   }
 
-  HaSLI::LoggerPtr getLogger() { return logger_; }
-
   void setInterfaces(NonemptyDeviceBuilderInterfacePtr builder,
       NonemptyModelRepositoryInterfacePtr repository) {
-    logger_->trace("Technology Adapter {} setInterfaces() method called", name);
+    logger->trace("Technology Adapter {} setInterfaces() method called", name);
     builder_interface_ = builder.base();
     registry_ = std::make_shared<DeviceRegistry>(repository);
     interfaceSet();
@@ -150,7 +147,7 @@ struct TechnologyAdapterInterface {
       std::string error_msg = "Model registry interface is not set for " + name;
       throw std::runtime_error(std::move(error_msg));
     }
-    logger_->info("{} Technology Adapter started", name);
+    logger->info("{} Technology Adapter started", name);
   }
 
   /**
@@ -161,12 +158,10 @@ struct TechnologyAdapterInterface {
    * method.
    *
    */
-  virtual void stop() { logger_->info("{} Technology Adapter stopped", name); }
+  virtual void stop() { logger->info("{} Technology Adapter stopped", name); }
 
   const std::string name; // NOLINT(readability-identifier-naming)
-
-protected:
-  HaSLI::LoggerPtr logger_;
+  const HaSLI::LoggerPtr logger; // NOLINT(readability-identifier-naming)
 
 private:
   Information_Model::DeviceBuilderInterfacePtr builder_interface_;
