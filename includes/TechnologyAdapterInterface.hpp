@@ -24,10 +24,10 @@ struct DeviceRegistry {
       : repository_(repository) {}
 
   bool registrate(Information_Model::NonemptyDevicePtr device) {
-    auto device_id = device->getElementId();
-    auto added = registered_devices_.insert(device_id).second;
+    auto added = repository_->add(device);
     if (added) {
-      return repository_->add(device);
+      auto device_id = device->getElementId();
+      return registered_devices_.insert(device_id).second;
     }
     return added;
   }
@@ -52,6 +52,8 @@ private:
 };
 
 using DeviceRegistryPtr = std::shared_ptr<DeviceRegistry>;
+using NonemptyDeviceRegistryPtr =
+    NonemptyPointer::NonemptyPtr<DeviceRegistryPtr>;
 
 /**
  * @brief TechnologyAdapter is a sensor/actor communication abstraction
@@ -61,11 +63,6 @@ using DeviceRegistryPtr = std::shared_ptr<DeviceRegistry>;
  * a common logging mechanism
  */
 struct TechnologyAdapterInterface {
-  using NonemptyDeviceBuilderInterfacePtr = NonemptyPointer::NonemptyPtr<
-      Information_Model::DeviceBuilderInterfacePtr>;
-  using NonemptyDeviceRegistryPtr =
-      NonemptyPointer::NonemptyPtr<DeviceRegistryPtr>;
-
   TechnologyAdapterInterface(const std::string& adapter_name)
       : name(adapter_name), logger(HaSLI::LoggerManager::registerLogger(name)) {
     logger->trace(
@@ -78,7 +75,8 @@ struct TechnologyAdapterInterface {
     }
   }
 
-  void setInterfaces(NonemptyDeviceBuilderInterfacePtr builder,
+  void setInterfaces(
+      Information_Model::NonemptyDeviceBuilderInterfacePtr builder,
       NonemptyModelRepositoryInterfacePtr repository) {
     logger->trace("Technology Adapter {} setInterfaces() method called", name);
     builder_interface_ = builder.base();
@@ -93,8 +91,9 @@ struct TechnologyAdapterInterface {
    *
    * @return DeviceBuilderInterfacePtr
    */
-  NonemptyDeviceBuilderInterfacePtr getDeviceBuilder() {
-    return NonemptyDeviceBuilderInterfacePtr(builder_interface_);
+  Information_Model::NonemptyDeviceBuilderInterfacePtr getDeviceBuilder() {
+    return Information_Model::NonemptyDeviceBuilderInterfacePtr(
+        builder_interface_);
   }
 
   /**
