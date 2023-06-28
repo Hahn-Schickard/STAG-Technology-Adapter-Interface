@@ -1,4 +1,23 @@
 # Changelog
+## [0.2.0] - 2023.06.28 
+### Added 
+ - `DeviceRegistry` class to wrap `ModelRepositoryInterface` 
+
+### Changed
+ - Information_Model dependency to fuzzy v0.3
+ - **ModelRegistryInterface.hpp** into **ModelRepositoryInterface.hpp**
+ - `ModelRegistryInterface` into `ModelRepositoryInterface` 
+ - `ModelRegistryInterface::registerDevice()` into `ModelRepositoryInterface::add()`  
+ - `ModelRegistryInterface::deregisterDevice()` into `ModelRepositoryInterface::remove()`
+ - **TechnologyAdapter.hpp** into **TechnologyAdapterInterface.hpp**
+ - `TechnologyAdapter` into `TechnologyAdapterInterface`
+ - `TechnologyAdapter::setInterfaces()` to only accept **NonemptyPtr** types
+ - `TechnologyAdapter::get*()` to only return **NonemptyPtr** types
+
+### Removed
+  - `TechnologyAdapter::getAdapterName()` 
+  - `TechnologyAdapter::getLogger()`
+
 ## [0.1.10] - 2022.11.17
 ### Changed
  - conan packaging recipe
