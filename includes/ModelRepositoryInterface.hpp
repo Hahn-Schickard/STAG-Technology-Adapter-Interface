@@ -23,6 +23,8 @@ struct ModelRepositoryInterface {
    * Device instance MUST be built and acquired via the
    * Information_Model::DeviceBuilderInterface
    *
+   * @throws std::runtime_error - if base implementation was called
+   *
    * @param device
    * @return true - registration succeeded
    * @return false - registration failed
@@ -35,6 +37,8 @@ struct ModelRepositoryInterface {
   /**
    * @brief Removes a Device, identified by the given device ID, from the
    * Information Model Repository
+   *
+   * @throws std::runtime_error - if base implementation was called
    *
    * @param device_id
    * @return true - deletion succeeded
