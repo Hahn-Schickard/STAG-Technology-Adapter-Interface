@@ -45,6 +45,10 @@ private:
   RegistrationHandler registrator_;
   DeregistrationHandler deregistrator_;
 };
+
+using ModelRepositoryMockPtr = std::shared_ptr<ModelRepositoryMock>;
+using NonemptyModelRepositoryMockPtr =
+    NonemptyPointer::NonemptyPtr<ModelRepositoryMockPtr>;
 } // namespace testing
 } // namespace Technology_Adapter
 
