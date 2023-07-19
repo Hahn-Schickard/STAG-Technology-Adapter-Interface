@@ -10,8 +10,6 @@ list(APPEND THIS_MOCK_INCLUDES_DIRS
             ${INCLUDES_DIR}/mocks
 )
 
-find_package(GTest REQUIRED)
-
 INCLUDE_DIRS_AND_FILES("${THIS_INCLUDES_DIRS}" THIS_INCLUDES)
 INCLUDE_DIRS_AND_FILES("${THIS_MOCK_INCLUDES_DIRS}" THIS_MOCK_INCLUDES)
 
@@ -20,7 +18,7 @@ add_library(${THIS} INTERFACE)
 target_link_libraries(${THIS} INTERFACE 
                               Information_Model::Information_Model
                               HaSLL::HaSLL
-                              GTest::GTest
+                              GTest::gmock
 )
 
 target_include_directories(${THIS} INTERFACE
