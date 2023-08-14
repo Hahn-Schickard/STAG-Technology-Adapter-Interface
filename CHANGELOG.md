@@ -14,11 +14,14 @@
 
 ## [0.2.0] - 2023.06.28 
 ### Added 
- - `DeviceRegistry` class to wrap `ModelRepositoryInterface` 
+ - `DeviceRegistry` class to wrap `ModelRepositoryInterface`
+ - `NonemptyModelRepositoryInterfacePtr`
 
 ### Changed
  - Information_Model dependency to fuzzy v0.3
  - **ModelRegistryInterface.hpp** into **ModelRepositoryInterface.hpp**
+ - **ModelRegistryInterface_MOCK.hpp** to **ModelRepositoryInterface_MOCK.hpp**
+ - `testing::RegistrationHandler` type
  - `ModelRegistryInterface` into `ModelRepositoryInterface` 
  - `ModelRegistryInterface::registerDevice()` into `ModelRepositoryInterface::add()`  
  - `ModelRegistryInterface::deregisterDevice()` into `ModelRepositoryInterface::remove()`
@@ -26,6 +29,9 @@
  - `TechnologyAdapter` into `TechnologyAdapterInterface`
  - `TechnologyAdapter::setInterfaces()` to only accept **NonemptyPtr** types
  - `TechnologyAdapter::get*()` to only return **NonemptyPtr** types
+ - `TechnologyAdapter::ModelRegistryPtr()` to `TechnologyAdapterInterface::DeviceRegistryPtr()`
+ - `TechnologyAdapter::getModelRegistry()` to `TechnologyAdapterInterface::getDeviceRegistry()`
+ - `TechnologyAdapter::getDeviceBuilder()` return type to `Information_Model::NonemptyDeviceBuilderInterfacePtr`
 
 ### Removed
   - `TechnologyAdapter::getAdapterName()` 
