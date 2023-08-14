@@ -14,7 +14,7 @@
 namespace Technology_Adapter {
 
 /**
- * @brief ModelRegistry wrapper enables TechnologyAdapter implementations to
+ * @brief DeviceRegistry wrapper enables TechnologyAdapter implementations to
  * keep track of Device abstractions they add to the Information Model
  * Repository
  *
@@ -101,7 +101,7 @@ struct TechnologyAdapterInterface {
    * register/deregister Device instances. If the interface was not set returns
    * an empty ptr
    *
-   * @return ModelRegistryInterfacePtr
+   * @return DeviceRegistryInterfacePtr
    */
   NonemptyDeviceRegistryPtr getDeviceRegistry() {
     return NonemptyDeviceRegistryPtr(registry_);
@@ -113,7 +113,7 @@ struct TechnologyAdapterInterface {
    *
    * It is used to inform the implementers of this class,
    * instead of implementers having to rely on getDeviceBuilder() and
-   * getModelRegistry() method calls to return valid interface implementations
+   * getDeviceRegistry() method calls to return valid interface implementations
    *
    * If this capability is not required, you MAY leave this method with it's
    * default implementation
@@ -123,7 +123,7 @@ struct TechnologyAdapterInterface {
    * registered by Information Model Manager. Adapter registration WILL happen
    * ONLY after Technology Adapter implementation constructor call is finished,
    * but before it is started. There is no guarantee that
-   * DeviceBuilderInterfacePtr and ModelRegistryInterfacePtr will have valid
+   * DeviceBuilderInterfacePtr and DeviceRegistryPtr will have valid
    * values before an Adapter implementation is started, even is it is
    * constructed. Only after this method is called it is guaranteed.
    */
