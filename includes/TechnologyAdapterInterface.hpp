@@ -89,7 +89,7 @@ struct TechnologyAdapterInterface {
    * construct new Device instances. If the interface was not set returns an
    * empty ptr
    *
-   * @return DeviceBuilderInterfacePtr
+   * @return NonemptyDeviceBuilderInterfacePtr
    */
   Information_Model::NonemptyDeviceBuilderInterfacePtr getDeviceBuilder() {
     return Information_Model::NonemptyDeviceBuilderInterfacePtr(
@@ -101,7 +101,7 @@ struct TechnologyAdapterInterface {
    * register/deregister Device instances. If the interface was not set returns
    * an empty ptr
    *
-   * @return DeviceRegistryInterfacePtr
+   * @return NonemptyDeviceRegistryPtr
    */
   NonemptyDeviceRegistryPtr getDeviceRegistry() {
     return NonemptyDeviceRegistryPtr(registry_);
