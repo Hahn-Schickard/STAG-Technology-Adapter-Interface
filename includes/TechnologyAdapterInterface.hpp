@@ -63,7 +63,8 @@ using NonemptyDeviceRegistryPtr =
  * a common logging mechanism
  *
  * @attention
- * Implementers **MUST** be familiar with @ref ImplementationGuidelines
+ * Implementers **MUST** be familiar with @ref ImplementationGuidelines and @ref
+ * AdapterLifetime
  */
 struct TechnologyAdapterInterface {
   TechnologyAdapterInterface(const std::string& adapter_name)
