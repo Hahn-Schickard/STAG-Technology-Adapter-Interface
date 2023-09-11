@@ -1,4 +1,4 @@
-# Adapter lifetime 
+# Adapter lifetime {#AdapterLifetime}
 
 The diagram bellow showcases a simplified example Technology Adapter Implementation lifetime. This example does not showcase how `Device` abstraction is built and registered, nor does it show how STAG system interacts with abstractions to execute various operations. The main focus of this example is to show the order of operations for standard Technology Adapter implementation lifetime.
 
