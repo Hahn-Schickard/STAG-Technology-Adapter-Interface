@@ -61,6 +61,9 @@ using NonemptyDeviceRegistryPtr =
  * This interface provides access to the Information Model Builder and
  * Information Model Registry from Information Model Manager Project as well as
  * a common logging mechanism
+ *
+ * @attention
+ * Implementers **MUST** be familiar with @ref ImplementationGuidelines
  */
 struct TechnologyAdapterInterface {
   TechnologyAdapterInterface(const std::string& adapter_name)
