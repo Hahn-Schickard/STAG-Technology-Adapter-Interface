@@ -112,24 +112,14 @@ struct TechnologyAdapterInterface {
   }
 
   /**
-   * @brief This method is called once a valid Building and Registration
-   * Interface was set
+   * @brief Used to inform implementation that DeviceBuilder and DeviceRegistry
+   * interfaces are set
    *
-   * It is used to inform the implementers of this class,
-   * instead of implementers having to rely on getDeviceBuilder() and
-   * getDeviceRegistry() method calls to return valid interface implementations
-   *
-   * If this capability is not required, you MAY leave this method with it's
-   * default implementation
+   * If this capability is not required, you MAY leave this method as is
    *
    * @attention
-   * This method is ONLY called once a Technology Adapter implementation is
-   * registered by Information Model Manager. Adapter registration WILL happen
-   * ONLY after Technology Adapter implementation constructor call is finished,
-   * but before it is started. There is no guarantee that
-   * DeviceBuilderInterfacePtr and DeviceRegistryPtr will have valid
-   * values before an Adapter implementation is started, even is it is
-   * constructed. Only after this method is called it is guaranteed.
+   * This method is only called after construction is finished. For more
+   * information, please see @ref InterfaceInstantiation
    */
   virtual void interfaceSet() {}
 
