@@ -133,9 +133,8 @@ struct TechnologyAdapterInterface {
    * @brief Non-blocking start method, throws std::runtime_error if building and
    * registration interface was not set before this method was called
    *
-   * Implementations must use Decorator pattern for this method.
+   * If overriden, implementations MUST call the base method first.
    * Implementations should start a thread in the override of this method.
-   *
    */
   virtual void start() {
     if (!builder_interface_) {
@@ -152,10 +151,8 @@ struct TechnologyAdapterInterface {
   /**
    * @brief Blocking stop method. Blocks until the thread is finished working.
    *
-   * Implementations must use Decorator pattern for this method.
-   * Implementations should call a join on the thread in the override of this
-   * method.
-   *
+   * If overriden, implementations SHOULD call the base method.
+   * Implementations SHOULD join the thread in the override of this method.
    */
   virtual void stop() { logger->info("{} Technology Adapter stopped", name); }
 
