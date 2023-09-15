@@ -1,6 +1,6 @@
 # Adapter lifetime {#AdapterLifetime}
 
-The diagram bellow showcases a simplified example Technology Adapter Implementation lifetime. This example does not showcase how `Device` abstraction is built and registered, nor does it show how STAG system interacts with abstractions to execute various operations. The main focus of this example is to show the order of operations for standard Technology Adapter implementation lifetime.
+The diagram below showcases a simplified example Technology Adapter Implementation lifetime. This example does not showcase how `Device` abstraction is built and registered, nor does it show how STAG system interacts with abstractions to execute various operations. The main focus of this example is to show the order of operations for standard Technology Adapter implementation lifetime.
 
 @startuml
 skinparam Shadowing true
@@ -78,4 +78,4 @@ After the adapter was created, but before it is started, STAG system will use `T
 After that, STAG system will call `Technology_Adapter::TechnologyAdapterInterface::start()` method for every adapter implementation that was successfully constructed. Once called, adapter implementations must start the communication process with their modeled technology and **MAY** interact with `Information_Model::DeviceBuilderInterfacePtr` and `Technology_Adapter::NonemptyDeviceRegistryPtr` instance. Adapter implementations **MUST NOT** block `Technology_Adapter::TechnologyAdapterInterface::start()` call indefinitely and must return as soon as possible.
 
 ### Adapter stop
-On system shutdown, STAG system will call `Technology_Adapter::TechnologyAdapterInterface::stop()` method for every running adapter implementation. Once this happens, no new devices **SHOULD** be registered, any existing operations canceled and communication process stopped as soon as possible. Once communication process is closed and all existing operations were canceled, adapter implementation may return from `Technology_Adapter::TechnologyAdapterInterface::stop()` call.
+On system shutdown, STAG system will call `Technology_Adapter::TechnologyAdapterInterface::stop()` method for every running adapter implementation. Once this happens, no new devices **SHOULD** be registered, any existing operations canceled and any communication processes stopped as soon as possible. Once all communication processes are stopped and all existing operations were canceled, the adapter implementation may return from `Technology_Adapter::TechnologyAdapterInterface::stop()` call.
