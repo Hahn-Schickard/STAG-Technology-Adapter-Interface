@@ -61,6 +61,10 @@ using NonemptyDeviceRegistryPtr =
  * This interface provides access to the Information Model Builder and
  * Information Model Registry from Information Model Manager Project as well as
  * a common logging mechanism
+ *
+ * @attention
+ * Implementers **MUST** be familiar with @ref ImplementationGuidelines and @ref
+ * AdapterLifetime
  */
 struct TechnologyAdapterInterface {
   TechnologyAdapterInterface(const std::string& adapter_name)
@@ -85,11 +89,12 @@ struct TechnologyAdapterInterface {
   }
 
   /**
-   * @brief Returns a shared_ptr to device builder interface which is used to
-   * construct new Device instances. If the interface was not set returns an
-   * empty ptr
+   * @brief Returns a pointer to a device builder which is used to
+   * construct new Device instances.
    *
-   * @return DeviceBuilderInterfacePtr
+   * @pre `setInterface` has been called
+   *
+   * @return NonemptyDeviceBuilderInterfacePtr
    */
   Information_Model::NonemptyDeviceBuilderInterfacePtr getDeviceBuilder() {
     return Information_Model::NonemptyDeviceBuilderInterfacePtr(
@@ -97,35 +102,26 @@ struct TechnologyAdapterInterface {
   }
 
   /**
-   * @brief Returns a shared_ptr to model registry interface which is used to
-   * register/deregister Device instances. If the interface was not set returns
-   * an empty ptr
+   * @brief Returns a pointer to model registry interface which is used to
+   * register/deregister Device instances.
    *
-   * @return DeviceRegistryInterfacePtr
+   * @pre `setInterface` has been called
+   *
+   * @return NonemptyDeviceRegistryPtr
    */
   NonemptyDeviceRegistryPtr getDeviceRegistry() {
     return NonemptyDeviceRegistryPtr(registry_);
   }
 
   /**
-   * @brief This method is called once a valid Building and Registration
-   * Interface was set
+   * @brief Used to inform implementation that DeviceBuilder and DeviceRegistry
+   * interfaces are set
    *
-   * It is used to inform the implementers of this class,
-   * instead of implementers having to rely on getDeviceBuilder() and
-   * getDeviceRegistry() method calls to return valid interface implementations
-   *
-   * If this capability is not required, you MAY leave this method with it's
-   * default implementation
+   * If this capability is not required, you MAY leave this method as is
    *
    * @attention
-   * This method is ONLY called once a Technology Adapter implementation is
-   * registered by Information Model Manager. Adapter registration WILL happen
-   * ONLY after Technology Adapter implementation constructor call is finished,
-   * but before it is started. There is no guarantee that
-   * DeviceBuilderInterfacePtr and DeviceRegistryPtr will have valid
-   * values before an Adapter implementation is started, even is it is
-   * constructed. Only after this method is called it is guaranteed.
+   * This method is only called after construction is finished. For more
+   * information, please see @ref InterfaceInstantiation
    */
   virtual void interfaceSet() {}
 
@@ -133,9 +129,8 @@ struct TechnologyAdapterInterface {
    * @brief Non-blocking start method, throws std::runtime_error if building and
    * registration interface was not set before this method was called
    *
-   * Implementations must use Decorator pattern for this method.
+   * If overriden, implementations MUST call the base method first.
    * Implementations should start a thread in the override of this method.
-   *
    */
   virtual void start() {
     if (!builder_interface_) {
@@ -152,10 +147,8 @@ struct TechnologyAdapterInterface {
   /**
    * @brief Blocking stop method. Blocks until the thread is finished working.
    *
-   * Implementations must use Decorator pattern for this method.
-   * Implementations should call a join on the thread in the override of this
-   * method.
-   *
+   * If overriden, implementations SHOULD call the base method.
+   * Implementations SHOULD join the thread in the override of this method.
    */
   virtual void stop() { logger->info("{} Technology Adapter stopped", name); }
 
