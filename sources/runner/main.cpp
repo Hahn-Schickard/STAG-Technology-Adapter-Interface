@@ -32,7 +32,7 @@ struct Example_TechnologyAdapter : public TechnologyAdapterInterface {
   Example_TechnologyAdapter(const string& name)
       : TechnologyAdapterInterface(name) {
     // simulate that interfaces where set
-    setInterfaces(NonemptyPointer::make_shared<DeviceBuilderMock>(),
+    setInterfaces([]() { return std::make_shared<DeviceBuilderMock>(); },
         NonemptyPointer::make_shared<ModelRepositoryMock>());
   }
 

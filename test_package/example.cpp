@@ -29,10 +29,9 @@ struct Example_TechnologyManager : public TechnologyManagerInterface {
 
 // NOLINTNEXTLINE(readability-identifier-naming)
 struct Example_TechnologyAdapter : public TechnologyAdapterInterface {
-  Example_TechnologyAdapter(const string& name)
-      : TechnologyAdapterInterface(name) {
+  Example_TechnologyAdapter() : TechnologyAdapterInterface("Example") {
     // simulate that interfaces where set
-    setInterfaces(NonemptyPointer::make_shared<DeviceBuilderMock>(),
+    setInterfaces([]() { return std::make_shared<DeviceBuilderMock>(); },
         NonemptyPointer::make_shared<ModelRepositoryMock>());
   }
 };
@@ -45,7 +44,7 @@ int main() {
     auto fake_technology_manager = Example_TechnologyManager();
     {
       auto example_technology_adapter =
-          std::make_shared<Example_TechnologyAdapter>("Example");
+          std::make_shared<Example_TechnologyAdapter>();
       fake_technology_manager.registerTechnologyAdapter(
           example_technology_adapter);
 
@@ -59,7 +58,6 @@ int main() {
     }
 
     cout << "Integration test successful." << endl;
-    exit(EXIT_SUCCESS);
   } catch (const exception& ex) {
     cerr << "An unhandled exception occurred while running integration test. "
             "Exception: "
@@ -67,4 +65,5 @@ int main() {
     cerr << "Integration test failed." << endl;
     exit(EXIT_FAILURE);
   }
+  exit(EXIT_SUCCESS);
 }
