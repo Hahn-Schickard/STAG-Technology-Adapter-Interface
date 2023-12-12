@@ -69,7 +69,6 @@ int main() {
           example_technology_adapter);
     }
     cout << "Mock test successful." << endl;
-    exit(EXIT_SUCCESS);
   } catch (const exception& ex) {
     cerr << "An unhandled exception occurred while running mock test. "
             "Exception: "
@@ -77,4 +76,5 @@ int main() {
     cerr << "Mock test failed." << endl;
     exit(EXIT_FAILURE);
   }
+  exit(EXIT_SUCCESS);
 }
