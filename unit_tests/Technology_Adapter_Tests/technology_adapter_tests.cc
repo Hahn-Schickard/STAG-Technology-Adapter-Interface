@@ -17,11 +17,11 @@ protected:
   void SetUp() override { adapter_ = std::make_shared<TAI_Mock>("adopt me!"); }
 
   static auto makeMockFactory() {
-    return []() { return std::make_shared<DeviceMockBuilder>(); };
+    return []() { return std::make_unique<DeviceMockBuilder>(); };
   }
 
   static auto makeFactoryMock() {
-    return []() { return std::make_shared<DeviceBuilderMock>(); };
+    return []() { return std::make_unique<DeviceBuilderMock>(); };
   }
 
   static auto makeRegistry() {

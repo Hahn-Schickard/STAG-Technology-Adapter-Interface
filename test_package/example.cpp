@@ -31,7 +31,7 @@ struct Example_TechnologyManager : public TechnologyManagerInterface {
 struct Example_TechnologyAdapter : public TechnologyAdapterInterface {
   Example_TechnologyAdapter() : TechnologyAdapterInterface("Example") {
     // simulate that interfaces where set
-    setInterfaces([]() { return std::make_shared<DeviceBuilderMock>(); },
+    setInterfaces([]() { return std::make_unique<DeviceBuilderMock>(); },
         NonemptyPointer::make_shared<ModelRepositoryMock>());
   }
 };

@@ -68,8 +68,10 @@ using NonemptyDeviceRegistryPtr =
  * AdapterLifetime
  */
 struct TechnologyAdapterInterface {
+  using UniqueDeviceBuilderInterfacePtr =
+      std::unique_ptr<Information_Model::DeviceBuilderInterface>;
   using DeviceBuilderFactory =
-      std::function<Information_Model::DeviceBuilderInterfacePtr(void)>;
+      std::function<UniqueDeviceBuilderInterfacePtr(void)>;
 
   TechnologyAdapterInterface(const std::string& adapter_name)
       : name(adapter_name), logger(HaSLI::LoggerManager::registerLogger(name)) {
