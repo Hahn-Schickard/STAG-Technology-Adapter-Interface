@@ -4,57 +4,14 @@
 #include "HaSLL/LoggerManager.hpp"
 #include "Information_Model/DeviceBuilderInterface.hpp"
 
-#include "ModelRepositoryInterface.hpp"
+#include "DeviceRegistry.hpp"
 
 #include <functional>
 #include <memory>
 #include <stdexcept>
 #include <string>
-#include <unordered_set>
 
 namespace Technology_Adapter {
-
-/**
- * @brief DeviceRegistry wrapper enables TechnologyAdapter implementations to
- * keep track of Device abstractions they add to the Information Model
- * Repository
- *
- */
-struct DeviceRegistry {
-  DeviceRegistry(NonemptyModelRepositoryInterfacePtr repository)
-      : repository_(repository) {}
-
-  bool registrate(Information_Model::NonemptyDevicePtr device) {
-    auto added = repository_->add(device);
-    if (added) {
-      auto device_id = device->getElementId();
-      return registered_devices_.insert(device_id).second;
-    }
-    return added;
-  }
-
-  bool deregistrate(const std::string& device_id) {
-    auto removed = repository_->remove(device_id);
-    removed =
-        removed && (registered_devices_.erase(device_id) > 0 ? true : false);
-    return removed;
-  }
-
-  void deregistrateAll() {
-    for (auto device_id : registered_devices_) {
-      repository_->remove(device_id);
-    }
-    registered_devices_.clear();
-  }
-
-private:
-  NonemptyModelRepositoryInterfacePtr repository_;
-  std::unordered_set<std::string> registered_devices_;
-};
-
-using DeviceRegistryPtr = std::shared_ptr<DeviceRegistry>;
-using NonemptyDeviceRegistryPtr =
-    NonemptyPointer::NonemptyPtr<DeviceRegistryPtr>;
 
 /**
  * @brief TechnologyAdapter is a sensor/actor communication abstraction
