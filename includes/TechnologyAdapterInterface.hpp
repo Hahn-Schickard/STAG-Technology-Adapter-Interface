@@ -25,10 +25,9 @@ namespace Technology_Adapter {
  * AdapterLifetime
  */
 struct TechnologyAdapterInterface {
-  using UniqueDeviceBuilderInterfacePtr =
+  using UniqueDeviceBuilderPtr =
       std::unique_ptr<Information_Model::DeviceBuilderInterface>;
-  using DeviceBuilderFactory =
-      std::function<UniqueDeviceBuilderInterfacePtr(void)>;
+  using DeviceBuilderFactory = std::function<UniqueDeviceBuilderPtr(void)>;
 
   TechnologyAdapterInterface(const std::string& adapter_name)
       : name(adapter_name), logger(HaSLI::LoggerManager::registerLogger(name)) {
