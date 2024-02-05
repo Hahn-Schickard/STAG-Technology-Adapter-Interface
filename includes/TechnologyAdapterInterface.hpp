@@ -11,6 +11,7 @@
 #include <string>
 
 namespace Technology_Adapter {
+using namespace Information_Model;
 
 /**
  * @brief TechnologyAdapter is a sensor/actor communication abstraction
@@ -36,9 +37,8 @@ struct TechnologyAdapterInterface {
     }
   }
 
-  void setInterfaces(
-      Information_Model::NonemptyDeviceBuilderInterfacePtr builder,
-      NonemptyModelRepositoryInterfacePtr repository) {
+  void setInterfaces(const NonemptyDeviceBuilderInterfacePtr& builder,
+      const NonemptyModelRepositoryInterfacePtr& repository) {
     logger->trace("Technology Adapter {} setInterfaces() method called", name);
     builder_interface_ = builder.base();
     registry_ = std::make_shared<DeviceRegistry>(repository);
@@ -53,9 +53,8 @@ struct TechnologyAdapterInterface {
    *
    * @return NonemptyDeviceBuilderInterfacePtr
    */
-  Information_Model::NonemptyDeviceBuilderInterfacePtr getDeviceBuilder() {
-    return Information_Model::NonemptyDeviceBuilderInterfacePtr(
-        builder_interface_);
+  NonemptyDeviceBuilderInterfacePtr getDeviceBuilder() {
+    return NonemptyDeviceBuilderInterfacePtr(builder_interface_);
   }
 
   /**
@@ -113,7 +112,7 @@ struct TechnologyAdapterInterface {
   const HaSLI::LoggerPtr logger; // NOLINT(readability-identifier-naming)
 
 private:
-  Information_Model::DeviceBuilderInterfacePtr builder_interface_;
+  DeviceBuilderInterfacePtr builder_interface_;
   DeviceRegistryPtr registry_;
 };
 
