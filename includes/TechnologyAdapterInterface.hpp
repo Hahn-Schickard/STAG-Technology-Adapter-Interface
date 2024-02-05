@@ -42,7 +42,7 @@ struct TechnologyAdapterInterface {
     }
   }
 
-  void setInterfaces(const NonemptyDeviceBuilderInterfacePtr& builder,
+  void setInterfaces(const DeviceBuilderFactory& factory,
       const NonemptyModelRepositoryInterfacePtr& repository) {
     logger->trace("Technology Adapter {} setInterfaces() method called", name);
     if (factory) {
@@ -62,9 +62,9 @@ struct TechnologyAdapterInterface {
    *
    * @return NonemptyDeviceBuilderInterfacePtr
    */
-  Information_Model::NonemptyDeviceBuilderInterfacePtr getDeviceBuilder() {
+  NonemptyDeviceBuilderInterfacePtr getDeviceBuilder() {
     if (factory_) {
-      return Information_Model::NonemptyDeviceBuilderInterfacePtr(factory_());
+      return NonemptyDeviceBuilderInterfacePtr(factory_());
     } else {
       std::string error_msg = "Could not get Device Builder, because Device "
                               "Builder Factory is not set for " +
