@@ -19,7 +19,7 @@ struct Example_TechnologyAdapter : public TechnologyAdapterInterface {
   Example_TechnologyAdapter(const string& name)
       : TechnologyAdapterInterface(name) {
     // simulate that interfaces where set
-    setInterfaces(NonemptyPointer::make_shared<DeviceBuilderMock>(),
+    setInterfaces([]() { return std::make_unique<DeviceBuilderMock>(); },
         NonemptyPointer::make_shared<ModelRepositoryMock>());
   }
 
@@ -51,7 +51,6 @@ int main() {
       example_technology_adapter->stop();
     }
     cout << "Mock test successful." << endl;
-    exit(EXIT_SUCCESS);
   } catch (const exception& ex) {
     cerr << "An unhandled exception occurred while running mock test. "
             "Exception: "
@@ -59,4 +58,5 @@ int main() {
     cerr << "Mock test failed." << endl;
     exit(EXIT_FAILURE);
   }
+  exit(EXIT_SUCCESS);
 }

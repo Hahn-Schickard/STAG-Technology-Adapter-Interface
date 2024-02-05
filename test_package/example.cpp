@@ -18,7 +18,6 @@ int main() {
     auto manager = std::make_unique<TechnologyManagerInterface>();
 
     cout << "Integration test successful." << endl;
-    exit(EXIT_SUCCESS);
   } catch (const exception& ex) {
     cerr << "An unhandled exception occurred while running integration test. "
             "Exception: "
@@ -26,4 +25,5 @@ int main() {
     cerr << "Integration test failed." << endl;
     exit(EXIT_FAILURE);
   }
+  exit(EXIT_SUCCESS);
 }
