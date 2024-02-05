@@ -15,10 +15,10 @@ namespace Technology_Adapter {
  *
  */
 struct DeviceRegistry {
-  DeviceRegistry(NonemptyModelRepositoryInterfacePtr repository)
+  DeviceRegistry(const NonemptyModelRepositoryInterfacePtr& repository)
       : repository_(repository) {}
 
-  bool registrate(Information_Model::NonemptyDevicePtr device) {
+  bool registrate(const Information_Model::NonemptyDevicePtr& device) {
     auto added = repository_->add(device);
     if (added) {
       auto device_id = device->getElementId();

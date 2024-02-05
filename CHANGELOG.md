@@ -5,6 +5,10 @@
 
 ### Changed
  - `TechnologyAdapterInterface::getDeviceBuilder()` to obtain the builder from `TechnologyAdapterInterface::DeviceBuilderFactory`
+ - `ModelRepositoryInterface::add()` parameter to `const Information_Model::NonemptyDevicePtr&`
+ - `DeviceRegistry::registrate()` parameter to `const Information_Model::NonemptyDevicePtr&`
+ - `ModelRepositoryMock::add()` mock method parameter to `const Information_Model::NonemptyDevicePtr&`
+ - `TechnologyAdapterInterface::setInterfaces()` parameters to use **const&** 
 
 ### Removed
  - 'TechnologyManagerInterface' class

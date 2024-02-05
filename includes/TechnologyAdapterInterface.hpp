@@ -37,8 +37,8 @@ struct TechnologyAdapterInterface {
   }
 
   void setInterfaces(
-      Information_Model::NonemptyDeviceBuilderInterfacePtr builder,
-      NonemptyModelRepositoryInterfacePtr repository) {
+      const Information_Model::NonemptyDeviceBuilderInterfacePtr& builder,
+      const NonemptyModelRepositoryInterfacePtr& repository) {
     logger->trace("Technology Adapter {} setInterfaces() method called", name);
     builder_interface_ = builder.base();
     registry_ = std::make_shared<DeviceRegistry>(repository);

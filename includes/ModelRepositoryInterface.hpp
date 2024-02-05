@@ -29,7 +29,7 @@ struct ModelRepositoryInterface {
    * @return true - registration succeeded
    * @return false - registration failed
    */
-  virtual bool add(Information_Model::NonemptyDevicePtr /* device */) {
+  virtual bool add(const Information_Model::NonemptyDevicePtr& /* device */) {
     throw std::runtime_error("Called base implementation of "
                              "ModelRepositoryInterface::add");
   }

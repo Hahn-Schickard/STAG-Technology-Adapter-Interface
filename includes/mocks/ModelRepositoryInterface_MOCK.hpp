@@ -25,7 +25,8 @@ struct ModelRepositoryMock : public ModelRepositoryInterface {
     if (registrator_) {
       ON_CALL(*this, add)
           .WillByDefault(
-              [this](Information_Model::NonemptyDevicePtr device) -> bool {
+              [this](
+                  const Information_Model::NonemptyDevicePtr& device) -> bool {
                 return registrator_(device);
               });
     }
@@ -37,8 +38,8 @@ struct ModelRepositoryMock : public ModelRepositoryInterface {
     }
   }
 
-  MOCK_METHOD(bool, add, (Information_Model::NonemptyDevicePtr /* device */),
-      (override));
+  MOCK_METHOD(bool, add,
+      (const Information_Model::NonemptyDevicePtr& /* device */), (override));
   MOCK_METHOD(bool, remove, (const std::string& /* device_id */), (override));
 
 private:
