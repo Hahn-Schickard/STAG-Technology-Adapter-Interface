@@ -17,7 +17,7 @@ using namespace Information_Model;
  *
  */
 struct DeviceRegistry {
-  DeviceRegistry(NonemptyModelRepositoryInterfacePtr repository)
+  DeviceRegistry(const NonemptyModelRepositoryInterfacePtr& repository)
       : repository_(repository) {}
 
   bool registrate(const NonemptyDevicePtr& device) {
