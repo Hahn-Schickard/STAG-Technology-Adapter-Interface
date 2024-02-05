@@ -1,4 +1,15 @@
 # Changelog
+## [0.3.0]
+### Added
+ - `TechnologyAdapterInterface::DeviceBuilderFactory` to create new `Information_Model::DeviceBuilderPtr` instances
+
+### Changed
+ - `TechnologyAdapterInterface::getDeviceBuilder()` to obtain the builder from `TechnologyAdapterInterface::DeviceBuilderFactory`
+
+### Removed
+ - 'TechnologyManagerInterface' class
+ - 'TechnologyManagerInterfaceMock' class
+
 ## [0.2.2] - 2023.07.28
 ### Added
  - STAG logo to documentation 
