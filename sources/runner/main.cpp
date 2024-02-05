@@ -1,4 +1,4 @@
-#include "TechnologyManagerInterface.hpp"
+#include "TechnologyAdapterInterface.hpp"
 #include "mocks/ModelRepositoryInterface_MOCK.hpp"
 
 #include "HaSLL/LoggerManager.hpp"
@@ -13,19 +13,6 @@ using namespace HaSLL;
 using namespace Information_Model::testing;
 using namespace Technology_Adapter;
 using namespace Technology_Adapter::testing;
-
-// NOLINTNEXTLINE(readability-identifier-naming)
-struct Example_TechnologyManager : public TechnologyManagerInterface {
-  bool registerTechnologyAdapter(TAI_Ptr adapter) override {
-    cout << "Registered " << adapter->name << " Technology Adapter" << endl;
-    return true;
-  }
-
-  bool deregisterTechnologyAdapter(TAI_Ptr adapter) override {
-    cout << "Removed " << adapter->name << " Technology Adapter" << endl;
-    return true;
-  }
-};
 
 // NOLINTNEXTLINE(readability-identifier-naming)
 struct Example_TechnologyAdapter : public TechnologyAdapterInterface {
@@ -53,20 +40,15 @@ int main() {
     auto repo = make_shared<SPD_LoggerRepository>();
     LoggerManager::initialise(repo);
 
-    auto fake_technology_manager = Example_TechnologyManager();
     {
       auto example_technology_adapter =
           make_shared<Example_TechnologyAdapter>("Example");
-      fake_technology_manager.registerTechnologyAdapter(
-          example_technology_adapter);
 
       example_technology_adapter->start();
 
       this_thread::sleep_for(10ms);
 
       example_technology_adapter->stop();
-      fake_technology_manager.deregisterTechnologyAdapter(
-          example_technology_adapter);
     }
     cout << "Mock test successful." << endl;
     exit(EXIT_SUCCESS);
