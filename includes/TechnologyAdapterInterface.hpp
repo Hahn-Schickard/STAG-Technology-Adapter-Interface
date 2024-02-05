@@ -41,8 +41,7 @@ struct TechnologyAdapterInterface {
     }
   }
 
-  void setInterfaces(
-      const Information_Model::NonemptyDeviceBuilderInterfacePtr& builder,
+  void setInterfaces(const DeviceBuilderFactory& factory,
       const NonemptyModelRepositoryInterfacePtr& repository) {
     logger->trace("Technology Adapter {} setInterfaces() method called", name);
     if (factory) {
