@@ -9,75 +9,83 @@
 using namespace std;
 using namespace Information_Model;
 using namespace Information_Model::testing;
+using namespace Technology_Adapter;
 using namespace Technology_Adapter::testing;
 
-// NOLINTNEXTLINE
-TEST(TechnologyAdapterInterfaceTest, canSetBuildingAndRegistrationInterface) {
-  TAI_Mock adapter("adopt me!");
-  EXPECT_CALL(adapter, interfaceSet());
+struct TechnologyAdapterInterfaceTest : public ::testing::Test {
+protected:
+  void SetUp() override { adapter_ = std::make_shared<TAI_Mock>("adopt me!"); }
 
-  adapter.setInterfaces(NonemptyPointer::make_shared<DeviceBuilderMock>(),
-      NonemptyPointer::make_shared<ModelRepositoryMock>());
+  static auto makeMockFactory() {
+    return []() { return std::make_unique<DeviceMockBuilder>(); };
+  }
+
+  static auto makeFactoryMock() {
+    return []() { return std::make_unique<DeviceBuilderMock>(); };
+  }
+
+  static auto makeRegistry() {
+    return NonemptyPointer::make_shared<ModelRepositoryMock>();
+  }
+
+  TAI_MockPtr adapter_;
+};
+
+// NOLINTNEXTLINE
+TEST_F(TechnologyAdapterInterfaceTest, canSetBuildingAndRegistrationInterface) {
+  EXPECT_CALL(*adapter_, interfaceSet());
+
+  adapter_->setInterfaces(makeFactoryMock(), makeRegistry());
 }
 
 // NOLINTNEXTLINE
-TEST(TechnologyAdapterInterfaceTest, canStart) {
-  TAI_Mock adapter("adopt me!");
-  adapter.setInterfaces(NonemptyPointer::make_shared<DeviceBuilderMock>(),
-      NonemptyPointer::make_shared<ModelRepositoryMock>());
+TEST_F(TechnologyAdapterInterfaceTest, canStart) {
+  adapter_->setInterfaces(makeFactoryMock(), makeRegistry());
 
-  EXPECT_CALL(adapter, start());
+  EXPECT_CALL(*adapter_, start());
 
-  EXPECT_NO_THROW(adapter.start());
+  EXPECT_NO_THROW(adapter_->start());
 }
 
 // NOLINTNEXTLINE
-TEST(TechnologyAdapterInterfaceTest, canRegisterDevice) {
-  TAI_Mock adapter("adopt me!");
-  auto builder = NonemptyPointer::make_shared<DeviceMockBuilder>();
-  auto registry = NonemptyPointer::make_shared<ModelRepositoryMock>();
-  adapter.setInterfaces(builder, registry);
+TEST_F(TechnologyAdapterInterfaceTest, canRegisterDevice) {
+  auto registry = makeRegistry();
+  adapter_->setInterfaces(makeMockFactory(), registry);
 
-  EXPECT_CALL(*(registry.get()), add(::testing::_));
+  EXPECT_CALL(*registry, add(::testing::_));
 
-  auto model_builder = adapter.getDeviceBuilder();
+  auto model_builder = adapter_->getDeviceBuilder();
   model_builder->buildDeviceBase("12345", "Mock Device", "Just a mock");
-  model_builder->addReadableMetric("Mock read",
+  auto id = model_builder->addReadableMetric("Mock read",
       "Just a mocked read functionality", DataType::BOOLEAN, nullptr);
   DevicePtr device = model_builder->getResult();
 
-  auto model_registry = adapter.getDeviceRegistry();
+  auto model_registry = adapter_->getDeviceRegistry();
   EXPECT_NO_THROW(model_registry->registrate(NonemptyDevicePtr(device)));
 }
 
 // NOLINTNEXTLINE
-TEST(TechnologyAdapterInterfaceTest, canDeregisterDevice) {
-  TAI_Mock adapter("adopt me!");
-  auto builder = NonemptyPointer::make_shared<DeviceBuilderMock>();
-  auto registry = NonemptyPointer::make_shared<ModelRepositoryMock>();
-  adapter.setInterfaces(builder, registry);
+TEST_F(TechnologyAdapterInterfaceTest, canDeregisterDevice) {
+  auto registry = makeRegistry();
+  adapter_->setInterfaces(makeFactoryMock(), registry);
 
-  EXPECT_CALL(*(registry.get()), remove(::testing::_));
+  EXPECT_CALL(*registry, remove(::testing::_));
 
-  auto model_registry = adapter.getDeviceRegistry();
+  auto model_registry = adapter_->getDeviceRegistry();
 
   EXPECT_NO_THROW(model_registry->deregistrate("Imaginary_Device_ID"));
 }
 
 // NOLINTNEXTLINE
-TEST(TechnologyAdapterInterfaceTest, throwsRuntimeErrorOnBadStart) {
-  TAI_Mock adapter("adopt me!");
+TEST_F(TechnologyAdapterInterfaceTest, throwsRuntimeErrorOnBadStart) {
+  EXPECT_CALL(*adapter_, start());
 
-  EXPECT_CALL(adapter, start());
-
-  EXPECT_THROW(adapter.start(), runtime_error);
+  EXPECT_THROW(adapter_->start(), runtime_error);
 }
 
 // NOLINTNEXTLINE
-TEST(TechnologyAdapterInterfaceTest, canStop) {
-  TAI_Mock adapter("adopt me!");
+TEST_F(TechnologyAdapterInterfaceTest, canStop) {
+  EXPECT_CALL(*adapter_, stop());
 
-  EXPECT_CALL(adapter, stop());
-
-  EXPECT_NO_THROW(adapter.stop());
+  EXPECT_NO_THROW(adapter_->stop());
 }

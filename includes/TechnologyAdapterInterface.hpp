@@ -6,11 +6,13 @@
 
 #include "DeviceRegistry.hpp"
 
+#include <functional>
 #include <memory>
 #include <stdexcept>
 #include <string>
 
 namespace Technology_Adapter {
+using namespace Information_Model;
 
 /**
  * @brief TechnologyAdapter is a sensor/actor communication abstraction
@@ -24,6 +26,10 @@ namespace Technology_Adapter {
  * AdapterLifetime
  */
 struct TechnologyAdapterInterface {
+  using UniqueDeviceBuilderPtr =
+      std::unique_ptr<Information_Model::DeviceBuilderInterface>;
+  using DeviceBuilderFactory = std::function<UniqueDeviceBuilderPtr(void)>;
+
   TechnologyAdapterInterface(const std::string& adapter_name)
       : name(adapter_name), logger(HaSLI::LoggerManager::registerLogger(name)) {
     logger->trace(
@@ -36,11 +42,14 @@ struct TechnologyAdapterInterface {
     }
   }
 
-  void setInterfaces(
-      Information_Model::NonemptyDeviceBuilderInterfacePtr builder,
-      NonemptyModelRepositoryInterfacePtr repository) {
+  void setInterfaces(const DeviceBuilderFactory& factory,
+      const NonemptyModelRepositoryInterfacePtr& repository) {
     logger->trace("Technology Adapter {} setInterfaces() method called", name);
-    builder_interface_ = builder.base();
+    if (factory) {
+      factory_ = factory;
+    } else {
+      throw std::invalid_argument("Device Builder Factory can not be empty");
+    }
     registry_ = std::make_shared<DeviceRegistry>(repository);
     interfaceSet();
   }
@@ -53,9 +62,15 @@ struct TechnologyAdapterInterface {
    *
    * @return NonemptyDeviceBuilderInterfacePtr
    */
-  Information_Model::NonemptyDeviceBuilderInterfacePtr getDeviceBuilder() {
-    return Information_Model::NonemptyDeviceBuilderInterfacePtr(
-        builder_interface_);
+  NonemptyDeviceBuilderInterfacePtr getDeviceBuilder() {
+    if (factory_) {
+      return NonemptyDeviceBuilderInterfacePtr(factory_());
+    } else {
+      std::string error_msg = "Could not get Device Builder, because Device "
+                              "Builder Factory is not set for " +
+          name;
+      throw std::runtime_error(std::move(error_msg));
+    }
   }
 
   /**
@@ -90,12 +105,12 @@ struct TechnologyAdapterInterface {
    * Implementations should start a thread in the override of this method.
    */
   virtual void start() {
-    if (!builder_interface_) {
-      std::string error_msg = "Device builder interface is not set for " + name;
+    if (!factory_) {
+      std::string error_msg = "Device Builder Factory is not set for " + name;
       throw std::runtime_error(std::move(error_msg));
     }
     if (!registry_) {
-      std::string error_msg = "Model registry interface is not set for " + name;
+      std::string error_msg = "Model Registry interface is not set for " + name;
       throw std::runtime_error(std::move(error_msg));
     }
     logger->info("{} Technology Adapter started", name);
@@ -113,7 +128,7 @@ struct TechnologyAdapterInterface {
   const HaSLI::LoggerPtr logger; // NOLINT(readability-identifier-naming)
 
 private:
-  Information_Model::DeviceBuilderInterfacePtr builder_interface_;
+  DeviceBuilderFactory factory_;
   DeviceRegistryPtr registry_;
 };
 
