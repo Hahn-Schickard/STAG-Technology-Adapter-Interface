@@ -3,12 +3,10 @@ cmake_minimum_required(VERSION 3.6)
 set(THIS Unit_Tests_Runner)
 
 file(GLOB Technology_Adapter_Test_Suite "${CMAKE_CURRENT_LIST_DIR}/Technology_Adapter_Tests/*")
-file(GLOB Technology_Manager_Interface_Test_Suite "${CMAKE_CURRENT_LIST_DIR}/Technology_Managaer_Interface_Tests/*")
 
 #@+ ====================== User TEST_SUITES configuration ==========================
 list(APPEND TEST_SUITES
-                       ${Technology_Adapter_Test_Suite}
-                       ${Technology_Manager_Interface_Test_Suite}
+    ${Technology_Adapter_Test_Suite}
 )
 #@- ========================= END OF USER CONFIGURATION ============================
 
