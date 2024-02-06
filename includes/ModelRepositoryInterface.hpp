@@ -7,6 +7,8 @@
 #include <stdexcept>
 
 namespace Technology_Adapter {
+using namespace Information_Model;
+
 /**
  * @brief ModelRepositoryInterface provides access to Information Model
  * Repository
@@ -21,7 +23,7 @@ struct ModelRepositoryInterface {
    * @brief Adds a given Device to Information Model Repository
    *
    * Device instance MUST be built and acquired via the
-   * Information_Model::DeviceBuilderInterface
+   * DeviceBuilderInterface
    *
    * @throws std::runtime_error - if base implementation was called
    *
@@ -29,7 +31,7 @@ struct ModelRepositoryInterface {
    * @return true - registration succeeded
    * @return false - registration failed
    */
-  virtual bool add(const Information_Model::NonemptyDevicePtr& /* device */) {
+  virtual bool add(const NonemptyDevicePtr& /* device */) {
     throw std::runtime_error("Called base implementation of "
                              "ModelRepositoryInterface::add");
   }

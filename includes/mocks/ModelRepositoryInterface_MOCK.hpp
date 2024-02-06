@@ -9,8 +9,7 @@
 namespace Technology_Adapter {
 namespace testing {
 
-using RegistrationHandler =
-    std::function<bool(Information_Model::NonemptyDevicePtr)>;
+using RegistrationHandler = std::function<bool(NonemptyDevicePtr)>;
 using DeregistrationHandler = std::function<bool(const std::string&)>;
 
 struct ModelRepositoryMock : public ModelRepositoryInterface {
@@ -24,11 +23,9 @@ struct ModelRepositoryMock : public ModelRepositoryInterface {
       : registrator_(registrator), deregistrator_(deregistrator) {
     if (registrator_) {
       ON_CALL(*this, add)
-          .WillByDefault(
-              [this](
-                  const Information_Model::NonemptyDevicePtr& device) -> bool {
-                return registrator_(device);
-              });
+          .WillByDefault([this](const NonemptyDevicePtr& device) -> bool {
+            return registrator_(device);
+          });
     }
     if (deregistrator_) {
       ON_CALL(*this, remove)
@@ -38,8 +35,7 @@ struct ModelRepositoryMock : public ModelRepositoryInterface {
     }
   }
 
-  MOCK_METHOD(bool, add,
-      (const Information_Model::NonemptyDevicePtr& /* device */), (override));
+  MOCK_METHOD(bool, add, (const NonemptyDevicePtr& /* device */), (override));
   MOCK_METHOD(bool, remove, (const std::string& /* device_id */), (override));
 
 private:

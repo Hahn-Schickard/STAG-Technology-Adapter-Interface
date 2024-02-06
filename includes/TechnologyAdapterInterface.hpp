@@ -12,6 +12,7 @@
 #include <string>
 
 namespace Technology_Adapter {
+using namespace Information_Model;
 
 /**
  * @brief TechnologyAdapter is a sensor/actor communication abstraction
@@ -61,9 +62,9 @@ struct TechnologyAdapterInterface {
    *
    * @return NonemptyDeviceBuilderInterfacePtr
    */
-  Information_Model::NonemptyDeviceBuilderInterfacePtr getDeviceBuilder() {
+  NonemptyDeviceBuilderInterfacePtr getDeviceBuilder() {
     if (factory_) {
-      return Information_Model::NonemptyDeviceBuilderInterfacePtr(factory_());
+      return NonemptyDeviceBuilderInterfacePtr(factory_());
     } else {
       std::string error_msg = "Could not get Device Builder, because Device "
                               "Builder Factory is not set for " +
