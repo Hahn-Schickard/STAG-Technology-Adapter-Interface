@@ -1,9 +1,7 @@
 # Changelog
-## [0.3.0]
+## [0.3.0] - 2024.02.07
 ### Added
  - `TechnologyAdapterInterface::DeviceBuilderFactory` to create new `Information_Model::DeviceBuilderPtr` instances
- - using **Information_Model** namespace in **Technology_Adapter** scope for `TechnologyAdapterInterface`, 
- `ModelRepositoryInterface` and `DeviceRegistry` units
  - implementation guidelines
  - adapter lifetime clarification
 
