@@ -31,14 +31,12 @@ protected:
   TAI_MockPtr adapter_;
 };
 
-// NOLINTNEXTLINE
 TEST_F(TechnologyAdapterInterfaceTest, canSetBuildingAndRegistrationInterface) {
   EXPECT_CALL(*adapter_, interfaceSet());
 
   adapter_->setInterfaces(makeFactoryMock(), makeRegistry());
 }
 
-// NOLINTNEXTLINE
 TEST_F(TechnologyAdapterInterfaceTest, canStart) {
   adapter_->setInterfaces(makeFactoryMock(), makeRegistry());
 
@@ -47,7 +45,6 @@ TEST_F(TechnologyAdapterInterfaceTest, canStart) {
   EXPECT_NO_THROW(adapter_->start());
 }
 
-// NOLINTNEXTLINE
 TEST_F(TechnologyAdapterInterfaceTest, canRegisterDevice) {
   auto registry = makeRegistry();
   adapter_->setInterfaces(makeMockFactory(), registry);
@@ -64,7 +61,6 @@ TEST_F(TechnologyAdapterInterfaceTest, canRegisterDevice) {
   EXPECT_NO_THROW(model_registry->registrate(NonemptyDevicePtr(device)));
 }
 
-// NOLINTNEXTLINE
 TEST_F(TechnologyAdapterInterfaceTest, canDeregisterDevice) {
   auto registry = makeRegistry();
   adapter_->setInterfaces(makeFactoryMock(), registry);
@@ -82,7 +78,6 @@ TEST_F(TechnologyAdapterInterfaceTest, throwsLogicErrorOnBadStart) {
   EXPECT_THROW(adapter_->start(), logic_error);
 }
 
-// NOLINTNEXTLINE
 TEST_F(TechnologyAdapterInterfaceTest, canStop) {
   EXPECT_CALL(*adapter_, stop());
 
