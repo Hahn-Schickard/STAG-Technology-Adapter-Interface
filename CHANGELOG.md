@@ -2,6 +2,10 @@
 ## [0.3.0]
 ### Added
  - `TechnologyAdapterInterface::DeviceBuilderFactory` to create new `Information_Model::DeviceBuilderPtr` instances
+ - using **Information_Model** namespace in **Technology_Adapter** scope for `TechnologyAdapterInterface`, 
+ `ModelRepositoryInterface` and `DeviceRegistry` units
+ - implementation guidelines
+ - adapter lifetime clarification
 
 ### Changed
  - `TechnologyAdapterInterface::getDeviceBuilder()` to obtain the builder from `TechnologyAdapterInterface::DeviceBuilderFactory`
@@ -9,10 +13,13 @@
  - `DeviceRegistry::registrate()` parameter to `const Information_Model::NonemptyDevicePtr&`
  - `ModelRepositoryMock::add()` mock method parameter to `const Information_Model::NonemptyDevicePtr&`
  - `TechnologyAdapterInterface::setInterfaces()` parameters to use **const&** 
+ - `DeviceRegistry` to have it's own header file
+ - `TechnologyAdapterInterface::start()` to throw `std::logic_error` instead of `std::runtime_error` if 
+ `TechnologyAdapterInterface::setInterfaces()` was not called
 
 ### Removed
- - 'TechnologyManagerInterface' class
- - 'TechnologyManagerInterfaceMock' class
+ - `TechnologyManagerInterface` class
+ - `TechnologyManagerInterfaceMock` class
 
 ## [0.2.2] - 2023.07.28
 ### Added
