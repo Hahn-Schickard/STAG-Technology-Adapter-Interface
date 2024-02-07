@@ -65,12 +65,13 @@ struct TechnologyAdapterInterface {
   }
 
   /**
-   * @brief Returns a pointer to a device builder which is used to
-   * construct new Device instances.
+   * @brief Returns a new device builder instance, to construct new Device
+   * abstractions.
    *
-   * @pre `setInterface` has been called
+   * @pre `setInterfaces()` has been called
    *
    * @return NonemptyDeviceBuilderInterfacePtr
+   * @throws std::invalid_argument - in case setInterfaces() was not called
    */
   NonemptyDeviceBuilderInterfacePtr getDeviceBuilder() {
     if (factory_) {
@@ -84,20 +85,21 @@ struct TechnologyAdapterInterface {
   }
 
   /**
-   * @brief Returns a pointer to model registry interface which is used to
-   * register/deregister Device instances.
+   * @brief Returns model registry interface which is used to
+   * register/deregister Device abstractions.
    *
-   * @pre `setInterface` has been called
+   * @pre `setInterfaces()` has been called
    *
    * @return NonemptyDeviceRegistryPtr
+   * @throws std::invalid_argument - in case setInterfaces() was not called
    */
   NonemptyDeviceRegistryPtr getDeviceRegistry() {
     return NonemptyDeviceRegistryPtr(registry_);
   }
 
   /**
-   * @brief Used to inform implementation that DeviceBuilder and DeviceRegistry
-   * interfaces are set
+   * @brief Used to inform the implementation that DeviceBuilderFactory and
+   * ModelRepositoryInterface interfaces are set
    *
    * If this capability is not required, you MAY leave this method as is
    *
@@ -108,11 +110,16 @@ struct TechnologyAdapterInterface {
   virtual void interfaceSet() {}
 
   /**
-   * @brief Non-blocking start method, throws std::runtime_error if building and
-   * registration interface was not set before this method was called
+   * @brief Non-blocking start method.
+   * MAY be overriden by the implementation
    *
    * If overriden, implementations MUST call the base method first.
    * Implementations should start a thread in the override of this method.
+   * Implementations MAY throw std::runtime_error exception in case of a failed
+   * start.
+   *
+   * @throws std::logic_error - if either DeviceBuilderFactory or
+   * DeviceRegistryPtr was not set
    */
   virtual void start() {
     if (!factory_) {
@@ -127,6 +134,7 @@ struct TechnologyAdapterInterface {
 
   /**
    * @brief Blocking stop method. Blocks until the thread is finished working.
+   * MAY be overriden by the implementation
    *
    * If overriden, implementations SHOULD call the base method.
    * Implementations SHOULD join the thread in the override of this method.
