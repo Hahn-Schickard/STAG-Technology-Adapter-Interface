@@ -76,10 +76,10 @@ struct TechnologyAdapterInterface {
     if (factory_) {
       return NonemptyDeviceBuilderInterfacePtr(factory_());
     } else {
-      std::string error_msg = "Could not get Device Builder, because Device "
-                              "Builder Factory is not set for " +
-          name;
-      throw std::runtime_error(std::move(error_msg));
+      throw std::invalid_argument(
+          "Could not get Device Builder, because Device "
+          "Builder Factory is not set for " +
+          name);
     }
   }
 
