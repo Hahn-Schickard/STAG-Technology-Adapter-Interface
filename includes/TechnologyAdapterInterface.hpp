@@ -37,8 +37,18 @@ struct TechnologyAdapterInterface {
   }
 
   virtual ~TechnologyAdapterInterface() {
-    if (registry_) {
-      registry_->deregistrateAll();
+    try {
+      if (registry_) {
+        registry_->deregistrateAll();
+      }
+    } catch (const std::exception& ex) {
+      logger->critical("{} Technology Adapter caught an exception during "
+                       "adapter destruction: {}",
+          name, ex.what());
+    } catch (...) {
+      logger->critical("{} Technology Adapter caught an unkown exception "
+                       "during adapter destruction",
+          name);
     }
   }
 
