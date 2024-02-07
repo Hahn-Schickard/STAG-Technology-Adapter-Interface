@@ -76,11 +76,10 @@ TEST_F(TechnologyAdapterInterfaceTest, canDeregisterDevice) {
   EXPECT_NO_THROW(model_registry->deregistrate("Imaginary_Device_ID"));
 }
 
-// NOLINTNEXTLINE
-TEST_F(TechnologyAdapterInterfaceTest, throwsRuntimeErrorOnBadStart) {
+TEST_F(TechnologyAdapterInterfaceTest, throwsLogicErrorOnBadStart) {
   EXPECT_CALL(*adapter_, start());
 
-  EXPECT_THROW(adapter_->start(), runtime_error);
+  EXPECT_THROW(adapter_->start(), logic_error);
 }
 
 // NOLINTNEXTLINE

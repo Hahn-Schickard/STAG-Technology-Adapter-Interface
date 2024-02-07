@@ -116,12 +116,11 @@ struct TechnologyAdapterInterface {
    */
   virtual void start() {
     if (!factory_) {
-      std::string error_msg = "Device Builder Factory is not set for " + name;
-      throw std::runtime_error(std::move(error_msg));
+      throw std::logic_error("Device Builder Factory is not set for " + name);
     }
     if (!registry_) {
-      std::string error_msg = "Model Registry interface is not set for " + name;
-      throw std::runtime_error(std::move(error_msg));
+      throw std::logic_error(
+          "Model Repository interface is not set for " + name);
     }
     logger->info("{} Technology Adapter started", name);
   }
