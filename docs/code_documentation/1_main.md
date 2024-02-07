@@ -1,5 +1,14 @@
-# Technology Adapter Interface {#mainpage}
+# Technology Adapter Interface {#mainpage} 
+<h2>Description</h2>
 
-This interface provides access to Information Model Manager for Technology Adapter implementations.
+This interface provides access to **Information Model Manager** for Technology Adapter implementations. It alls implementations to create `Device` abstractions. and register them with **Information Model Repository**
 
-Any Technology Adapter implementations **MUST** implement the `TechnologyAdapter` interface for it to be registered in Information Model Manager.
+@note
+Any Technology Adapter implementations **MUST** implement the Technology_Adapter::TechnologyAdapterInterface for it to be registered in **Information Model Manager**.
+
+@attention
+Technology Adapter Implementers **SHOULD** be familiar with @ref ImplementationGuidelines and @ref AdapterLifetime guidelines and are expected to follow them.
+
+<hr>
+
+<h3>Interface definition, inheritance and collaboration diagrams can be found in Technology_Adapter::TechnologyAdapterInterface reference page. </h3>
