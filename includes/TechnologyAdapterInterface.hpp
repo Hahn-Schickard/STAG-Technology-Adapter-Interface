@@ -12,8 +12,6 @@
 #include <string>
 
 namespace Technology_Adapter {
-using namespace Information_Model;
-
 /**
  * @brief TechnologyAdapter is a sensor/actor communication abstraction
  *
@@ -29,6 +27,8 @@ struct TechnologyAdapterInterface {
   using UniqueDeviceBuilderPtr =
       std::unique_ptr<Information_Model::DeviceBuilderInterface>;
   using DeviceBuilderFactory = std::function<UniqueDeviceBuilderPtr(void)>;
+  using NonemptyDeviceBuilderInterfacePtr =
+      Information_Model::NonemptyDeviceBuilderInterfacePtr;
 
   TechnologyAdapterInterface(const std::string& adapter_name)
       : name(adapter_name), logger(HaSLI::LoggerManager::registerLogger(name)) {

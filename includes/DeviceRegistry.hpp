@@ -8,8 +8,6 @@
 #include <unordered_set>
 
 namespace Technology_Adapter {
-using namespace Information_Model;
-
 /**
  * @brief DeviceRegistry wrapper enables TechnologyAdapter implementations to
  * keep track of Device abstractions they add to the Information Model
@@ -20,7 +18,7 @@ struct DeviceRegistry {
   DeviceRegistry(const NonemptyModelRepositoryInterfacePtr& repository)
       : repository_(repository) {}
 
-  bool registrate(const NonemptyDevicePtr& device) {
+  bool registrate(const Information_Model::NonemptyDevicePtr& device) {
     auto added = repository_->add(device);
     if (added) {
       auto device_id = device->getElementId();

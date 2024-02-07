@@ -9,10 +9,11 @@
 namespace Technology_Adapter {
 namespace testing {
 
-using RegistrationHandler = std::function<bool(NonemptyDevicePtr)>;
-using DeregistrationHandler = std::function<bool(const std::string&)>;
-
 struct ModelRepositoryMock : public ModelRepositoryInterface {
+  using NonemptyDevicePtr = Information_Model::NonemptyDevicePtr;
+  using RegistrationHandler = std::function<bool(NonemptyDevicePtr)>;
+  using DeregistrationHandler = std::function<bool(const std::string&)>;
+
   ModelRepositoryMock() = default;
   ModelRepositoryMock(RegistrationHandler registrator)
       : ModelRepositoryMock(registrator, DeregistrationHandler()) {}
