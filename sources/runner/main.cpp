@@ -2,11 +2,11 @@
 #include "mocks/ModelRepositoryInterface_MOCK.hpp"
 
 #include "HaSLL/LoggerManager.hpp"
-#include "HaSLL/SPD_LoggerRepository.hpp"
 #include "Information_Model/mocks/DeviceBuilderInterface_MOCK.hpp"
 
 #include <chrono>
 #include <iostream>
+#include <thread>
 
 using namespace std;
 using namespace HaSLL;
@@ -36,10 +36,9 @@ struct Example_TechnologyAdapter : public TechnologyAdapterInterface {
 };
 
 int main() {
+  int status = EXIT_SUCCESS;
   try {
-    auto repo = make_shared<SPD_LoggerRepository>();
-    LoggerManager::initialise(repo);
-
+    LoggerManager::initialise(makeDefaultRepository());
     {
       auto example_technology_adapter =
           make_shared<Example_TechnologyAdapter>("Example");
@@ -56,7 +55,8 @@ int main() {
             "Exception: "
          << ex.what() << endl;
     cerr << "Mock test failed." << endl;
-    exit(EXIT_FAILURE);
+    status = EXIT_FAILURE;
   }
-  exit(EXIT_SUCCESS);
+  LoggerManager::terminate();
+  exit(status);
 }

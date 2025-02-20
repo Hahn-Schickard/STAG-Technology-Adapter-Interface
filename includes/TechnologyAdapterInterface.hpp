@@ -31,7 +31,7 @@ struct TechnologyAdapterInterface {
       Information_Model::NonemptyDeviceBuilderInterfacePtr;
 
   TechnologyAdapterInterface(const std::string& adapter_name)
-      : name(adapter_name), logger(HaSLI::LoggerManager::registerLogger(name)) {
+      : name(adapter_name), logger(HaSLL::LoggerManager::registerLogger(name)) {
     logger->trace(
         "TechnologyAdapterInterface::TechnologyAdapterInterface({})", name);
   }
@@ -142,7 +142,7 @@ struct TechnologyAdapterInterface {
   virtual void stop() { logger->info("{} Technology Adapter stopped", name); }
 
   const std::string name; // NOLINT(readability-identifier-naming)
-  const HaSLI::LoggerPtr logger; // NOLINT(readability-identifier-naming)
+  const HaSLL::LoggerPtr logger; // NOLINT(readability-identifier-naming)
 
 private:
   DeviceBuilderFactory factory_;
