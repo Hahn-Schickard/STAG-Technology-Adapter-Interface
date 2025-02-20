@@ -25,7 +25,7 @@ protected:
   }
 
   static auto makeRegistry() {
-    return NonemptyPointer::make_shared<ModelRepositoryMock>();
+    return Nonempty::make_shared<ModelRepositoryMock>();
   }
 
   TAI_MockPtr adapter_;

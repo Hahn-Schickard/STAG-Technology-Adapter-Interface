@@ -46,7 +46,7 @@ private:
 
 using ModelRepositoryMockPtr = std::shared_ptr<ModelRepositoryMock>;
 using NonemptyModelRepositoryMockPtr =
-    NonemptyPointer::NonemptyPtr<ModelRepositoryMockPtr>;
+    Nonempty::Pointer<ModelRepositoryMockPtr>;
 } // namespace testing
 } // namespace Technology_Adapter
 

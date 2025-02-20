@@ -47,7 +47,6 @@ private:
 };
 
 using DeviceRegistryPtr = std::shared_ptr<DeviceRegistry>;
-using NonemptyDeviceRegistryPtr =
-    NonemptyPointer::NonemptyPtr<DeviceRegistryPtr>;
+using NonemptyDeviceRegistryPtr = Nonempty::Pointer<DeviceRegistryPtr>;
 } // namespace Technology_Adapter
 #endif //__TECHNOLOGY_ADAPTER_DEVICER_REGISTRY_HPP

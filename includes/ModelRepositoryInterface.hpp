@@ -52,7 +52,7 @@ struct ModelRepositoryInterface {
 
 using ModelRepositoryInterfacePtr = std::shared_ptr<ModelRepositoryInterface>;
 using NonemptyModelRepositoryInterfacePtr =
-    NonemptyPointer::NonemptyPtr<ModelRepositoryInterfacePtr>;
+    Nonempty::Pointer<ModelRepositoryInterfacePtr>;
 } // namespace Technology_Adapter
 
 #endif //__TECHNOLOGY_ADAPTER_MODEL_REGISTRY_INTERFACE_HPP
