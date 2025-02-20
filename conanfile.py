@@ -50,9 +50,9 @@ class PackageConan(ConanFile):
 
     def requirements(self):
         # @+ START USER REQUIREMENTS
-        self.requires("hasll/[~0.3]@hahn-schickard/stable", headers=True,
+        self.requires("hasll/[~0.4]@hahn-schickard/stable", headers=True,
                       libs=True, transitive_headers=True, transitive_libs=True)
-        self.requires("information_model/[~0.3]@hahn-schickard/stable",
+        self.requires("information_model/[~0.4]@hahn-schickard/stable",
                       headers=True, libs=True, transitive_headers=True, transitive_libs=True)
         # @- END USER REQUIREMENTS
 
