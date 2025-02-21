@@ -15,12 +15,12 @@ struct ModelRepositoryMock : public ModelRepositoryInterface {
   using DeregistrationHandler = std::function<bool(const std::string&)>;
 
   ModelRepositoryMock() = default;
-  explicit ModelRepositoryMock(RegistrationHandler registrator)
+  explicit ModelRepositoryMock(const RegistrationHandler& registrator)
       : ModelRepositoryMock(registrator, DeregistrationHandler()) {}
-  explicit ModelRepositoryMock(DeregistrationHandler deregistrator)
+  explicit ModelRepositoryMock(const DeregistrationHandler& deregistrator)
       : ModelRepositoryMock(RegistrationHandler(), deregistrator) {}
-  ModelRepositoryMock(
-      RegistrationHandler registrator, DeregistrationHandler deregistrator)
+  ModelRepositoryMock(const RegistrationHandler& registrator,
+      const DeregistrationHandler& deregistrator)
       : registrator_(registrator), deregistrator_(deregistrator) {
     if (registrator_) {
       ON_CALL(*this, add)
@@ -30,7 +30,7 @@ struct ModelRepositoryMock : public ModelRepositoryInterface {
     }
     if (deregistrator_) {
       ON_CALL(*this, remove)
-          .WillByDefault([this](const std::string device_id) -> bool {
+          .WillByDefault([this](const std::string& device_id) -> bool {
             return deregistrator_(device_id);
           });
     }

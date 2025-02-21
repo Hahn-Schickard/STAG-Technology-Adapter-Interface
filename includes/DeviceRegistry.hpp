@@ -35,7 +35,7 @@ struct DeviceRegistry {
   }
 
   void deregistrateAll() {
-    for (auto device_id : registered_devices_) {
+    for (const auto& device_id : registered_devices_) {
       repository_->remove(device_id);
     }
     registered_devices_.clear();
