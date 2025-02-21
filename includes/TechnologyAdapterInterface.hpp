@@ -32,7 +32,7 @@ struct TechnologyAdapterInterface {
 
   TechnologyAdapterInterface(const TechnologyAdapterInterface&) = delete;
 
-  TechnologyAdapterInterface(const std::string& name)
+  explicit TechnologyAdapterInterface(const std::string& name)
       : name_(name), logger(HaSLL::LoggerManager::registerLogger(name_)) {
     logger->trace(
         "TechnologyAdapterInterface::TechnologyAdapterInterface({})", name_);
