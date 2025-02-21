@@ -44,13 +44,27 @@ struct TechnologyAdapterInterface {
         registry_->deregistrateAll();
       }
     } catch (const std::exception& ex) {
-      logger->critical("{} Technology Adapter caught an exception during "
-                       "adapter destruction: {}",
-          name_, ex.what());
+      try {
+        logger->critical("{} Technology Adapter caught an exception during "
+                         "adapter destruction: {}",
+            name_, ex.what());
+      } catch (...) {
+        // logger no longer exists
+        // suppress for now
+        // @TODO: look for ways to indicate a critical error occurred during
+        // destruction
+      }
     } catch (...) {
-      logger->critical("{} Technology Adapter caught an unkown exception "
-                       "during adapter destruction",
-          name_);
+      try {
+        logger->critical("{} Technology Adapter caught an unkown exception "
+                         "during adapter destruction",
+            name_);
+      } catch (...) {
+        // logger no longer exists
+        // suppress for now
+        // @TODO: look for ways to indicate a critical error occurred during
+        // destruction
+      }
     }
   }
 
