@@ -24,13 +24,13 @@ struct ModelRepositoryMock : public ModelRepositoryInterface {
       : registrator_(registrator), deregistrator_(deregistrator) {
     if (registrator_) {
       ON_CALL(*this, add)
-          .WillByDefault([this](const NonemptyDevicePtr& device) -> bool {
+          .WillByDefault([this](const NonemptyDevicePtr& device) {
             return registrator_(device);
           });
     }
     if (deregistrator_) {
       ON_CALL(*this, remove)
-          .WillByDefault([this](const std::string& device_id) -> bool {
+          .WillByDefault([this](const std::string& device_id) {
             return deregistrator_(device_id);
           });
     }
