@@ -5,8 +5,7 @@
 
 #include <gmock/gmock.h>
 
-namespace Technology_Adapter {
-namespace testing {
+namespace Technology_Adapter::testing {
 struct TechnologyAdapterMock : public TechnologyAdapterInterface {
   TechnologyAdapterMock(const std::string& name)
       : TechnologyAdapterInterface(name) {
@@ -22,6 +21,5 @@ struct TechnologyAdapterMock : public TechnologyAdapterInterface {
 
 using TAI_Mock = TechnologyAdapterMock;
 using TAI_MockPtr = std::shared_ptr<TAI_Mock>;
-} // namespace testing
-} // namespace Technology_Adapter
+} // namespace Technology_Adapter::testing
 #endif //__TECHNOLOGY_MANAGER_INTERFACE_MOCK_HPP

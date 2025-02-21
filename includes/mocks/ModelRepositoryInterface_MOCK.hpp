@@ -6,9 +6,7 @@
 #include <functional>
 #include <gmock/gmock.h>
 
-namespace Technology_Adapter {
-namespace testing {
-
+namespace Technology_Adapter::testing {
 struct ModelRepositoryMock : public ModelRepositoryInterface {
   using NonemptyDevicePtr = Information_Model::NonemptyDevicePtr;
   using RegistrationHandler = std::function<bool(NonemptyDevicePtr)>;
@@ -47,7 +45,6 @@ private:
 using ModelRepositoryMockPtr = std::shared_ptr<ModelRepositoryMock>;
 using NonemptyModelRepositoryMockPtr =
     Nonempty::Pointer<ModelRepositoryMockPtr>;
-} // namespace testing
-} // namespace Technology_Adapter
+} // namespace Technology_Adapter::testing
 
 #endif //__TECHNOLOGY_ADAPTER_MODEL_REGISTRY_MOCK_HPP
