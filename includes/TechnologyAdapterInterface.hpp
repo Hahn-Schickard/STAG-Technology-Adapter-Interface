@@ -153,12 +153,13 @@ struct TechnologyAdapterInterface {
    */
   virtual void stop() { logger->info("{} Technology Adapter stopped", name_); }
 
-  HaSLL::LoggerPtr logger; // NOLINT(readability-identifier-naming)
-
 private:
   std::string name_;
   DeviceBuilderFactory factory_;
   DeviceRegistryPtr registry_;
+
+protected:
+  HaSLL::LoggerPtr logger; // NOLINT(readability-identifier-naming)
 };
 
 using TAI = TechnologyAdapterInterface;
