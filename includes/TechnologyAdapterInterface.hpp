@@ -30,10 +30,10 @@ struct TechnologyAdapterInterface {
   using NonemptyDeviceBuilderInterfacePtr =
       Information_Model::NonemptyDeviceBuilderInterfacePtr;
 
-  TechnologyAdapterInterface(const std::string& adapter_name)
-      : name(adapter_name), logger(HaSLL::LoggerManager::registerLogger(name)) {
+  TechnologyAdapterInterface(const std::string& name)
+      : name_(name), logger(HaSLL::LoggerManager::registerLogger(name_)) {
     logger->trace(
-        "TechnologyAdapterInterface::TechnologyAdapterInterface({})", name);
+        "TechnologyAdapterInterface::TechnologyAdapterInterface({})", name_);
   }
 
   virtual ~TechnologyAdapterInterface() {
@@ -44,17 +44,17 @@ struct TechnologyAdapterInterface {
     } catch (const std::exception& ex) {
       logger->critical("{} Technology Adapter caught an exception during "
                        "adapter destruction: {}",
-          name, ex.what());
+          name_, ex.what());
     } catch (...) {
       logger->critical("{} Technology Adapter caught an unkown exception "
                        "during adapter destruction",
-          name);
+          name_);
     }
   }
 
   void setInterfaces(const DeviceBuilderFactory& factory,
       const NonemptyModelRepositoryInterfacePtr& repository) {
-    logger->trace("Technology Adapter {} setInterfaces() method called", name);
+    logger->trace("Technology Adapter {} setInterfaces() method called", name_);
     if (factory) {
       factory_ = factory;
     } else {
@@ -80,7 +80,7 @@ struct TechnologyAdapterInterface {
       throw std::invalid_argument(
           "Could not get Device Builder, because Device "
           "Builder Factory is not set for " +
-          name);
+          name_);
     }
   }
 
@@ -96,6 +96,13 @@ struct TechnologyAdapterInterface {
   NonemptyDeviceRegistryPtr getDeviceRegistry() const {
     return NonemptyDeviceRegistryPtr(registry_);
   }
+
+  /**
+   * @brief Returns the assigned adapter name
+   *
+   * @return std::string
+   */
+  std::string name() const { return name_; }
 
   /**
    * @brief Used to inform the implementation that DeviceBuilderFactory and
@@ -123,13 +130,13 @@ struct TechnologyAdapterInterface {
    */
   virtual void start() {
     if (!factory_) {
-      throw std::logic_error("Device Builder Factory is not set for " + name);
+      throw std::logic_error("Device Builder Factory is not set for " + name_);
     }
     if (!registry_) {
       throw std::logic_error(
-          "Model Repository interface is not set for " + name);
+          "Model Repository interface is not set for " + name_);
     }
-    logger->info("{} Technology Adapter started", name);
+    logger->info("{} Technology Adapter started", name_);
   }
 
   /**
@@ -139,12 +146,12 @@ struct TechnologyAdapterInterface {
    * If overriden, implementations SHOULD call the base method.
    * Implementations SHOULD join the thread in the override of this method.
    */
-  virtual void stop() { logger->info("{} Technology Adapter stopped", name); }
+  virtual void stop() { logger->info("{} Technology Adapter stopped", name_); }
 
-  const std::string name; // NOLINT(readability-identifier-naming)
-  const HaSLL::LoggerPtr logger; // NOLINT(readability-identifier-naming)
+  HaSLL::LoggerPtr logger; // NOLINT(readability-identifier-naming)
 
 private:
+  std::string name_;
   DeviceBuilderFactory factory_;
   DeviceRegistryPtr registry_;
 };
