@@ -73,7 +73,7 @@ struct TechnologyAdapterInterface {
    * @return NonemptyDeviceBuilderInterfacePtr
    * @throws std::invalid_argument - in case setInterfaces() was not called
    */
-  NonemptyDeviceBuilderInterfacePtr getDeviceBuilder() {
+  NonemptyDeviceBuilderInterfacePtr getDeviceBuilder() const {
     if (factory_) {
       return NonemptyDeviceBuilderInterfacePtr(factory_());
     } else {
@@ -93,7 +93,7 @@ struct TechnologyAdapterInterface {
    * @return NonemptyDeviceRegistryPtr
    * @throws std::invalid_argument - in case setInterfaces() was not called
    */
-  NonemptyDeviceRegistryPtr getDeviceRegistry() {
+  NonemptyDeviceRegistryPtr getDeviceRegistry() const {
     return NonemptyDeviceRegistryPtr(registry_);
   }
 
