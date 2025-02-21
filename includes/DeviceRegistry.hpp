@@ -15,7 +15,7 @@ namespace Technology_Adapter {
  *
  */
 struct DeviceRegistry {
-  DeviceRegistry(const NonemptyModelRepositoryInterfacePtr& repository)
+  explicit DeviceRegistry(const NonemptyModelRepositoryInterfacePtr& repository)
       : repository_(repository) {}
 
   bool registrate(const Information_Model::NonemptyDevicePtr& device) {

@@ -15,9 +15,9 @@ struct ModelRepositoryMock : public ModelRepositoryInterface {
   using DeregistrationHandler = std::function<bool(const std::string&)>;
 
   ModelRepositoryMock() = default;
-  ModelRepositoryMock(RegistrationHandler registrator)
+  explicit ModelRepositoryMock(RegistrationHandler registrator)
       : ModelRepositoryMock(registrator, DeregistrationHandler()) {}
-  ModelRepositoryMock(DeregistrationHandler deregistrator)
+  explicit ModelRepositoryMock(DeregistrationHandler deregistrator)
       : ModelRepositoryMock(RegistrationHandler(), deregistrator) {}
   ModelRepositoryMock(
       RegistrationHandler registrator, DeregistrationHandler deregistrator)

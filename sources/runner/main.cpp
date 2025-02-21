@@ -16,7 +16,7 @@ using namespace Technology_Adapter::testing;
 
 // NOLINTNEXTLINE(readability-identifier-naming)
 struct Example_TechnologyAdapter : public TechnologyAdapterInterface {
-  Example_TechnologyAdapter(const string& name)
+  explicit Example_TechnologyAdapter(const string& name)
       : TechnologyAdapterInterface(name) {
     // simulate that interfaces where set
     setInterfaces([]() { return std::make_unique<DeviceBuilderMock>(); },
