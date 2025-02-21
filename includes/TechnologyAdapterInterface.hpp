@@ -30,6 +30,8 @@ struct TechnologyAdapterInterface {
   using NonemptyDeviceBuilderInterfacePtr =
       Information_Model::NonemptyDeviceBuilderInterfacePtr;
 
+  TechnologyAdapterInterface(const TechnologyAdapterInterface&) = delete;
+
   TechnologyAdapterInterface(const std::string& name)
       : name_(name), logger(HaSLL::LoggerManager::registerLogger(name_)) {
     logger->trace(
@@ -51,6 +53,9 @@ struct TechnologyAdapterInterface {
           name_);
     }
   }
+
+  TechnologyAdapterInterface& operator=(
+      const TechnologyAdapterInterface&) = delete;
 
   void setInterfaces(const DeviceBuilderFactory& factory,
       const NonemptyModelRepositoryInterfacePtr& repository) {
