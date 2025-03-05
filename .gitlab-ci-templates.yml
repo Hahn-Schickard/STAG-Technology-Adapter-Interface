@@ -1,10 +1,10 @@
 stages:
   - build
-  - setup
   - test
   - analyze
   - check
   - document
+  - setup
   - package
   - deploy
 
@@ -37,7 +37,7 @@ variables:
     expire_in: 1 day
 
 test-info:
-  stage: setup
+  stage: build
   tags:
     - conan
   script:
@@ -197,7 +197,7 @@ test-info:
     expire_in: 1 day
 
 package-info:
-  stage: package
+  stage: setup
   tags:
     - conan
   script:
@@ -208,6 +208,8 @@ package-info:
     expire_in: never
     reports:
       dotenv: job.env
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^Release_v/'
 
 .package:
   stage: package
