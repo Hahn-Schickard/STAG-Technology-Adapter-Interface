@@ -1,5 +1,6 @@
 stages:
   - build
+  - setup
   - test
   - analyze
   - check
@@ -36,7 +37,7 @@ variables:
     expire_in: 1 day
 
 test-info:
-  stage: test
+  stage: setup
   tags:
     - conan
   script:
