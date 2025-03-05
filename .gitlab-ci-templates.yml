@@ -39,13 +39,6 @@ variables:
   stage: test
   tags:
     - conan
-  before_script: |
-    if  [[ " ${CI_RUNNER_TAGS[@]} " =~ "windows-docker" ]]
-    then
-      echo "Running on Windows"
-    else
-      echo "Running on Linux"
-    fi
   script:
     - cd build
     - ctest --verbose
@@ -192,13 +185,8 @@ variables:
   tags:
     - conan
   before_script:
-    - if [ "$CI_SYSTEM_NAME" == "linux" ]; then
-        VERSION=$(python3 ./utility/.getVersionFromTag.py);
-        PROJECT_NAME=$(python3 ./utility/.getProjectName.py);
-      elif [ "$CI_SYSTEM_NAME" == "windows" ]; then
-        $PROJECT_NAME=python3 ./utility/.getProjectName.py;
-        $VERSION=python3 ./utility/.getVersionFromTag.py;
-      fi
+    - VERSION=$(python3 ./utility/.getVersionFromTag.py)
+    - PROJECT_NAME=$(python3 ./utility/.getProjectName.py)
   script:
     - conan remote add upload_repo ${CONAN_REMOTE}
     - mkdir -p ${CONAN_HOME}/profiles
