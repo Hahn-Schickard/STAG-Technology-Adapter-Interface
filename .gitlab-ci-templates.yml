@@ -181,9 +181,10 @@ variables:
 
 .package:
   stage: package
+  dependencies: []
   tags:
     - conan
-   before_script:
+  before_script:
     - PROJECT_NAME=$(python3 ./utility/.getProjectName.py)
     - VERSION=$(python3 ./utility/.getVersionFromTag.py)
   script:
