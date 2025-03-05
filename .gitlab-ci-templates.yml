@@ -40,10 +40,11 @@ variables:
   tags:
     - conan
   before_script: |
-    if  [[ ! " ${CI_RUNNER_TAGS[@]} " =~ "windows-docker" ]]; then
-      echo "Running on Windows";
-    else; 
-      echo "Running on Linux";
+    if  [[ " ${CI_RUNNER_TAGS[@]} " =~ "windows-docker" ]]
+    then
+      echo "Running on Windows"
+    else
+      echo "Running on Linux"
     fi
   script:
     - cd build
