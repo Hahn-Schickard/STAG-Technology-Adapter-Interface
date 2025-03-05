@@ -35,10 +35,26 @@ variables:
       - conan.lock
     expire_in: 1 day
 
-.test:
+test-info:
   stage: test
   tags:
     - conan
+  script:
+    - echo VERSION=$(python3 ./utility/.getVersionFromTag.py) >> job.env
+    - echo PROJECT_NAME=$(python3 ./utility/.getProjectName.py) >> job.env
+    artifacts:
+    name: 'PACKAGE_INFO_${CI_COMMIT_TAG}'
+    expire_in: never
+    reports:
+      dotenv: job.env
+
+.test:
+  stage: test
+  dependencies: [test-info]
+  tags:
+    - conan
+  before_script:
+    - echo "${PROJECT_NAME}/${VERSION}"
   script:
     - cd build
     - ctest --verbose
