@@ -39,12 +39,12 @@ variables:
   stage: test
   tags:
     - conan
-  before_script:
-    - if [ "$CI_SYSTEM_NAME" == "linux" ]; then
-        echo "Running on Linux";
-      elif [ "$CI_SYSTEM_NAME" == "windows" ]; then
-        echo "Running on Windows";
-      fi
+  before_script: |
+    if  [[ ! " ${CI_RUNNER_TAGS[@]} " =~ "windows-docker" ]]; then
+      echo "Running on Windows";
+    else; 
+      echo "Running on Linux";
+    fi
   script:
     - cd build
     - ctest --verbose
