@@ -54,7 +54,7 @@ TEST_F(TechnologyAdapterInterfaceTest, canRegisterDevice) {
   auto model_builder = adapter_->getDeviceBuilder();
   model_builder->buildDeviceBase("12345", "Mock Device", "Just a mock");
   model_builder->addReadableMetric("Mock read",
-      "Just a mocked read functionality", DataType::BOOLEAN, nullptr);
+      "Just a mocked read functionality", DataType::Boolean, nullptr);
   DevicePtr device = model_builder->getResult();
 
   auto model_registry = adapter_->getDeviceRegistry();
