@@ -1,5 +1,5 @@
 # Changelog
-## [0.4.0] - 2025.03.03
+## [0.4.0] - 2025.03.06
 ### Added
   - **explicit** specifier to `DeviceRegistry(const NonemptyModelRepositoryInterfacePtr&)`, `TechnologyAdapterInterface(const std::string&)` ctors
   - nested try-catch block for `~TechnologyAdapterInterface` dtor
@@ -8,6 +8,7 @@
 ### Changed
  - `HaSLL` dependency to v0.4
  - `Information_Model` dependency to v0.4
+ - `gtest` dependency to v1.16
  - `TechnologyAdapterInterface` classes `getDeviceBuilder()`, `getDeviceRegistry()` methods to be **const**
  - `TechnologyAdapterInterface::name` field to be **private**
  - `TechnologyAdapterInterface::logger` field to be **protected**
