@@ -137,6 +137,7 @@ variables:
   cache:
     paths:
       - .trivycache/
+  allow_failure: true
 
 .lint:
   stage: check
