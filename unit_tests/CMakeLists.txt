@@ -18,8 +18,8 @@ target_sources(${THIS} PRIVATE
 
 #@+ ==================== User TEST_DEPENDCIES configuration =======================
 list(APPEND TEST_DEPENDCIES
-                              HaSLL::HaSLL
-                              Technology_Interface
+            HaSLL::HaSLL
+            ${PROJECT_NAME}
 )
 #@- ========================= END OF USER CONFIGURATION ===========================
 

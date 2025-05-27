@@ -17,10 +17,8 @@ class PackageConan(ConanFile):
     description = "STAG Interface Definitions for Technology Adapter Imlpamentations"
     topics = ('stag', 'technology-adapter-interface')
     settings = "os", "compiler", "build_type", "arch"
-    options = {"shared": [True, False],
-               "fPIC": [True, False]}
-    default_options = {"shared": True,
-                       "fPIC": True}
+    options = {}
+    default_options = {}
     default_user = "Hahn-Schickard"
     # @- END USER META CONFIG
     exports_sources = [
@@ -34,6 +32,7 @@ class PackageConan(ConanFile):
     ]
     generators = "CMakeDeps"
     short_paths = True
+    package_type = "header-library"
 
     @property
     def cwd(self):
@@ -50,10 +49,18 @@ class PackageConan(ConanFile):
 
     def requirements(self):
         # @+ START USER REQUIREMENTS
-        self.requires("hasll/[~0.4]@hahn-schickard/stable", headers=True,
-                      libs=True, transitive_headers=True, transitive_libs=True)
+        self.requires("hasll/[~0.4]@hahn-schickard/stable",
+                      headers=True,
+                      libs=True,
+                      transitive_headers=True,
+                      transitive_libs=True
+        )
         self.requires("information_model/[~0.4]@hahn-schickard/stable",
-                      headers=True, libs=True, transitive_headers=True, transitive_libs=True)
+                      headers=True,
+                      libs=True,
+                      transitive_headers=True,
+                      transitive_libs=True
+        )
         # @- END USER REQUIREMENTS
 
     def build_requirements(self):
@@ -66,10 +73,6 @@ class PackageConan(ConanFile):
 
     def layout(self):
         cmake_layout(self)
-
-    def config_options(self):
-        if self.settings.os == 'Windows':
-            del self.options.fPIC
 
     def generate(self):
         tc = CMakeToolchain(self)
@@ -101,3 +104,6 @@ class PackageConan(ConanFile):
         self.cpp_info.set_property("cmake_file_name", project_name)
         cmake_target_name = project_name + "::" + project_name
         self.cpp_info.set_property("cmake_target_name", cmake_target_name)
+
+    def package_id(self):
+        self.info.clear()
