@@ -1,17 +1,9 @@
-cmake_minimum_required(VERSION 3.6) 
+set(TARGET ${PROJECT_NAME})
 
-set(MODULE ${PROJECT_NAME})
-
-list(APPEND THIS_INCLUDES_DIRS
-            ${INCLUDES_DIR}
-)
-
-list(APPEND THIS_MOCK_INCLUDES_DIRS
-            ${INCLUDES_DIR}/mocks
-)
-
-INCLUDE_DIRS_AND_FILES("${THIS_INCLUDES_DIRS}" THIS_INCLUDES)
-INCLUDE_DIRS_AND_FILES("${THIS_MOCK_INCLUDES_DIRS}" THIS_MOCK_INCLUDES)
+#@+ =========================== User TARGET configuration ===============================
+set(THIS_INCLUDES_DIR ${INCLUDES_DIR})
+file(GLOB THIS_INCLUDES ${THIS_INCLUDES_DIR}/*.hpp)
+file(GLOB SOURCEFILES "${CMAKE_CURRENT_LIST_DIR}/*.cpp")
 
 add_library(${MODULE} INTERFACE)
 
