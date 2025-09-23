@@ -14,13 +14,13 @@
 namespace Technology_Adapter {
 
 struct DeviceBuilderFactoryNotSet : std::logic_error {
-  DeviceBuilderFactoryNotSet(const std::string& tai_name)
+  explicit DeviceBuilderFactoryNotSet(const std::string& tai_name)
       : logic_error("Device Builder Factory is not set for " + tai_name +
             " technology adapter") {}
 };
 
 struct ModelRepositoryNotSet : std::logic_error {
-  ModelRepositoryNotSet(const std::string& tai_name)
+  explicit ModelRepositoryNotSet(const std::string& tai_name)
       : logic_error("Model Repository interface is not set for " + tai_name +
             " technology adapter") {}
 };
