@@ -1,5 +1,7 @@
 #include "ResponseRepository.hpp"
 
+#include <libcuckoo/cuckoohash_map.hh>
+
 #include <future>
 #include <unordered_map>
 #include <variant>
@@ -39,7 +41,7 @@ struct PromisedResponsesImpl : public PromisedResponses {
     auto id = ids_.assignID();
     promise<DataVariant> result_promise{};
     ResultFuture result_future(id, result_promise.get_future());
-    promises_.emplace(*id, move(result_promise));
+    promises_.insert(*id, move(result_promise));
     return result_future;
   }
 
@@ -54,22 +56,23 @@ struct PromisedResponsesImpl : public PromisedResponses {
   }
 
   void fullfill(uintmax_t id, const Response& response) override {
-    auto it = promises_.find(id);
-    if (it != promises_.end()) {
+    auto eraser = [&response](promise<DataVariant>& result_promise) {
       if (holds_alternative<DataVariant>(response)) {
-        it->second.set_value(get<DataVariant>(response));
+        result_promise.set_value(get<DataVariant>(response));
       } else {
-        it->second.set_exception(get<exception_ptr>(response));
+        result_promise.set_exception(get<exception_ptr>(response));
       }
-      promises_.erase(it);
-    } else {
+      return true;
+    };
+
+    if (!promises_.erase_fn(id, eraser)) {
       throw PromiseNotFound(id);
     }
   }
 
 private:
   IdRepository ids_;
-  unordered_map<uintmax_t, promise<DataVariant>> promises_;
+  libcuckoo::cuckoohash_map<uintmax_t, promise<DataVariant>> promises_;
 };
 
 PromisedResponsesPtr makeResponseRepository() {

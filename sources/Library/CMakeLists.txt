@@ -17,6 +17,8 @@ target_link_libraries(${TARGET}
     PUBLIC
         Information_Model::Information_Model
         HaSLL::HaSLL
+    PRIVATE
+        libcuckoo::libcuckoo
 )
 
 target_include_directories(${TARGET}

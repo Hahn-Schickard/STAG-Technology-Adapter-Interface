@@ -58,6 +58,7 @@ find_package(GTest REQUIRED)
 find_package(HaSLL)
 find_package(Information_Model)
 find_package(Information_Model_Mocks)
+find_package(libcuckoo)
 find_package(Threads)
 #@- =========================== END OF USER CONFIGURATION ===============================
 

@@ -66,6 +66,7 @@ class PackageConan(ConanFile):
                       transitive_headers=True,
                       transitive_libs=True
                       )
+        self.requires("libcuckoo/0.3.1", visible=False)
         # @- END USER REQUIREMENTS
 
     def build_requirements(self):
