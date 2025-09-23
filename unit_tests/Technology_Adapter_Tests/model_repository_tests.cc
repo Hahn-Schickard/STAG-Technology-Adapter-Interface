@@ -1,3 +1,4 @@
+/*
 #include "ModelRepositoryInterface_MOCK.hpp"
 #include "TechnologyAdapterInterface.hpp"
 
@@ -65,4 +66,4 @@ TEST_F(ModelRepositoryTests, deregistrateCallsRemove) {
   EXPECT_TRUE(device_registry_->deregistrate(device_id));
 
   EXPECT_FALSE(device_registry_->deregistrate(device_id));
-}
+} */

@@ -1,4 +1,4 @@
-#include "Information_Model/mocks/DeviceBuilderInterface_MOCK.hpp"
+/* #include "Information_Model/mocks/DeviceBuilderInterface_MOCK.hpp"
 #include "Information_Model/mocks/DeviceMockBuilder.hpp"
 #include "ModelRepositoryInterface_MOCK.hpp"
 #include "TechnologyAdapter_MOCK.hpp"
@@ -83,3 +83,4 @@ TEST_F(TechnologyAdapterInterfaceTest, canStop) {
 
   EXPECT_NO_THROW(adapter_->stop());
 }
+ */

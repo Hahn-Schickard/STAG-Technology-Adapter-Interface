@@ -8,14 +8,14 @@
 
 namespace Technology_Adapter {
 /**
- * @brief ModelRepositoryInterface provides access to Information Model
+ * @brief ModelRepository provides access to Information Model
  * Repository
  *
  * Implemented in Information Model Manager and used by Technology Adapter
  * implementations to add/remove Device abstraction instances
  */
-struct ModelRepositoryInterface {
-  virtual ~ModelRepositoryInterface() = default;
+struct ModelRepository {
+  virtual ~ModelRepository() = default;
 
   /**
    * @brief Adds a given Device to Information Model Repository
@@ -29,10 +29,7 @@ struct ModelRepositoryInterface {
    * @return true - registration succeeded
    * @return false - registration failed
    */
-  virtual bool add(const Information_Model::NonemptyDevicePtr& /* device */) {
-    throw std::runtime_error("Called base implementation of "
-                             "ModelRepositoryInterface::add");
-  }
+  virtual bool add(const Information_Model::DevicePtr& device) = 0;
 
   /**
    * @brief Removes a Device, identified by the given device ID, from the
@@ -44,15 +41,10 @@ struct ModelRepositoryInterface {
    * @return true - deletion succeeded
    * @return false - deletion failed
    */
-  virtual bool remove(const std::string& /* device_id */) {
-    throw std::runtime_error("Called base implementation of "
-                             "ModelRepositoryInterface::remove");
-  }
+  virtual bool remove(const std::string& device_id) = 0;
 };
 
-using ModelRepositoryInterfacePtr = std::shared_ptr<ModelRepositoryInterface>;
-using NonemptyModelRepositoryInterfacePtr =
-    Nonempty::Pointer<ModelRepositoryInterfacePtr>;
+using ModelRepositoryPtr = std::shared_ptr<ModelRepository>;
 } // namespace Technology_Adapter
 
 #endif //__TECHNOLOGY_ADAPTER_MODEL_REGISTRY_INTERFACE_HPP

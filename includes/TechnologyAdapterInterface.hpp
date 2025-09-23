@@ -2,7 +2,7 @@
 #define __TECHNOLOGY_ADAPTER_INTERFACE_HPP
 
 #include "HaSLL/LoggerManager.hpp"
-#include "Information_Model/DeviceBuilderInterface.hpp"
+#include "Information_Model/DeviceBuilder.hpp"
 
 #include "DeviceRegistry.hpp"
 
@@ -12,6 +12,19 @@
 #include <string>
 
 namespace Technology_Adapter {
+
+struct DeviceBuilderFactoryNotSet : std::logic_error {
+  DeviceBuilderFactoryNotSet(const std::string& tai_name)
+      : logic_error("Device Builder Factory is not set for " + tai_name +
+            " technology adapter") {}
+};
+
+struct ModelRepositoryNotSet : std::logic_error {
+  ModelRepositoryNotSet(const std::string& tai_name)
+      : logic_error("Model Repository interface is not set for " + tai_name +
+            " technology adapter") {}
+};
+
 /**
  * @brief TechnologyAdapter is a sensor/actor communication abstraction
  *
@@ -24,64 +37,20 @@ namespace Technology_Adapter {
  * AdapterLifetime
  */
 struct TechnologyAdapterInterface {
-  using UniqueDeviceBuilderPtr =
-      std::unique_ptr<Information_Model::DeviceBuilderInterface>;
-  using DeviceBuilderFactory = std::function<UniqueDeviceBuilderPtr(void)>;
-  using NonemptyDeviceBuilderInterfacePtr =
-      Information_Model::NonemptyDeviceBuilderInterfacePtr;
+  using DeviceBuilderFactory =
+      std::function<Information_Model::DeviceBuilderPtr(void)>;
 
   TechnologyAdapterInterface(const TechnologyAdapterInterface&) = delete;
 
-  explicit TechnologyAdapterInterface(const std::string& name)
-      : name_(name), logger(HaSLL::LoggerManager::registerLogger(name_)) {
-    logger->trace(
-        "TechnologyAdapterInterface::TechnologyAdapterInterface({})", name_);
-  }
+  explicit TechnologyAdapterInterface(const std::string& name);
 
-  virtual ~TechnologyAdapterInterface() {
-    try {
-      if (registry_) {
-        registry_->deregistrateAll();
-      }
-    } catch (const std::exception& ex) {
-      try {
-        logger->critical("{} Technology Adapter caught an exception during "
-                         "adapter destruction: {}",
-            name_, ex.what());
-      } catch (...) {
-        // logger no longer exists
-        // suppress for now
-        // @TODO: look for ways to indicate a critical error occurred during
-        // destruction
-      }
-    } catch (...) {
-      try {
-        logger->critical("{} Technology Adapter caught an unkown exception "
-                         "during adapter destruction",
-            name_);
-      } catch (...) {
-        // logger no longer exists
-        // suppress for now
-        // @TODO: look for ways to indicate a critical error occurred during
-        // destruction
-      }
-    }
-  }
+  virtual ~TechnologyAdapterInterface();
 
   TechnologyAdapterInterface& operator=(
       const TechnologyAdapterInterface&) = delete;
 
   void setInterfaces(const DeviceBuilderFactory& factory,
-      const NonemptyModelRepositoryInterfacePtr& repository) {
-    logger->trace("Technology Adapter {} setInterfaces() method called", name_);
-    if (factory) {
-      factory_ = factory;
-    } else {
-      throw std::invalid_argument("Device Builder Factory can not be empty");
-    }
-    registry_ = std::make_shared<DeviceRegistry>(repository);
-    interfaceSet();
-  }
+      const ModelRepositoryPtr& repository);
 
   /**
    * @brief Returns a new device builder instance, to construct new Device
@@ -89,19 +58,11 @@ struct TechnologyAdapterInterface {
    *
    * @pre `setInterfaces()` has been called
    *
+   * @throws DeviceBuilderFactoryNotSet - in case setInterfaces() was not called
+   *
    * @return NonemptyDeviceBuilderInterfacePtr
-   * @throws std::invalid_argument - in case setInterfaces() was not called
    */
-  NonemptyDeviceBuilderInterfacePtr getDeviceBuilder() const {
-    if (factory_) {
-      return NonemptyDeviceBuilderInterfacePtr(factory_());
-    } else {
-      throw std::invalid_argument(
-          "Could not get Device Builder, because Device "
-          "Builder Factory is not set for " +
-          name_);
-    }
-  }
+  Information_Model::DeviceBuilderPtr getDeviceBuilder() const;
 
   /**
    * @brief Returns model registry interface which is used to
@@ -109,19 +70,18 @@ struct TechnologyAdapterInterface {
    *
    * @pre `setInterfaces()` has been called
    *
+   * @throws ModelRepositoryNotSet - in case setInterfaces() was not called
+   *
    * @return NonemptyDeviceRegistryPtr
-   * @throws std::invalid_argument - in case setInterfaces() was not called
    */
-  NonemptyDeviceRegistryPtr getDeviceRegistry() const {
-    return NonemptyDeviceRegistryPtr(registry_);
-  }
+  DeviceRegistryPtr getDeviceRegistry() const;
 
   /**
    * @brief Returns the assigned adapter name
    *
    * @return std::string
    */
-  std::string name() const { return name_; }
+  std::string name() const;
 
   /**
    * @brief Used to inform the implementation that DeviceBuilderFactory and
@@ -141,22 +101,13 @@ struct TechnologyAdapterInterface {
    *
    * If overriden, implementations MUST call the base method first.
    * Implementations should start a thread in the override of this method.
-   * Implementations MAY throw std::runtime_error exception in case of a failed
-   * start.
+   * Implementations MAY throw std::runtime_error exception in case of a
+   * failed start.
    *
    * @throws std::logic_error - if either DeviceBuilderFactory or
    * DeviceRegistryPtr was not set
    */
-  virtual void start() {
-    if (!factory_) {
-      throw std::logic_error("Device Builder Factory is not set for " + name_);
-    }
-    if (!registry_) {
-      throw std::logic_error(
-          "Model Repository interface is not set for " + name_);
-    }
-    logger->info("{} Technology Adapter started", name_);
-  }
+  virtual void start();
 
   /**
    * @brief Blocking stop method. Blocks until the thread is finished working.
@@ -165,7 +116,7 @@ struct TechnologyAdapterInterface {
    * If overriden, implementations SHOULD call the base method.
    * Implementations SHOULD join the thread in the override of this method.
    */
-  virtual void stop() { logger->info("{} Technology Adapter stopped", name_); }
+  virtual void stop();
 
 private:
   std::string name_;
@@ -173,7 +124,7 @@ private:
   DeviceRegistryPtr registry_;
 
 protected:
-  HaSLL::LoggerPtr logger; // NOLINT(readability-identifier-naming)
+  HaSLL::LoggerPtr logger;
 };
 
 using TAI = TechnologyAdapterInterface;

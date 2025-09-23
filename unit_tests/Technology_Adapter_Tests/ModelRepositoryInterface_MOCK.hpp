@@ -7,9 +7,9 @@
 #include <gmock/gmock.h>
 
 namespace Technology_Adapter::testing {
-struct ModelRepositoryMock : public ModelRepositoryInterface {
-  using NonemptyDevicePtr = Information_Model::NonemptyDevicePtr;
-  using RegistrationHandler = std::function<bool(NonemptyDevicePtr)>;
+struct ModelRepositoryMock : public ModelRepository {
+  using DevicePtr = Information_Model::DevicePtr;
+  using RegistrationHandler = std::function<bool(DevicePtr)>;
   using DeregistrationHandler = std::function<bool(const std::string&)>;
 
   ModelRepositoryMock() = default;
@@ -21,10 +21,9 @@ struct ModelRepositoryMock : public ModelRepositoryInterface {
       const DeregistrationHandler& deregistrator)
       : registrator_(registrator), deregistrator_(deregistrator) {
     if (registrator_) {
-      ON_CALL(*this, add)
-          .WillByDefault([this](const NonemptyDevicePtr& device) {
-            return registrator_(device);
-          });
+      ON_CALL(*this, add).WillByDefault([this](const DevicePtr& device) {
+        return registrator_(device);
+      });
     }
     if (deregistrator_) {
       ON_CALL(*this, remove)
@@ -34,8 +33,8 @@ struct ModelRepositoryMock : public ModelRepositoryInterface {
     }
   }
 
-  MOCK_METHOD(bool, add, (const NonemptyDevicePtr& /* device */), (override));
-  MOCK_METHOD(bool, remove, (const std::string& /* device_id */), (override));
+  MOCK_METHOD(bool, add, (const DevicePtr&), (override));
+  MOCK_METHOD(bool, remove, (const std::string&), (override));
 
 private:
   RegistrationHandler registrator_;
@@ -43,8 +42,6 @@ private:
 };
 
 using ModelRepositoryMockPtr = std::shared_ptr<ModelRepositoryMock>;
-using NonemptyModelRepositoryMockPtr =
-    Nonempty::Pointer<ModelRepositoryMockPtr>;
 } // namespace Technology_Adapter::testing
 
 #endif //__TECHNOLOGY_ADAPTER_MODEL_REGISTRY_MOCK_HPP
