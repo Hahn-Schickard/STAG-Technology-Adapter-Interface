@@ -1,16 +1,17 @@
 #include <HaSLL/LoggerManager.hpp>
 #include <Technology_Adapter_Interface/ResponseRepository.hpp>
-#include <Technology_Adapter_Interface/TechnologyAdapterInterface.hpp>
+#include <Technology_Adapter_Interface/TechnologyAdapter.hpp>
 
 #include <iostream>
 
 using namespace std;
 
 int main() {
-  Technology_Adapter::TAI_Ptr tai;
+  Technology_Adapter::TechnologyAdapterPtr technology_adapter;
   Technology_Adapter::DeviceRegistryPtr registry;
   Information_Model::DeviceBuilderPtr builder;
-  auto promised_responses = Technology_Adapter::makeResponseRepository();
+  auto promised_mt = Technology_Adapter::makeResponseRepository(true);
+  auto promised_st = Technology_Adapter::makeResponseRepository(false);
   HaSLL::LoggerPtr logger;
 
   cout << "Integration Test successful" << endl;
