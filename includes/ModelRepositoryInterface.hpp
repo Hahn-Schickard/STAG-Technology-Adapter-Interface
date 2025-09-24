@@ -3,6 +3,7 @@
 
 #include "Information_Model/Device.hpp"
 
+#include <functional>
 #include <memory>
 #include <stdexcept>
 
@@ -45,6 +46,10 @@ struct ModelRepository {
 };
 
 using ModelRepositoryPtr = std::shared_ptr<ModelRepository>;
+
+ModelRepositoryPtr makeDummyModelRepo(
+    std::function<bool(const Information_Model::DevicePtr&)> adder = nullptr,
+    std::function<bool(const std::string&)> remover = nullptr);
 } // namespace Technology_Adapter
 
 #endif //__TECHNOLOGY_ADAPTER_MODEL_REGISTRY_INTERFACE_HPP

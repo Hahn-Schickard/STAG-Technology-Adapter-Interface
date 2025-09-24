@@ -12,18 +12,6 @@ using namespace HaSLL;
 using namespace Information_Model::testing;
 using namespace Technology_Adapter;
 
-struct ExampleModelRepository : ModelRepository {
-  bool add(const Information_Model::DevicePtr&) override {
-    // dummy implementation
-    return true;
-  }
-
-  bool remove(const std::string&) override {
-    // dummy implementation
-    return true;
-  }
-};
-
 struct ExampleTechnologyAdapter : public TechnologyAdapterInterface {
   explicit ExampleTechnologyAdapter() : TechnologyAdapterInterface("Example") {}
 
@@ -47,8 +35,7 @@ int main() {
       auto example_technology_adapter = make_shared<ExampleTechnologyAdapter>();
       // simulate that interfaces where set
       example_technology_adapter->setInterfaces(
-          []() { return make_shared<MockBuilder>(); },
-          make_shared<ExampleModelRepository>());
+          []() { return make_shared<MockBuilder>(); }, makeDummyModelRepo());
 
       example_technology_adapter->start();
 
