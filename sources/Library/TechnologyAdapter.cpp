@@ -1,28 +1,29 @@
-#include "TechnologyAdapterInterface.hpp"
+#include "TechnologyAdapter.hpp"
 
 namespace Technology_Adapter {
 using namespace std;
+using namespace HaSLL;
+using namespace Information_Model;
 
-TechnologyAdapterInterface::TechnologyAdapterInterface(const string& name)
-    : name_(name), logger(HaSLL::LoggerManager::registerLogger(name_)) {
-  logger->trace(
-      "TechnologyAdapterInterface::TechnologyAdapterInterface({})", name_);
+TechnologyAdapter::TechnologyAdapter(const string& name)
+    : name_(name), logger(LoggerManager::registerLogger(name_)) {
+  logger->trace("TechnologyAdapter::TechnologyAdapter({})", name_);
 }
 
-TechnologyAdapterInterface::~TechnologyAdapterInterface() {
+TechnologyAdapter::~TechnologyAdapter() {
   try {
     if (registry_) {
       registry_->deregistrateAll();
     }
   } catch (const exception& ex) {
-    logger->try_log(HaSLL::SeverityLevel::Critical,
+    logger->try_log(SeverityLevel::Critical,
         "{} Technology Adapter caught an exception during "
         "adapter destruction: {}",
         name_, ex.what());
   }
 }
 
-void TechnologyAdapterInterface::setInterfaces(
+void TechnologyAdapter::setInterfaces(
     const DeviceBuilderFactory& factory, const ModelRepositoryPtr& repository) {
   logger->trace("Technology Adapter {} setInterfaces() method called", name_);
   if (!factory) {
@@ -36,24 +37,23 @@ void TechnologyAdapterInterface::setInterfaces(
   interfaceSet();
 }
 
-Information_Model::DeviceBuilderPtr
-TechnologyAdapterInterface::getDeviceBuilder() const {
+DeviceBuilderPtr TechnologyAdapter::getBuilder() const {
   if (!factory_) {
     throw DeviceBuilderFactoryNotSet(name_);
   }
   return factory_();
 }
 
-DeviceRegistryPtr TechnologyAdapterInterface::getDeviceRegistry() const {
+DeviceRegistryPtr TechnologyAdapter::getRegistry() const {
   if (!registry_) {
     throw ModelRepositoryNotSet(name_);
   }
   return registry_;
 }
 
-string TechnologyAdapterInterface::name() const { return name_; }
+string TechnologyAdapter::name() const { return name_; }
 
-void TechnologyAdapterInterface::start() {
+void TechnologyAdapter::start() {
   if (!factory_) {
     throw DeviceBuilderFactoryNotSet(name_);
   }
@@ -63,7 +63,7 @@ void TechnologyAdapterInterface::start() {
   logger->info("{} Technology Adapter started", name_);
 }
 
-void TechnologyAdapterInterface::stop() {
+void TechnologyAdapter::stop() {
   logger->info("{} Technology Adapter stopped", name_);
 }
 

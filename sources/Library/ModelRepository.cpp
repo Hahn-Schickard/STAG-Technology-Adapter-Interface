@@ -1,4 +1,4 @@
-#include "ModelRepositoryInterface.hpp"
+#include "ModelRepository.hpp"
 
 namespace Technology_Adapter {
 using namespace Information_Model;

@@ -1,7 +1,7 @@
 #ifndef __TECHNOLOGY_ADAPTER_DEVICER_REGISTRY_HPP
 #define __TECHNOLOGY_ADAPTER_DEVICER_REGISTRY_HPP
 
-#include "ModelRepositoryInterface.hpp"
+#include "ModelRepository.hpp"
 
 #include <memory>
 #include <string>

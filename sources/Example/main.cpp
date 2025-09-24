@@ -1,4 +1,4 @@
-#include "TechnologyAdapterInterface.hpp"
+#include "TechnologyAdapter.hpp"
 
 #include <HaSLL/LoggerManager.hpp>
 #include <Information_Model_Mocks/MockBuilder.hpp>
@@ -12,8 +12,8 @@ using namespace HaSLL;
 using namespace Information_Model::testing;
 using namespace Technology_Adapter;
 
-struct ExampleTechnologyAdapter : public TechnologyAdapterInterface {
-  explicit ExampleTechnologyAdapter() : TechnologyAdapterInterface("Example") {}
+struct ExampleTechnologyAdapter : public TechnologyAdapter {
+  explicit ExampleTechnologyAdapter() : TechnologyAdapter("Example") {}
 
   void interfaceSet() final {
     cout << "Interfaces will only be set after constructor, but before start "
@@ -22,7 +22,7 @@ struct ExampleTechnologyAdapter : public TechnologyAdapterInterface {
   }
 
   void start() final {
-    TechnologyAdapterInterface::start();
+    TechnologyAdapter::start();
     logger->trace("This is how you decorate the start call");
   }
 };

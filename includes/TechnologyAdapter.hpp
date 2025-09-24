@@ -36,18 +36,17 @@ struct ModelRepositoryNotSet : std::logic_error {
  * Implementers **MUST** be familiar with @ref ImplementationGuidelines and @ref
  * AdapterLifetime
  */
-struct TechnologyAdapterInterface {
+struct TechnologyAdapter {
   using DeviceBuilderFactory =
       std::function<Information_Model::DeviceBuilderPtr(void)>;
 
-  TechnologyAdapterInterface(const TechnologyAdapterInterface&) = delete;
+  TechnologyAdapter(const TechnologyAdapter&) = delete;
 
-  explicit TechnologyAdapterInterface(const std::string& name);
+  explicit TechnologyAdapter(const std::string& name);
 
-  virtual ~TechnologyAdapterInterface();
+  virtual ~TechnologyAdapter();
 
-  TechnologyAdapterInterface& operator=(
-      const TechnologyAdapterInterface&) = delete;
+  TechnologyAdapter& operator=(const TechnologyAdapter&) = delete;
 
   void setInterfaces(const DeviceBuilderFactory& factory,
       const ModelRepositoryPtr& repository);
@@ -62,7 +61,7 @@ struct TechnologyAdapterInterface {
    *
    * @return NonemptyDeviceBuilderInterfacePtr
    */
-  Information_Model::DeviceBuilderPtr getDeviceBuilder() const;
+  Information_Model::DeviceBuilderPtr getBuilder() const;
 
   /**
    * @brief Returns model registry interface which is used to
@@ -74,7 +73,7 @@ struct TechnologyAdapterInterface {
    *
    * @return NonemptyDeviceRegistryPtr
    */
-  DeviceRegistryPtr getDeviceRegistry() const;
+  DeviceRegistryPtr getRegistry() const;
 
   /**
    * @brief Returns the assigned adapter name
@@ -127,8 +126,6 @@ protected:
   HaSLL::LoggerPtr logger;
 };
 
-using TAI = TechnologyAdapterInterface;
-using TechnologyAdapterInterfacePtr = std::shared_ptr<TAI>;
-using TAI_Ptr = TechnologyAdapterInterfacePtr;
+using TechnologyAdapterPtr = std::shared_ptr<TechnologyAdapter>;
 } // namespace Technology_Adapter
 #endif //__TECHNOLOGY_ADAPTER_INTERFACE_HPP
