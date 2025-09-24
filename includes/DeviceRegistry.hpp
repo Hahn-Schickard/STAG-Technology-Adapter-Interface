@@ -23,6 +23,8 @@ struct DeviceRegistry {
 
   void deregistrateAll();
 
+  size_t size() const;
+
 private:
   ModelRepositoryPtr repository_;
   std::unordered_set<std::string> registered_devices_;

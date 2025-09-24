@@ -27,4 +27,6 @@ void DeviceRegistry::deregistrateAll() {
   }
   registered_devices_.clear();
 }
+
+size_t DeviceRegistry::size() const { return registered_devices_.size(); }
 } // namespace Technology_Adapter
