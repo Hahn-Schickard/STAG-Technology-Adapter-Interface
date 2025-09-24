@@ -15,24 +15,45 @@ struct PromiseNotFound : public std::out_of_range {
             " not found") {}
 };
 
+/**
+ * @brief A helper struct utility that provides a mechanism to create and
+ * fulfill Information_Model::ResultFuture promises
+ *
+ * Each instance of this struct provides unique Information_Model::ResultFuture
+ * ids within its scope only. This means, that two different PromisedResponses
+ * instances can hold Information_Model::ResultFuture with the same ids, but
+ * different promise buffers
+ */
 struct PromisedResponses {
   using Response =
       std::variant<Information_Model::DataVariant, std::exception_ptr>;
 
   virtual ~PromisedResponses() = default;
 
-  virtual Information_Model::ResultFuture allocate() = 0;
+  /**
+   * @brief Create an Information_Model::ResultFuture promise
+   *
+   * @return Information_Model::ResultFuture
+   */
+  virtual Information_Model::ResultFuture promise() = 0;
 
-  virtual Information_Model::ResultFuture allocate(
+  /**
+   * @brief Create an Information_Model::ResultFuture and fulfil it immediately
+   * with a given exception
+   *
+   * @param exception
+   * @return Information_Model::ResultFuture
+   */
+  virtual Information_Model::ResultFuture promise(
       const std::exception_ptr& exception) = 0;
 
   /**
-   * @brief
+   * @brief Try to find a promise for Information_Model::ResultFuture based on a
+   * given id and if found, set it with a given response
    *
-   * @throws PromiseNotFound - if given id does not point to a stored result
-   * promise
+   * @throws PromiseNotFound - if given id does not point to a stored promise
    *
-   * @param id
+   * @param id - target Information_Model::ResultFuture promise
    * @param response
    */
   virtual void fulfill(uintmax_t id, const Response& response) = 0;
@@ -40,7 +61,15 @@ struct PromisedResponses {
 
 using PromisedResponsesPtr = std::shared_ptr<PromisedResponses>;
 
-PromisedResponsesPtr makeResponseRepository();
+/**
+ * @brief Create a PromisedResponses instance
+ *
+ * @param threadsafe - if true, creates an instance that allows for simultaneous
+ * promise creation and fulfillment, otherwise create an instance that does not
+ * provide any threadsafeby guarantees
+ * @return PromisedResponsesPtr
+ */
+PromisedResponsesPtr makeResponseRepository(bool threadsafe = true);
 } // namespace Technology_Adapter
 
 #endif //__TECHNOLOGY_ADAPTER_RESPONSE_REPOSITORY_HPP

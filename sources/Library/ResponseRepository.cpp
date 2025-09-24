@@ -33,23 +33,62 @@ private:
   unordered_map<uintmax_t, weak_ptr<uintmax_t>> ids_;
 };
 
-struct PromisedResponsesImpl : public PromisedResponses {
-  ~PromisedResponsesImpl() override = default;
+struct SimplePromisedResponses : public PromisedResponses {
+  ~SimplePromisedResponses() override = default;
 
-  ResultFuture allocate() override {
+  ResultFuture promise() override {
     ids_.freeIDs();
     auto id = ids_.assignID();
-    promise<DataVariant> result_promise{};
+    std::promise<DataVariant> result_promise{};
+    ResultFuture result_future(id, result_promise.get_future());
+    promises_.emplace(*id, move(result_promise));
+    return result_future;
+  }
+
+  ResultFuture promise(const exception_ptr& exception) override {
+    ids_.freeIDs();
+    auto id = ids_.assignID();
+    std::promise<DataVariant> result_promise{};
+    ResultFuture result_future(id, result_promise.get_future());
+    result_promise.set_exception(exception);
+    return result_future;
+  }
+
+  void fulfill(uintmax_t id, const Response& response) override {
+    auto it = promises_.find(id);
+    if (it != promises_.end()) {
+      if (holds_alternative<DataVariant>(response)) {
+        it->second.set_value(get<DataVariant>(response));
+      } else {
+        it->second.set_exception(get<exception_ptr>(response));
+      }
+      promises_.erase(it);
+    } else {
+      throw PromiseNotFound(id);
+    }
+  }
+
+private:
+  IdRepository ids_;
+  unordered_map<uintmax_t, std::promise<DataVariant>> promises_;
+};
+
+struct ThreadsafePromisedResponses : public PromisedResponses {
+  ~ThreadsafePromisedResponses() override = default;
+
+  ResultFuture promise() override {
+    ids_.freeIDs();
+    auto id = ids_.assignID();
+    std::promise<DataVariant> result_promise{};
     ResultFuture result_future(id, result_promise.get_future());
     promises_.insert(*id, move(result_promise));
     return result_future;
   }
 
-  Information_Model::ResultFuture allocate(
-      const exception_ptr& exception) override {
+  ResultFuture promise(const exception_ptr& exception) override {
     ids_.freeIDs();
     auto id = ids_.assignID();
-    promise<DataVariant> result_promise{};
+    std::promise<DataVariant> result_promise{};
     ResultFuture result_future(id, result_promise.get_future());
     result_promise.set_exception(exception);
     return result_future;
@@ -72,10 +111,14 @@ struct PromisedResponsesImpl : public PromisedResponses {
 
 private:
   IdRepository ids_;
-  libcuckoo::cuckoohash_map<uintmax_t, promise<DataVariant>> promises_;
+  libcuckoo::cuckoohash_map<uintmax_t, std::promise<DataVariant>> promises_;
 };
 
-PromisedResponsesPtr makeResponseRepository() {
-  return make_shared<PromisedResponsesImpl>();
+PromisedResponsesPtr makeResponseRepository(bool threadsafe) {
+  if (threadsafe) {
+    return make_shared<ThreadsafePromisedResponses>();
+  } else {
+    return make_shared<SimplePromisedResponses>();
+  }
 }
 } // namespace Technology_Adapter
