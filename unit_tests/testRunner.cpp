@@ -14,7 +14,7 @@ int main(int argc, char** argv) {
     testing::InitGoogleTest(&argc, argv);
 
     cout << "Running tests" << endl;
-    auto status = RUN_ALL_TESTS();
+    status = RUN_ALL_TESTS();
     cout << "Tests finished, result: " << status << endl;
   } catch (const exception& ex) {
     cerr << "An unhandled exception occurred while running unit tests. "
