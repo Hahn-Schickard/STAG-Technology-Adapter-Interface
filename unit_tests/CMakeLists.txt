@@ -19,6 +19,7 @@ target_sources(${THIS}
 #@+ ======================= User TEST_DECENCIES configuration ===========================
 list(APPEND TEST_DECENCIES
             HaSLL::HaSLL
+            Information_Model_Mocks::Information_Model_Mocks
             ${PROJECT_NAME}
 )
 #@- =========================== END OF USER CONFIGURATION ===============================
