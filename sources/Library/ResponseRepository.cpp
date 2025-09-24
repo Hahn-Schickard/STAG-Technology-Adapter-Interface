@@ -68,6 +68,15 @@ struct SimplePromisedResponses : public PromisedResponses {
     }
   }
 
+  void fulfillAll(const exception_ptr& exception) override {
+    for (auto& [_, result_promise] : promises_) {
+      result_promise.set_exception(exception);
+    }
+    promises_.clear();
+  }
+
+  size_t size() override { return promises_.size(); }
+
 private:
   IdRepository ids_;
   unordered_map<uintmax_t, std::promise<DataVariant>> promises_;
@@ -107,6 +116,19 @@ struct ThreadsafePromisedResponses : public PromisedResponses {
     if (!promises_.erase_fn(id, eraser)) {
       throw PromiseNotFound(id);
     }
+  }
+
+  void fulfillAll(const exception_ptr& exception) override {
+    auto lock = promises_.lock_table();
+    for (auto& [_, result_promise] : lock) {
+      result_promise.set_exception(exception);
+    }
+    lock.clear();
+  }
+
+  size_t size() override {
+    auto lock = promises_.lock_table();
+    return lock.size();
   }
 
 private:

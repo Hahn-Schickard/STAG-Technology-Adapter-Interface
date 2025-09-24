@@ -57,6 +57,15 @@ struct PromisedResponses {
    * @param response
    */
   virtual void fulfill(uintmax_t id, const Response& response) = 0;
+
+  /**
+   * @brief Fullfil all promises with a given exception
+   *
+   * @param exception
+   */
+  virtual void fulfillAll(const std::exception_ptr& exception) = 0;
+
+  virtual size_t size() = 0;
 };
 
 using PromisedResponsesPtr = std::shared_ptr<PromisedResponses>;
