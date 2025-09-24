@@ -47,6 +47,18 @@ struct ModelRepository {
 
 using ModelRepositoryPtr = std::shared_ptr<ModelRepository>;
 
+/**
+ * @brief Create a dummy ModelRepository instance that can be used when calling
+ * TechnologyAdapterInterface::setInterfaces() method. Forwards
+ * ModelRepository::add() and ModelRepository::remove() calls to the provided
+ * Callables, if any are provided.
+ *
+ * @attention Use this only for testing
+ *
+ * @param adder - is used to forward ModelRepository::add() call
+ * @param remover  - is used to forward ModelRepository::remove() call
+ * @return ModelRepositoryPtr
+ */
 ModelRepositoryPtr makeDummyModelRepo(
     std::function<bool(const Information_Model::DevicePtr&)> adder = nullptr,
     std::function<bool(const std::string&)> remover = nullptr);
