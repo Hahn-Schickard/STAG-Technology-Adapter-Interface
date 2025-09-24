@@ -55,8 +55,8 @@ struct PromisedResponsesImpl : public PromisedResponses {
     return result_future;
   }
 
-  void fullfill(uintmax_t id, const Response& response) override {
-    auto eraser = [&response](promise<DataVariant>& result_promise) {
+  void fulfill(uintmax_t id, const Response& response) override {
+    auto eraser = [&response](std::promise<DataVariant>& result_promise) {
       if (holds_alternative<DataVariant>(response)) {
         result_promise.set_value(get<DataVariant>(response));
       } else {

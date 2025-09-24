@@ -35,7 +35,7 @@ struct PromisedResponses {
    * @param id
    * @param response
    */
-  virtual void fullfill(uintmax_t id, const Response& response) = 0;
+  virtual void fulfill(uintmax_t id, const Response& response) = 0;
 };
 
 using PromisedResponsesPtr = std::shared_ptr<PromisedResponses>;
