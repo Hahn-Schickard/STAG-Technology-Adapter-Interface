@@ -54,6 +54,16 @@ TEST_P(ResponseRepositoryTests, canFulfillWithValue) {
   EXPECT_EQ(future_result.get(), DataVariant(true));
 }
 
+TEST_P(ResponseRepositoryTests, canPromiseException) {
+  auto future_result = tested->promise(
+      make_exception_ptr(runtime_error("Auto reject exception")));
+
+  EXPECT_EQ(future_result.id(), 0);
+
+  EXPECT_THAT([&future_result]() { future_result.get(); },
+      ThrowsMessage<runtime_error>(HasSubstr("Auto reject exception")));
+}
+
 TEST_P(ResponseRepositoryTests, canFulfillWithException) {
   auto future_result = tested->promise();
 
