@@ -17,6 +17,7 @@ struct TechnologyAdapterMock : public TechnologyAdapter {
     ON_CALL(*this, start).WillByDefault([this]() {
       TechnologyAdapter::start();
     });
+    ON_CALL(*this, stop).WillByDefault([this]() { TechnologyAdapter::stop(); });
   }
 
   ~TechnologyAdapterMock() override = default;
