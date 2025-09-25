@@ -1,14 +1,26 @@
-#include "HaSLL/LoggerManager.hpp"
-#include "gtest/gtest.h"
+#include <HaSLL/LoggerManager.hpp>
+#include <gtest/gtest.h>
+
+#include <iostream>
 
 using namespace std;
 using namespace HaSLL;
 
 int main(int argc, char** argv) {
-  LoggerManager::initialise(makeDefaultRepository());
+  int status = -1;
+  try {
+    LoggerManager::initialise(makeDefaultRepository());
+    cout << "Setting up the GTest Framework" << endl;
+    testing::InitGoogleTest(&argc, argv);
 
-  testing::InitGoogleTest(&argc, argv);
-  auto status = RUN_ALL_TESTS();
+    cout << "Running tests" << endl;
+    status = RUN_ALL_TESTS();
+    cout << "Tests finished, result: " << status << endl;
+  } catch (const exception& ex) {
+    cerr << "An unhandled exception occurred while running unit tests. "
+            "Exception: "
+         << ex.what() << endl;
+  }
   LoggerManager::terminate();
   return status;
 }

@@ -1,7 +1,7 @@
 #ifndef __TECHNOLOGY_ADAPTER_DEVICER_REGISTRY_HPP
 #define __TECHNOLOGY_ADAPTER_DEVICER_REGISTRY_HPP
 
-#include "ModelRepositoryInterface.hpp"
+#include "ModelRepository.hpp"
 
 #include <memory>
 #include <string>
@@ -15,38 +15,21 @@ namespace Technology_Adapter {
  *
  */
 struct DeviceRegistry {
-  explicit DeviceRegistry(const NonemptyModelRepositoryInterfacePtr& repository)
-      : repository_(repository) {}
+  explicit DeviceRegistry(const ModelRepositoryPtr& repository);
 
-  bool registrate(const Information_Model::NonemptyDevicePtr& device) {
-    auto added = repository_->add(device);
-    if (added) {
-      auto device_id = device->getElementId();
-      return registered_devices_.insert(device_id).second;
-    }
-    return added;
-  }
+  bool registrate(const Information_Model::DevicePtr& device);
 
-  bool deregistrate(const std::string& device_id) {
-    auto removed = repository_->remove(device_id);
-    removed =
-        removed && (registered_devices_.erase(device_id) > 0 ? true : false);
-    return removed;
-  }
+  bool deregistrate(const std::string& device_id);
 
-  void deregistrateAll() {
-    for (const auto& device_id : registered_devices_) {
-      repository_->remove(device_id);
-    }
-    registered_devices_.clear();
-  }
+  void deregistrateAll();
+
+  size_t size() const;
 
 private:
-  NonemptyModelRepositoryInterfacePtr repository_;
+  ModelRepositoryPtr repository_;
   std::unordered_set<std::string> registered_devices_;
 };
 
 using DeviceRegistryPtr = std::shared_ptr<DeviceRegistry>;
-using NonemptyDeviceRegistryPtr = Nonempty::Pointer<DeviceRegistryPtr>;
 } // namespace Technology_Adapter
 #endif //__TECHNOLOGY_ADAPTER_DEVICER_REGISTRY_HPP

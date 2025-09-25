@@ -1,4 +1,28 @@
 # Changelog
+## [0.5.0] - 2025.09.29
+### Added 
+ - `PromisedResponses` struct
+ - `makeDummyModelRepo()` helper function
+ - `DeviceBuilderFactoryNotSet` exception
+ - `ModelRepositoryNotSet` exception
+ - `libcuckoo` v0.3.1 as an invisible dependency
+ - `information_model_mocks` v0.1 as a test dependency
+ -  device abstraction creation documentation
+
+### Changed
+ - `TechnologyAdapterInterface` into `TechnologyAdapter` struct with compiled sources
+ - `ModelRepositoryInterface` into pure abstract `ModelRepository` struct
+ - `DeviceRegistry` to have compiled sources
+ - `information_model` dependency to v0.5 and made it transient
+ - adapter lifetime documentation to include stag system activity diagram
+
+### Removed 
+ - `nonempty` dependencys
+ - `Nonempty*` aliases
+ - `TechnologyAdapterMock`
+ - `ModelRepositoryMock`
+ - direct `gtest` dependency
+
 ## [0.4.0] - 2025.03.06
 ### Added
   - **explicit** specifier to `DeviceRegistry(const NonemptyModelRepositoryInterfacePtr&)`, `TechnologyAdapterInterface(const std::string&)` ctors
