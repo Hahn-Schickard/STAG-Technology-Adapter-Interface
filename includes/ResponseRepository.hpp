@@ -49,16 +49,16 @@ struct PromisedResponses {
    * @return true - if found an Information_Model::ResultFuture promise and
    * fulfilled it
    */
-  virtual bool fulfill(uintmax_t id, const Response& response) = 0;
+  virtual bool fulfill(uintmax_t id, const Response& response) noexcept = 0;
 
   /**
    * @brief Fullfil all promises with a given exception
    *
    * @param exception
    */
-  virtual void fulfillAll(const std::exception_ptr& exception) = 0;
+  virtual void fulfillAll(const std::exception_ptr& exception) noexcept = 0;
 
-  virtual size_t size() = 0;
+  virtual size_t size() noexcept = 0;
 };
 
 using PromisedResponsesPtr = std::shared_ptr<PromisedResponses>;

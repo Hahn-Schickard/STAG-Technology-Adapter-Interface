@@ -11,7 +11,7 @@ using namespace std;
 using namespace Information_Model;
 
 struct IdRepository {
-  shared_ptr<uintmax_t> assignID() {
+  shared_ptr<uintmax_t> assignID() noexcept {
     auto id = make_shared<uintmax_t>(0);
     while (!ids_.try_emplace(*id, id).second) {
       (*id)++;
@@ -19,7 +19,7 @@ struct IdRepository {
     return id;
   }
 
-  void freeIDs() {
+  void freeIDs() noexcept {
     for (auto it = ids_.begin(); it != ids_.end();) {
       if (it->second.expired()) {
         it = ids_.erase(it);
@@ -54,7 +54,7 @@ struct SimplePromisedResponses : public PromisedResponses {
     return result_future;
   }
 
-  bool fulfill(uintmax_t id, const Response& response) override {
+  bool fulfill(uintmax_t id, const Response& response) noexcept override {
     auto it = promises_.find(id);
     if (it != promises_.end()) {
       if (holds_alternative<DataVariant>(response)) {
@@ -68,14 +68,14 @@ struct SimplePromisedResponses : public PromisedResponses {
     return false;
   }
 
-  void fulfillAll(const exception_ptr& exception) override {
+  void fulfillAll(const exception_ptr& exception) noexcept override {
     for (auto& [_, result_promise] : promises_) {
       result_promise.set_exception(exception);
     }
     promises_.clear();
   }
 
-  size_t size() override { return promises_.size(); }
+  size_t size() noexcept override { return promises_.size(); }
 
 private:
   IdRepository ids_;
@@ -103,7 +103,7 @@ struct ThreadsafePromisedResponses : public PromisedResponses {
     return result_future;
   }
 
-  bool fulfill(uintmax_t id, const Response& response) override {
+  bool fulfill(uintmax_t id, const Response& response) noexcept override {
     auto eraser = [&response](std::promise<DataVariant>& result_promise) {
       if (holds_alternative<DataVariant>(response)) {
         result_promise.set_value(get<DataVariant>(response));
@@ -116,7 +116,7 @@ struct ThreadsafePromisedResponses : public PromisedResponses {
     return promises_.erase_fn(id, eraser);
   }
 
-  void fulfillAll(const exception_ptr& exception) override {
+  void fulfillAll(const exception_ptr& exception) noexcept override {
     auto lock = promises_.lock_table();
     for (auto& [_, result_promise] : lock) {
       result_promise.set_exception(exception);
@@ -124,7 +124,7 @@ struct ThreadsafePromisedResponses : public PromisedResponses {
     lock.clear();
   }
 
-  size_t size() override {
+  size_t size() noexcept override {
     auto lock = promises_.lock_table();
     return lock.size();
   }
