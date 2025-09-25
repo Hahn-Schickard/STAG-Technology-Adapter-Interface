@@ -12,3 +12,7 @@ Technology Adapter Implementers **SHOULD** be familiar with @ref ImplementationG
 <hr>
 
 <h3>Interface definition, inheritance and collaboration diagrams can be found in Technology_Adapter::TechnologyAdapter reference page. </h3>
+
+<hr>
+
+Device abstraction creation guide can be found in [Device Creation](#device_creation) chapter
