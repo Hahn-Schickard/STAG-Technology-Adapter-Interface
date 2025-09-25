@@ -107,7 +107,7 @@ Finally, once you have the enable notify callback, that fulfills the above diagr
 
 When creating a **Callable** element, you first need to identify if you need to return result to the caller or if result returning makes no sense. 
 
-If you don't need to return a result to the caller, then all you need to do is create `void(const Information_Model::Parameters&)` execute callback and use the provided parameters argument to execute your modeled function. This callback is called indirectly by the **Data Consumer Adapter** implementations, when `Callable::execute(const Information_Model::Parameters&)` is called. The provided argument is already validated by the **Callable** implementation, so you don't need to worry if one or more of the mandatory parameters are missing, a certain parameter has the wrong data type value, or if there are more parameters than expected. If you encounter an exception during the execution of your function, you **MUST** handle it yourself instead of throwing, since `Callable::execute(const Information_Model::Parameters&)` calls are treated as fire and forget. See @ref Deregistration to decide if such exception de-registration.
+If you don't need to return a result to the caller, then all you need to do is create `void(const Information_Model::Parameters&)` execute callback and use the provided parameters argument to execute your modeled function. This callback is called indirectly by the **Data Consumer Adapter** implementations, when `Callable::execute(const Information_Model::Parameters&)` is called. The provided argument is already validated by the **Callable** implementation, so you don't need to worry if one or more of the mandatory parameters are missing, a certain parameter has the wrong data type value, or if there are more parameters than expected. If you encounter an exception during the execution of your function, you **MUST** handle it yourself instead of throwing, since `Callable::execute(const Information_Model::Parameters&)` calls are treated as fire and forget. See @ref Deregistration to decide if such exception warrants de-registration.
 
 @startuml
 skinparam defaultTextAlignment center
@@ -120,7 +120,7 @@ stop
 
 If you need to return a result to the caller, you will still need to implement the above mention execute callback, since callers can choose to ignore handling the result you return. 
 
-In addition to the execute callback, you will need to create a `Information_Model::ResultFuture(const Information_Model::Parameters&)` async call callback as well. 
+In addition to the execute callback, you will need to create `Information_Model::ResultFuture(const Information_Model::Parameters&)` async call callback as well. 
 This callback **MUST** create a valid `Information_Model::ResultFuture` instance, which holds the [`std::future<Information_Model::DataVariant>`](https://en.cppreference.com/w/cpp/thread/future.html) from your [`std::promise<Information_Model::DataVariant>`](https://en.cppreference.com/w/cpp/thread/promise.html) and a caller id value, which is used to cancel the allocation of the result. To avoid having to implement your own mechanism for creating and fulfilling `Information_Model::ResultFuture` instances, you can use the `Technology_Adapter::PromisedResponses` struct from the `ResponseRepository.hpp` header. 
 
 Your created callback is called indirectly by the **Data Consumer Adapter** implementations, when `Callable::call(uintmaxt_t)`,`Callable::call(const Information_Model::Parameters&, uintmaxt_t)` or `Callable::asyncCall(const Information_Model::Parameters&)` are called. Same as before, the provided argument is already validated by the **Callable** implementation, however, if you encounter an exception or error during the execution of your modeled function, you **SHOULD** pass it via [`std::promise<Information_Model::DataVariant>::set_exception()`](https://en.cppreference.com/w/cpp/thread/promise/set_exception.html) or `PromisedResponses::fulfill(uintmax_t, const std::exception_ptr&)` method.
@@ -138,7 +138,7 @@ that will fulfill the **ResultFuture**;<<procedure>>
 stop
 @enduml
 
-Along side the async call callback, you will need to create `void(uintmax_t)>` cancel callback. This callback is called indirectly by the **Data Consumer Adapter** implementations, when `Callable::cancel(uintmaxt_t)` method is called, which, as previously mentioned, is used to cancel the `Information_Model::ResultFuture` instance from a `Callable::asyncCall(const Information_Model::Parameters&)` method call.
+Alongside the async call callback, you will need to create `void(uintmax_t)>` cancel callback. This callback is called indirectly by the **Data Consumer Adapter** implementations, when `Callable::cancel(uintmaxt_t)` method is called, which, as previously mentioned, is used to cancel the `Information_Model::ResultFuture` instance from a `Callable::asyncCall(const Information_Model::Parameters&)` method call.
 
 @startuml
 skinparam defaultTextAlignment center
