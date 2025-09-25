@@ -55,8 +55,7 @@ struct SimplePromisedResponses : public PromisedResponses {
   }
 
   bool fulfill(uintmax_t id, const Response& response) noexcept override {
-    auto it = promises_.find(id);
-    if (it != promises_.end()) {
+    if (auto it = promises_.find(id); it != promises_.end()) {
       if (holds_alternative<DataVariant>(response)) {
         it->second.set_value(get<DataVariant>(response));
       } else {
