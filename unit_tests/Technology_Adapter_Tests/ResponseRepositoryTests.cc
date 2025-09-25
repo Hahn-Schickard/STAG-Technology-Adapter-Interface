@@ -30,18 +30,18 @@ struct ResponseRepositoryTests : TestWithParam<ResponseRepositoryTestParam> {
   PromisedResponsesPtr tested;
 };
 
-TEST_P(ResponseRepositoryTests, fulfillThrowsPromiseNotFound) {
-  EXPECT_THROW(tested->fulfill(27, true), PromiseNotFound);
+TEST_P(ResponseRepositoryTests, fulfillReturnsFalse) {
+  EXPECT_FALSE(tested->fulfill(27, true));
 
   auto future_result = tested->promise();
 
   EXPECT_EQ(future_result.id(), 0);
 
-  EXPECT_NO_THROW(tested->fulfill(0, true));
+  EXPECT_TRUE(tested->fulfill(0, true));
 
   EXPECT_EQ(future_result.get(), DataVariant(true));
 
-  EXPECT_THROW(tested->fulfill(0, true), PromiseNotFound);
+  EXPECT_FALSE(tested->fulfill(0, true));
 }
 
 TEST_P(ResponseRepositoryTests, canFulfillWithValue) {
@@ -49,7 +49,7 @@ TEST_P(ResponseRepositoryTests, canFulfillWithValue) {
 
   EXPECT_EQ(future_result.id(), 0);
 
-  EXPECT_NO_THROW(tested->fulfill(0, true));
+  EXPECT_TRUE(tested->fulfill(0, true));
 
   EXPECT_EQ(future_result.get(), DataVariant(true));
 }
@@ -69,7 +69,7 @@ TEST_P(ResponseRepositoryTests, canFulfillWithException) {
 
   EXPECT_EQ(future_result.id(), 0);
 
-  EXPECT_NO_THROW(
+  EXPECT_TRUE(
       tested->fulfill(0, make_exception_ptr(runtime_error("Evil exception"))));
 
   EXPECT_THAT([&future_result]() { future_result.get(); },

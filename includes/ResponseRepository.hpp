@@ -8,13 +8,6 @@
 #include <variant>
 
 namespace Technology_Adapter {
-
-struct PromiseNotFound : public std::out_of_range {
-  explicit PromiseNotFound(uintmax_t id)
-      : out_of_range("Promised result buffer for call " + std::to_string(id) +
-            " not found") {}
-};
-
 /**
  * @brief A helper struct utility that provides a mechanism to create and
  * fulfill Information_Model::ResultFuture promises
@@ -51,12 +44,12 @@ struct PromisedResponses {
    * @brief Try to find a promise for Information_Model::ResultFuture based on a
    * given id and if found, set it with a given response
    *
-   * @throws PromiseNotFound - if given id does not point to a stored promise
-   *
    * @param id - target Information_Model::ResultFuture promise
    * @param response
+   * @return true - if found an Information_Model::ResultFuture promise and
+   * fulfilled it
    */
-  virtual void fulfill(uintmax_t id, const Response& response) = 0;
+  virtual bool fulfill(uintmax_t id, const Response& response) = 0;
 
   /**
    * @brief Fullfil all promises with a given exception

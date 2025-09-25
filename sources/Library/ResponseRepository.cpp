@@ -54,7 +54,7 @@ struct SimplePromisedResponses : public PromisedResponses {
     return result_future;
   }
 
-  void fulfill(uintmax_t id, const Response& response) override {
+  bool fulfill(uintmax_t id, const Response& response) override {
     auto it = promises_.find(id);
     if (it != promises_.end()) {
       if (holds_alternative<DataVariant>(response)) {
@@ -63,9 +63,9 @@ struct SimplePromisedResponses : public PromisedResponses {
         it->second.set_exception(get<exception_ptr>(response));
       }
       promises_.erase(it);
-    } else {
-      throw PromiseNotFound(id);
+      return true;
     }
+    return false;
   }
 
   void fulfillAll(const exception_ptr& exception) override {
@@ -103,7 +103,7 @@ struct ThreadsafePromisedResponses : public PromisedResponses {
     return result_future;
   }
 
-  void fulfill(uintmax_t id, const Response& response) override {
+  bool fulfill(uintmax_t id, const Response& response) override {
     auto eraser = [&response](std::promise<DataVariant>& result_promise) {
       if (holds_alternative<DataVariant>(response)) {
         result_promise.set_value(get<DataVariant>(response));
@@ -113,9 +113,7 @@ struct ThreadsafePromisedResponses : public PromisedResponses {
       return true;
     };
 
-    if (!promises_.erase_fn(id, eraser)) {
-      throw PromiseNotFound(id);
-    }
+    return promises_.erase_fn(id, eraser);
   }
 
   void fulfillAll(const exception_ptr& exception) override {
