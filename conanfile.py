@@ -75,7 +75,7 @@ class PackageConan(ConanFile):
 
     def configure(self):
         # @+ START USER REQUIREMENTS OPTION CONFIGURATION
-        self.options["gtest/*"].shared = True
+        pass
         # @- END USER REQUIREMENTS OPTION CONFIGURATION
 
     def layout(self):
