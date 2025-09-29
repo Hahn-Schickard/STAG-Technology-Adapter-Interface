@@ -9,7 +9,7 @@ import os
 class PackageConan(ConanFile):
     # @+ START USER META CONFIG
     license = "Apache 2.0"
-    description = "STAG Interface Definitions for Technology Adapter Imlpamentations"
+    description = "STAG Interface Definitions for Technology Adapter Implementations"
     topics = ('stag', 'technology-adapter-interface')
     settings = "os", "compiler", "build_type", "arch"
     options = {"shared": [True, False],
