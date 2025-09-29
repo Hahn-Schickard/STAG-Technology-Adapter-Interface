@@ -13,6 +13,14 @@ int main() {
   auto promised_mt = Technology_Adapter::makeResponseRepository(true);
   auto promised_st = Technology_Adapter::makeResponseRepository(false);
   HaSLL::LoggerPtr logger;
+  try {
+    HaSLL::LoggerManager::configure(HaSLL::SeverityLevel::Trace);
+    cerr << "Integration test failed. HaSLL did not thrown an exception"
+         << endl;
+    return 1;
+  } catch (const HaSLL::RepoNotSet&) {
+    // suppres the exception
+  }
 
   cout << "Integration Test successful" << endl;
 
