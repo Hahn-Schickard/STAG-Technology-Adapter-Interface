@@ -1,5 +1,5 @@
 # Changelog
-## [0.5.0] - 2025.09.29
+## [0.5.0] - 2025.09.30
 ### Added 
  - `PromisedResponses` struct
  - `makeDummyModelRepo()` helper function
