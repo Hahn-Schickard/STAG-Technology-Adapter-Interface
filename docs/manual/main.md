@@ -8,4 +8,4 @@ This module provides access to the **Information Model Manager** module for vari
 
 @important Any Technology Adapter implementations **MUST** implement the Technology_Adapter::TechnologyAdapter struct for it to be detected by the system plugin manager.
 
-A guide on how to use build Device abstractions can be found in [Device Creation](#device_creation) chapter
+A guide on how to build Device abstractions can be found in [Device Creation](#device_creation) chapter
